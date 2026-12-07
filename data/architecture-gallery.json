@@ -1,0 +1,2964 @@
+{
+  "checkpoint": "best",
+  "seed": 42,
+  "plane": "z50",
+  "window_frames": 100,
+  "figure_count": 60,
+  "method": {
+    "grid": "Every native DNS node inside the rectangular PIV-centre envelope: 396 y by 500 moving-grid x nodes per frame; no spatial subsampling.",
+    "query_coordinates": "Stationary-wall x = moving-grid x + 0.45 t; t = zero-based frame * 0.0065. Velocities are already in the stationary-wall frame.",
+    "pressure": "Pi = p/rho in the source HDF5. For each frame, DNS and each prediction separately remove their spatial mean over the entire ROI before forming profiles.",
+    "profiles": "Each field subtracts its own y-dependent mean over all x nodes and all 100 frames of its observation window. No standard-deviation normalization of the prime definition.",
+    "display": "Pressure panels divide by the common DNS pressure-fluctuation RMS over all native ROI nodes and all 100 frames. Velocity panels are in native units. Display scaling does not change the evaluated quantities.",
+    "colour_limits": "DNS-based limits shared by all columns AND all three label sources for each field and window. The full-u limits are DNS 1st/99th percentiles at the selected frame; every other row uses symmetric DNS 99th-percentile absolute limits. Colour bars show clipping at both ends.",
+    "scope": "One representative frame per independently fitted window; all spatial regions included; central plane only. These snapshots do not demonstrate volumetric accuracy or future-time prediction.",
+    "selection": "Each model uses its own best checkpoint selected by held-out u/v labels, with no w/p supervision. The numeric tables separately support best and last checkpoints."
+  },
+  "sources": {
+    "velocity": "JHTDB_to_PIV_data/data/vel_groundtruth/multi_slice/multiple_z_48to52/multi_z_48to52_velocity/channel.h5",
+    "pressure": "JHTDB_to_PIV_data/data/vel_groundtruth/multi_slice/multiple_z_48to52/multi_z_48to52_pressure/channel.h5",
+    "piv_coordinates": "JHTDB_to_PIV_data/data/sparse_piv/multi_slice"
+  },
+  "figures": [
+    {
+      "arm": "A_point_dns",
+      "component": "u",
+      "first_frame": 0,
+      "last_frame": 99,
+      "frame": 50,
+      "seed": 42,
+      "checkpoint": "best",
+      "image": "assets/architecture-gallery/A_point_dns_u_f0_99_frame0050_best.webp",
+      "width": 2100,
+      "height": 1087,
+      "title": "u | Point-sampled DNS u/v labels | window 0–99 | frame 50 | seed 42",
+      "alt": "u: DNS versus single-head and multi-head, Point-sampled DNS labels, frame 50; full fields and own-profile fluctuations",
+      "caption": "Point-sampled DNS u/v labels · seed 42 · frames 0–99 · representative frame 50 · central plane z50. Columns: DNS, single-head and multi-head. Top: full u; bottom: each field’s own y-dependent profile over all 100 frames removed. Velocity is shown in native units. DNS-based colour limits are shared across both architectures and all three label choices for this field/window; extreme values are clipped at the colour-bar limits. Each model uses its own best held-out-u/v checkpoint; w and pressure are not supervised. Images use every native DNS node inside PIV coverage. The tables retain the existing stride-4 grid and pool all 100 frames.",
+      "pressure_display_scale": null,
+      "full_colour_limits": [
+        0.6601411056518555,
+        1.1930402648448943
+      ],
+      "fluct_colour_limits": [
+        -0.17021010665864958,
+        0.17021010665864958
+      ],
+      "single_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1445507_singlehead_labels_2windows/job_1445507_0_singlehead_A_point_dns_uv_f0_99/model.pt",
+        "checkpoint_sha256": "e9349f7f8239d745fee1ff5d45a87985839a0edaf8fa71698608993a0a161057",
+        "epoch": 580,
+        "seed": 42,
+        "architecture": "single_head",
+        "arm": "A_point_dns",
+        "first_frame": 0,
+        "last_frame": 99
+      },
+      "multi_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_0_A_point_dns_uv_f0_99/model.pt",
+        "checkpoint_sha256": "c3a6d4cdc0fabef98f0f3846621dcd77253ff99b658e260f3bcaceaaf1e794d5",
+        "epoch": 561,
+        "seed": 42,
+        "architecture": "multihead",
+        "arm": "A_point_dns",
+        "first_frame": 0,
+        "last_frame": 99
+      },
+      "image_sha256": "7d6ce6282196c3422332c91abcae9d8d9614ce7c294a87dd2cb642215baa5acb",
+      "local_pdf": "experiment/report_figures/results/architecture_gallery_best_5windows/A_point_dns_u_f0_99_frame0050_best.pdf",
+      "original_png": "experiment/report_figures/results/architecture_gallery_best_5windows/A_point_dns_u_f0_99_frame0050_best.png",
+      "original_png_sha256": "ba9ce7c002610f0d977b98010e515d9a4c793cea3a30593f6af0e47256bbb493",
+      "web_encoding": "Lossless WebP; decoded RGB pixels verified identical to the source PNG."
+    },
+    {
+      "arm": "A_point_dns",
+      "component": "v",
+      "first_frame": 0,
+      "last_frame": 99,
+      "frame": 50,
+      "seed": 42,
+      "checkpoint": "best",
+      "image": "assets/architecture-gallery/A_point_dns_v_f0_99_frame0050_best.webp",
+      "width": 2100,
+      "height": 1087,
+      "title": "v | Point-sampled DNS u/v labels | window 0–99 | frame 50 | seed 42",
+      "alt": "v: DNS versus single-head and multi-head, Point-sampled DNS labels, frame 50; full fields and own-profile fluctuations",
+      "caption": "Point-sampled DNS u/v labels · seed 42 · frames 0–99 · representative frame 50 · central plane z50. Columns: DNS, single-head and multi-head. Top: full v; bottom: each field’s own y-dependent profile over all 100 frames removed. Velocity is shown in native units. DNS-based colour limits are shared across both architectures and all three label choices for this field/window; extreme values are clipped at the colour-bar limits. Each model uses its own best held-out-u/v checkpoint; w and pressure are not supervised. Images use every native DNS node inside PIV coverage. The tables retain the existing stride-4 grid and pool all 100 frames.",
+      "pressure_display_scale": null,
+      "full_colour_limits": [
+        -0.12431196615099911,
+        0.12431196615099911
+      ],
+      "fluct_colour_limits": [
+        -0.11997274576619318,
+        0.11997274576619318
+      ],
+      "single_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1445507_singlehead_labels_2windows/job_1445507_0_singlehead_A_point_dns_uv_f0_99/model.pt",
+        "checkpoint_sha256": "e9349f7f8239d745fee1ff5d45a87985839a0edaf8fa71698608993a0a161057",
+        "epoch": 580,
+        "seed": 42,
+        "architecture": "single_head",
+        "arm": "A_point_dns",
+        "first_frame": 0,
+        "last_frame": 99
+      },
+      "multi_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_0_A_point_dns_uv_f0_99/model.pt",
+        "checkpoint_sha256": "c3a6d4cdc0fabef98f0f3846621dcd77253ff99b658e260f3bcaceaaf1e794d5",
+        "epoch": 561,
+        "seed": 42,
+        "architecture": "multihead",
+        "arm": "A_point_dns",
+        "first_frame": 0,
+        "last_frame": 99
+      },
+      "image_sha256": "1d623a34aa9b0f475c9e8f47a183db329b6de53ecd057d465b47c6d207a20803",
+      "local_pdf": "experiment/report_figures/results/architecture_gallery_best_5windows/A_point_dns_v_f0_99_frame0050_best.pdf",
+      "original_png": "experiment/report_figures/results/architecture_gallery_best_5windows/A_point_dns_v_f0_99_frame0050_best.png",
+      "original_png_sha256": "a056e1163cc4c5b7c6744ffb2f44c5a429e609af36c3cd612529ad61b8974a25",
+      "web_encoding": "Lossless WebP; decoded RGB pixels verified identical to the source PNG."
+    },
+    {
+      "arm": "A_point_dns",
+      "component": "w",
+      "first_frame": 0,
+      "last_frame": 99,
+      "frame": 50,
+      "seed": 42,
+      "checkpoint": "best",
+      "image": "assets/architecture-gallery/A_point_dns_w_f0_99_frame0050_best.webp",
+      "width": 2100,
+      "height": 1087,
+      "title": "w | Point-sampled DNS u/v labels | window 0–99 | frame 50 | seed 42",
+      "alt": "w: DNS versus single-head and multi-head, Point-sampled DNS labels, frame 50; full fields and own-profile fluctuations",
+      "caption": "Point-sampled DNS u/v labels · seed 42 · frames 0–99 · representative frame 50 · central plane z50. Columns: DNS, single-head and multi-head. Top: full w; bottom: each field’s own y-dependent profile over all 100 frames removed. Velocity is shown in native units. DNS-based colour limits are shared across both architectures and all three label choices for this field/window; extreme values are clipped at the colour-bar limits. Each model uses its own best held-out-u/v checkpoint; w and pressure are not supervised. Images use every native DNS node inside PIV coverage. The tables retain the existing stride-4 grid and pool all 100 frames.",
+      "pressure_display_scale": null,
+      "full_colour_limits": [
+        -0.1401029205322266,
+        0.1401029205322266
+      ],
+      "fluct_colour_limits": [
+        -0.13974519501200083,
+        0.13974519501200083
+      ],
+      "single_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1445507_singlehead_labels_2windows/job_1445507_0_singlehead_A_point_dns_uv_f0_99/model.pt",
+        "checkpoint_sha256": "e9349f7f8239d745fee1ff5d45a87985839a0edaf8fa71698608993a0a161057",
+        "epoch": 580,
+        "seed": 42,
+        "architecture": "single_head",
+        "arm": "A_point_dns",
+        "first_frame": 0,
+        "last_frame": 99
+      },
+      "multi_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_0_A_point_dns_uv_f0_99/model.pt",
+        "checkpoint_sha256": "c3a6d4cdc0fabef98f0f3846621dcd77253ff99b658e260f3bcaceaaf1e794d5",
+        "epoch": 561,
+        "seed": 42,
+        "architecture": "multihead",
+        "arm": "A_point_dns",
+        "first_frame": 0,
+        "last_frame": 99
+      },
+      "image_sha256": "4ec8287bef51b56cb5e07602e1c10616bcd7bc0241dc8b023957c39111652ea9",
+      "local_pdf": "experiment/report_figures/results/architecture_gallery_best_5windows/A_point_dns_w_f0_99_frame0050_best.pdf",
+      "original_png": "experiment/report_figures/results/architecture_gallery_best_5windows/A_point_dns_w_f0_99_frame0050_best.png",
+      "original_png_sha256": "c39804b6ab39caf72abc75f96df621c56690d2b965d7d90bd1b52184972ea6cd",
+      "web_encoding": "Lossless WebP; decoded RGB pixels verified identical to the source PNG."
+    },
+    {
+      "arm": "A_point_dns",
+      "component": "pressure_over_density",
+      "first_frame": 0,
+      "last_frame": 99,
+      "frame": 50,
+      "seed": 42,
+      "checkpoint": "best",
+      "image": "assets/architecture-gallery/A_point_dns_pressure_over_density_f0_99_frame0050_best.webp",
+      "width": 2100,
+      "height": 1087,
+      "title": "Pressure | Point-sampled DNS u/v labels | window 0–99 | frame 50 | seed 42",
+      "alt": "Pressure: DNS versus single-head and multi-head, Point-sampled DNS labels, frame 50; full fields and own-profile fluctuations",
+      "caption": "Point-sampled DNS u/v labels · seed 42 · frames 0–99 · representative frame 50 · central plane z50. Columns: DNS, single-head and multi-head. Top: full Pressure; bottom: each field’s own y-dependent profile over all 100 frames removed. Pressure is gauge-aligned per frame; all panels divide by the same DNS pressure-fluctuation RMS. DNS-based colour limits are shared across both architectures and all three label choices for this field/window; extreme values are clipped at the colour-bar limits. Each model uses its own best held-out-u/v checkpoint; w and pressure are not supervised. Images use every native DNS node inside PIV coverage. The tables retain the existing stride-4 grid and pool all 100 frames.",
+      "pressure_display_scale": 0.0037971247839962627,
+      "full_colour_limits": [
+        -3.586434121891623,
+        3.586434121891623
+      ],
+      "fluct_colour_limits": [
+        -3.499091183632788,
+        3.499091183632788
+      ],
+      "single_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1445507_singlehead_labels_2windows/job_1445507_0_singlehead_A_point_dns_uv_f0_99/model.pt",
+        "checkpoint_sha256": "e9349f7f8239d745fee1ff5d45a87985839a0edaf8fa71698608993a0a161057",
+        "epoch": 580,
+        "seed": 42,
+        "architecture": "single_head",
+        "arm": "A_point_dns",
+        "first_frame": 0,
+        "last_frame": 99
+      },
+      "multi_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_0_A_point_dns_uv_f0_99/model.pt",
+        "checkpoint_sha256": "c3a6d4cdc0fabef98f0f3846621dcd77253ff99b658e260f3bcaceaaf1e794d5",
+        "epoch": 561,
+        "seed": 42,
+        "architecture": "multihead",
+        "arm": "A_point_dns",
+        "first_frame": 0,
+        "last_frame": 99
+      },
+      "image_sha256": "8672da90c6c709e49997e084338780904c5a41cb5eac2cefe30888ec0a2d3c9c",
+      "local_pdf": "experiment/report_figures/results/architecture_gallery_best_5windows/A_point_dns_pressure_over_density_f0_99_frame0050_best.pdf",
+      "original_png": "experiment/report_figures/results/architecture_gallery_best_5windows/A_point_dns_pressure_over_density_f0_99_frame0050_best.png",
+      "original_png_sha256": "463a09af3cc89f565bc64cab9921c3f90f0bf4e0f01b8d64820d794d64d7b757",
+      "web_encoding": "Lossless WebP; decoded RGB pixels verified identical to the source PNG."
+    },
+    {
+      "arm": "B_window_dns",
+      "component": "u",
+      "first_frame": 0,
+      "last_frame": 99,
+      "frame": 50,
+      "seed": 42,
+      "checkpoint": "best",
+      "image": "assets/architecture-gallery/B_window_dns_u_f0_99_frame0050_best.webp",
+      "width": 2100,
+      "height": 1087,
+      "title": "u | Window-averaged DNS u/v labels | window 0–99 | frame 50 | seed 42",
+      "alt": "u: DNS versus single-head and multi-head, Window-averaged DNS labels, frame 50; full fields and own-profile fluctuations",
+      "caption": "Window-averaged DNS u/v labels · seed 42 · frames 0–99 · representative frame 50 · central plane z50. Columns: DNS, single-head and multi-head. Top: full u; bottom: each field’s own y-dependent profile over all 100 frames removed. Velocity is shown in native units. DNS-based colour limits are shared across both architectures and all three label choices for this field/window; extreme values are clipped at the colour-bar limits. Each model uses its own best held-out-u/v checkpoint; w and pressure are not supervised. Images use every native DNS node inside PIV coverage. The tables retain the existing stride-4 grid and pool all 100 frames.",
+      "pressure_display_scale": null,
+      "full_colour_limits": [
+        0.6601411056518555,
+        1.1930402648448943
+      ],
+      "fluct_colour_limits": [
+        -0.17021010665864958,
+        0.17021010665864958
+      ],
+      "single_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1445507_singlehead_labels_2windows/job_1445507_2_singlehead_B_window_dns_uv_f0_99/model.pt",
+        "checkpoint_sha256": "630975dd90a94bc40c7e10fcbfbf994e424fc43d8d5724108a0781c95348c75e",
+        "epoch": 731,
+        "seed": 42,
+        "architecture": "single_head",
+        "arm": "B_window_dns",
+        "first_frame": 0,
+        "last_frame": 99
+      },
+      "multi_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_5_B_window_dns_uv_f0_99/model.pt",
+        "checkpoint_sha256": "226e8816b69403b17b91946b5a65e389cbd88118a97804f452cd3c7cca9a7074",
+        "epoch": 692,
+        "seed": 42,
+        "architecture": "multihead",
+        "arm": "B_window_dns",
+        "first_frame": 0,
+        "last_frame": 99
+      },
+      "image_sha256": "ca1b2d1c5ae3914d05484ffcc1776f9651de6f413e9373c3e3d7abb1b5c54d8e",
+      "local_pdf": "experiment/report_figures/results/architecture_gallery_best_5windows/B_window_dns_u_f0_99_frame0050_best.pdf",
+      "original_png": "experiment/report_figures/results/architecture_gallery_best_5windows/B_window_dns_u_f0_99_frame0050_best.png",
+      "original_png_sha256": "1d09b5a104d260ae03696aac1276c44e4241fe4fe36f74685ca6389901f370d5",
+      "web_encoding": "Lossless WebP; decoded RGB pixels verified identical to the source PNG."
+    },
+    {
+      "arm": "B_window_dns",
+      "component": "v",
+      "first_frame": 0,
+      "last_frame": 99,
+      "frame": 50,
+      "seed": 42,
+      "checkpoint": "best",
+      "image": "assets/architecture-gallery/B_window_dns_v_f0_99_frame0050_best.webp",
+      "width": 2100,
+      "height": 1087,
+      "title": "v | Window-averaged DNS u/v labels | window 0–99 | frame 50 | seed 42",
+      "alt": "v: DNS versus single-head and multi-head, Window-averaged DNS labels, frame 50; full fields and own-profile fluctuations",
+      "caption": "Window-averaged DNS u/v labels · seed 42 · frames 0–99 · representative frame 50 · central plane z50. Columns: DNS, single-head and multi-head. Top: full v; bottom: each field’s own y-dependent profile over all 100 frames removed. Velocity is shown in native units. DNS-based colour limits are shared across both architectures and all three label choices for this field/window; extreme values are clipped at the colour-bar limits. Each model uses its own best held-out-u/v checkpoint; w and pressure are not supervised. Images use every native DNS node inside PIV coverage. The tables retain the existing stride-4 grid and pool all 100 frames.",
+      "pressure_display_scale": null,
+      "full_colour_limits": [
+        -0.12431196615099911,
+        0.12431196615099911
+      ],
+      "fluct_colour_limits": [
+        -0.11997274576619318,
+        0.11997274576619318
+      ],
+      "single_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1445507_singlehead_labels_2windows/job_1445507_2_singlehead_B_window_dns_uv_f0_99/model.pt",
+        "checkpoint_sha256": "630975dd90a94bc40c7e10fcbfbf994e424fc43d8d5724108a0781c95348c75e",
+        "epoch": 731,
+        "seed": 42,
+        "architecture": "single_head",
+        "arm": "B_window_dns",
+        "first_frame": 0,
+        "last_frame": 99
+      },
+      "multi_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_5_B_window_dns_uv_f0_99/model.pt",
+        "checkpoint_sha256": "226e8816b69403b17b91946b5a65e389cbd88118a97804f452cd3c7cca9a7074",
+        "epoch": 692,
+        "seed": 42,
+        "architecture": "multihead",
+        "arm": "B_window_dns",
+        "first_frame": 0,
+        "last_frame": 99
+      },
+      "image_sha256": "10dd476a79ece6ec53ebd0a569c10c5b50d3480239f63e45e387f4880256b870",
+      "local_pdf": "experiment/report_figures/results/architecture_gallery_best_5windows/B_window_dns_v_f0_99_frame0050_best.pdf",
+      "original_png": "experiment/report_figures/results/architecture_gallery_best_5windows/B_window_dns_v_f0_99_frame0050_best.png",
+      "original_png_sha256": "e2f869584b0636ac0c8860e57ab5a49352c976ab563d38ec1212584ebed5818f",
+      "web_encoding": "Lossless WebP; decoded RGB pixels verified identical to the source PNG."
+    },
+    {
+      "arm": "B_window_dns",
+      "component": "w",
+      "first_frame": 0,
+      "last_frame": 99,
+      "frame": 50,
+      "seed": 42,
+      "checkpoint": "best",
+      "image": "assets/architecture-gallery/B_window_dns_w_f0_99_frame0050_best.webp",
+      "width": 2100,
+      "height": 1087,
+      "title": "w | Window-averaged DNS u/v labels | window 0–99 | frame 50 | seed 42",
+      "alt": "w: DNS versus single-head and multi-head, Window-averaged DNS labels, frame 50; full fields and own-profile fluctuations",
+      "caption": "Window-averaged DNS u/v labels · seed 42 · frames 0–99 · representative frame 50 · central plane z50. Columns: DNS, single-head and multi-head. Top: full w; bottom: each field’s own y-dependent profile over all 100 frames removed. Velocity is shown in native units. DNS-based colour limits are shared across both architectures and all three label choices for this field/window; extreme values are clipped at the colour-bar limits. Each model uses its own best held-out-u/v checkpoint; w and pressure are not supervised. Images use every native DNS node inside PIV coverage. The tables retain the existing stride-4 grid and pool all 100 frames.",
+      "pressure_display_scale": null,
+      "full_colour_limits": [
+        -0.1401029205322266,
+        0.1401029205322266
+      ],
+      "fluct_colour_limits": [
+        -0.13974519501200083,
+        0.13974519501200083
+      ],
+      "single_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1445507_singlehead_labels_2windows/job_1445507_2_singlehead_B_window_dns_uv_f0_99/model.pt",
+        "checkpoint_sha256": "630975dd90a94bc40c7e10fcbfbf994e424fc43d8d5724108a0781c95348c75e",
+        "epoch": 731,
+        "seed": 42,
+        "architecture": "single_head",
+        "arm": "B_window_dns",
+        "first_frame": 0,
+        "last_frame": 99
+      },
+      "multi_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_5_B_window_dns_uv_f0_99/model.pt",
+        "checkpoint_sha256": "226e8816b69403b17b91946b5a65e389cbd88118a97804f452cd3c7cca9a7074",
+        "epoch": 692,
+        "seed": 42,
+        "architecture": "multihead",
+        "arm": "B_window_dns",
+        "first_frame": 0,
+        "last_frame": 99
+      },
+      "image_sha256": "dbc63eca10d507687a8c90351cbb7406df52b4554248d8d77c96585040022637",
+      "local_pdf": "experiment/report_figures/results/architecture_gallery_best_5windows/B_window_dns_w_f0_99_frame0050_best.pdf",
+      "original_png": "experiment/report_figures/results/architecture_gallery_best_5windows/B_window_dns_w_f0_99_frame0050_best.png",
+      "original_png_sha256": "ab93251e84503931af81fe937b1de78ad46d3270771a143fb50f0e89e03d96de",
+      "web_encoding": "Lossless WebP; decoded RGB pixels verified identical to the source PNG."
+    },
+    {
+      "arm": "B_window_dns",
+      "component": "pressure_over_density",
+      "first_frame": 0,
+      "last_frame": 99,
+      "frame": 50,
+      "seed": 42,
+      "checkpoint": "best",
+      "image": "assets/architecture-gallery/B_window_dns_pressure_over_density_f0_99_frame0050_best.webp",
+      "width": 2100,
+      "height": 1087,
+      "title": "Pressure | Window-averaged DNS u/v labels | window 0–99 | frame 50 | seed 42",
+      "alt": "Pressure: DNS versus single-head and multi-head, Window-averaged DNS labels, frame 50; full fields and own-profile fluctuations",
+      "caption": "Window-averaged DNS u/v labels · seed 42 · frames 0–99 · representative frame 50 · central plane z50. Columns: DNS, single-head and multi-head. Top: full Pressure; bottom: each field’s own y-dependent profile over all 100 frames removed. Pressure is gauge-aligned per frame; all panels divide by the same DNS pressure-fluctuation RMS. DNS-based colour limits are shared across both architectures and all three label choices for this field/window; extreme values are clipped at the colour-bar limits. Each model uses its own best held-out-u/v checkpoint; w and pressure are not supervised. Images use every native DNS node inside PIV coverage. The tables retain the existing stride-4 grid and pool all 100 frames.",
+      "pressure_display_scale": 0.0037971247839962627,
+      "full_colour_limits": [
+        -3.586434121891623,
+        3.586434121891623
+      ],
+      "fluct_colour_limits": [
+        -3.499091183632788,
+        3.499091183632788
+      ],
+      "single_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1445507_singlehead_labels_2windows/job_1445507_2_singlehead_B_window_dns_uv_f0_99/model.pt",
+        "checkpoint_sha256": "630975dd90a94bc40c7e10fcbfbf994e424fc43d8d5724108a0781c95348c75e",
+        "epoch": 731,
+        "seed": 42,
+        "architecture": "single_head",
+        "arm": "B_window_dns",
+        "first_frame": 0,
+        "last_frame": 99
+      },
+      "multi_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_5_B_window_dns_uv_f0_99/model.pt",
+        "checkpoint_sha256": "226e8816b69403b17b91946b5a65e389cbd88118a97804f452cd3c7cca9a7074",
+        "epoch": 692,
+        "seed": 42,
+        "architecture": "multihead",
+        "arm": "B_window_dns",
+        "first_frame": 0,
+        "last_frame": 99
+      },
+      "image_sha256": "ad0ab31fbcb8fac5275167147792d4e50bcfaeeff2897e7ac6a683945298e351",
+      "local_pdf": "experiment/report_figures/results/architecture_gallery_best_5windows/B_window_dns_pressure_over_density_f0_99_frame0050_best.pdf",
+      "original_png": "experiment/report_figures/results/architecture_gallery_best_5windows/B_window_dns_pressure_over_density_f0_99_frame0050_best.png",
+      "original_png_sha256": "29b7c63f4fa9cb22398b3e24b00e81bae05f61138eb4aaa3861d022be1779eaa",
+      "web_encoding": "Lossless WebP; decoded RGB pixels verified identical to the source PNG."
+    },
+    {
+      "arm": "C_openpiv",
+      "component": "u",
+      "first_frame": 0,
+      "last_frame": 99,
+      "frame": 50,
+      "seed": 42,
+      "checkpoint": "best",
+      "image": "assets/architecture-gallery/C_openpiv_u_f0_99_frame0050_best.webp",
+      "width": 2100,
+      "height": 1087,
+      "title": "u | OpenPIV u/v labels | window 0–99 | frame 50 | seed 42",
+      "alt": "u: DNS versus single-head and multi-head, OpenPIV labels, frame 50; full fields and own-profile fluctuations",
+      "caption": "OpenPIV u/v labels · seed 42 · frames 0–99 · representative frame 50 · central plane z50. Columns: DNS, single-head and multi-head. Top: full u; bottom: each field’s own y-dependent profile over all 100 frames removed. Velocity is shown in native units. DNS-based colour limits are shared across both architectures and all three label choices for this field/window; extreme values are clipped at the colour-bar limits. Each model uses its own best held-out-u/v checkpoint; w and pressure are not supervised. Images use every native DNS node inside PIV coverage. The tables retain the existing stride-4 grid and pool all 100 frames.",
+      "pressure_display_scale": null,
+      "full_colour_limits": [
+        0.6601411056518555,
+        1.1930402648448943
+      ],
+      "fluct_colour_limits": [
+        -0.17021010665864958,
+        0.17021010665864958
+      ],
+      "single_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1445507_singlehead_labels_2windows/job_1445507_4_singlehead_C_openpiv_uv_f0_99/model.pt",
+        "checkpoint_sha256": "360a90e247902431334e0d654dd68c1f12b7f200daab1f388b285df8a062ed4e",
+        "epoch": 712,
+        "seed": 42,
+        "architecture": "single_head",
+        "arm": "C_openpiv",
+        "first_frame": 0,
+        "last_frame": 99
+      },
+      "multi_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_10_C_openpiv_uv_f0_99/model.pt",
+        "checkpoint_sha256": "6b174f1f628fd6aea6163767959917a24ce0766544ca764554138a4444dd61c6",
+        "epoch": 719,
+        "seed": 42,
+        "architecture": "multihead",
+        "arm": "C_openpiv",
+        "first_frame": 0,
+        "last_frame": 99
+      },
+      "image_sha256": "417565f85c6932c352510b3079927944ba8ae90663f7977a3ba10f7f061d26a6",
+      "local_pdf": "experiment/report_figures/results/architecture_gallery_best_5windows/C_openpiv_u_f0_99_frame0050_best.pdf",
+      "original_png": "experiment/report_figures/results/architecture_gallery_best_5windows/C_openpiv_u_f0_99_frame0050_best.png",
+      "original_png_sha256": "d6b11d739e09e80bba12d63d65660c951092bb170a1684c820390d5bcc14298e",
+      "web_encoding": "Lossless WebP; decoded RGB pixels verified identical to the source PNG."
+    },
+    {
+      "arm": "C_openpiv",
+      "component": "v",
+      "first_frame": 0,
+      "last_frame": 99,
+      "frame": 50,
+      "seed": 42,
+      "checkpoint": "best",
+      "image": "assets/architecture-gallery/C_openpiv_v_f0_99_frame0050_best.webp",
+      "width": 2100,
+      "height": 1087,
+      "title": "v | OpenPIV u/v labels | window 0–99 | frame 50 | seed 42",
+      "alt": "v: DNS versus single-head and multi-head, OpenPIV labels, frame 50; full fields and own-profile fluctuations",
+      "caption": "OpenPIV u/v labels · seed 42 · frames 0–99 · representative frame 50 · central plane z50. Columns: DNS, single-head and multi-head. Top: full v; bottom: each field’s own y-dependent profile over all 100 frames removed. Velocity is shown in native units. DNS-based colour limits are shared across both architectures and all three label choices for this field/window; extreme values are clipped at the colour-bar limits. Each model uses its own best held-out-u/v checkpoint; w and pressure are not supervised. Images use every native DNS node inside PIV coverage. The tables retain the existing stride-4 grid and pool all 100 frames.",
+      "pressure_display_scale": null,
+      "full_colour_limits": [
+        -0.12431196615099911,
+        0.12431196615099911
+      ],
+      "fluct_colour_limits": [
+        -0.11997274576619318,
+        0.11997274576619318
+      ],
+      "single_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1445507_singlehead_labels_2windows/job_1445507_4_singlehead_C_openpiv_uv_f0_99/model.pt",
+        "checkpoint_sha256": "360a90e247902431334e0d654dd68c1f12b7f200daab1f388b285df8a062ed4e",
+        "epoch": 712,
+        "seed": 42,
+        "architecture": "single_head",
+        "arm": "C_openpiv",
+        "first_frame": 0,
+        "last_frame": 99
+      },
+      "multi_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_10_C_openpiv_uv_f0_99/model.pt",
+        "checkpoint_sha256": "6b174f1f628fd6aea6163767959917a24ce0766544ca764554138a4444dd61c6",
+        "epoch": 719,
+        "seed": 42,
+        "architecture": "multihead",
+        "arm": "C_openpiv",
+        "first_frame": 0,
+        "last_frame": 99
+      },
+      "image_sha256": "5fce98402bd11703f44237a4a0b496c32d54282747e5d28cb82e3617a53cf636",
+      "local_pdf": "experiment/report_figures/results/architecture_gallery_best_5windows/C_openpiv_v_f0_99_frame0050_best.pdf",
+      "original_png": "experiment/report_figures/results/architecture_gallery_best_5windows/C_openpiv_v_f0_99_frame0050_best.png",
+      "original_png_sha256": "4292f4a7dd0f2f6c2c1806d6684c2e200dac396ef6f752a2ae5c1b63aa785225",
+      "web_encoding": "Lossless WebP; decoded RGB pixels verified identical to the source PNG."
+    },
+    {
+      "arm": "C_openpiv",
+      "component": "w",
+      "first_frame": 0,
+      "last_frame": 99,
+      "frame": 50,
+      "seed": 42,
+      "checkpoint": "best",
+      "image": "assets/architecture-gallery/C_openpiv_w_f0_99_frame0050_best.webp",
+      "width": 2100,
+      "height": 1087,
+      "title": "w | OpenPIV u/v labels | window 0–99 | frame 50 | seed 42",
+      "alt": "w: DNS versus single-head and multi-head, OpenPIV labels, frame 50; full fields and own-profile fluctuations",
+      "caption": "OpenPIV u/v labels · seed 42 · frames 0–99 · representative frame 50 · central plane z50. Columns: DNS, single-head and multi-head. Top: full w; bottom: each field’s own y-dependent profile over all 100 frames removed. Velocity is shown in native units. DNS-based colour limits are shared across both architectures and all three label choices for this field/window; extreme values are clipped at the colour-bar limits. Each model uses its own best held-out-u/v checkpoint; w and pressure are not supervised. Images use every native DNS node inside PIV coverage. The tables retain the existing stride-4 grid and pool all 100 frames.",
+      "pressure_display_scale": null,
+      "full_colour_limits": [
+        -0.1401029205322266,
+        0.1401029205322266
+      ],
+      "fluct_colour_limits": [
+        -0.13974519501200083,
+        0.13974519501200083
+      ],
+      "single_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1445507_singlehead_labels_2windows/job_1445507_4_singlehead_C_openpiv_uv_f0_99/model.pt",
+        "checkpoint_sha256": "360a90e247902431334e0d654dd68c1f12b7f200daab1f388b285df8a062ed4e",
+        "epoch": 712,
+        "seed": 42,
+        "architecture": "single_head",
+        "arm": "C_openpiv",
+        "first_frame": 0,
+        "last_frame": 99
+      },
+      "multi_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_10_C_openpiv_uv_f0_99/model.pt",
+        "checkpoint_sha256": "6b174f1f628fd6aea6163767959917a24ce0766544ca764554138a4444dd61c6",
+        "epoch": 719,
+        "seed": 42,
+        "architecture": "multihead",
+        "arm": "C_openpiv",
+        "first_frame": 0,
+        "last_frame": 99
+      },
+      "image_sha256": "472529071b96884efbc479e58d6a9e1d181c96eff1d0c2a4f48119fe63bae65d",
+      "local_pdf": "experiment/report_figures/results/architecture_gallery_best_5windows/C_openpiv_w_f0_99_frame0050_best.pdf",
+      "original_png": "experiment/report_figures/results/architecture_gallery_best_5windows/C_openpiv_w_f0_99_frame0050_best.png",
+      "original_png_sha256": "0b6bd4f95aafa75dca72f33c7898321c83fda4b7615f9a5e82727be8e6ddf37c",
+      "web_encoding": "Lossless WebP; decoded RGB pixels verified identical to the source PNG."
+    },
+    {
+      "arm": "C_openpiv",
+      "component": "pressure_over_density",
+      "first_frame": 0,
+      "last_frame": 99,
+      "frame": 50,
+      "seed": 42,
+      "checkpoint": "best",
+      "image": "assets/architecture-gallery/C_openpiv_pressure_over_density_f0_99_frame0050_best.webp",
+      "width": 2100,
+      "height": 1087,
+      "title": "Pressure | OpenPIV u/v labels | window 0–99 | frame 50 | seed 42",
+      "alt": "Pressure: DNS versus single-head and multi-head, OpenPIV labels, frame 50; full fields and own-profile fluctuations",
+      "caption": "OpenPIV u/v labels · seed 42 · frames 0–99 · representative frame 50 · central plane z50. Columns: DNS, single-head and multi-head. Top: full Pressure; bottom: each field’s own y-dependent profile over all 100 frames removed. Pressure is gauge-aligned per frame; all panels divide by the same DNS pressure-fluctuation RMS. DNS-based colour limits are shared across both architectures and all three label choices for this field/window; extreme values are clipped at the colour-bar limits. Each model uses its own best held-out-u/v checkpoint; w and pressure are not supervised. Images use every native DNS node inside PIV coverage. The tables retain the existing stride-4 grid and pool all 100 frames.",
+      "pressure_display_scale": 0.0037971247839962627,
+      "full_colour_limits": [
+        -3.586434121891623,
+        3.586434121891623
+      ],
+      "fluct_colour_limits": [
+        -3.499091183632788,
+        3.499091183632788
+      ],
+      "single_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1445507_singlehead_labels_2windows/job_1445507_4_singlehead_C_openpiv_uv_f0_99/model.pt",
+        "checkpoint_sha256": "360a90e247902431334e0d654dd68c1f12b7f200daab1f388b285df8a062ed4e",
+        "epoch": 712,
+        "seed": 42,
+        "architecture": "single_head",
+        "arm": "C_openpiv",
+        "first_frame": 0,
+        "last_frame": 99
+      },
+      "multi_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_10_C_openpiv_uv_f0_99/model.pt",
+        "checkpoint_sha256": "6b174f1f628fd6aea6163767959917a24ce0766544ca764554138a4444dd61c6",
+        "epoch": 719,
+        "seed": 42,
+        "architecture": "multihead",
+        "arm": "C_openpiv",
+        "first_frame": 0,
+        "last_frame": 99
+      },
+      "image_sha256": "47493521674d4395c6f5c73043fef130cda940bbdc5fa6b0c19efeb321c6c8fa",
+      "local_pdf": "experiment/report_figures/results/architecture_gallery_best_5windows/C_openpiv_pressure_over_density_f0_99_frame0050_best.pdf",
+      "original_png": "experiment/report_figures/results/architecture_gallery_best_5windows/C_openpiv_pressure_over_density_f0_99_frame0050_best.png",
+      "original_png_sha256": "10ee9b323cbb5fdbb4675a42cc820bfe75a6976c18510fc2db8825174c7e65b7",
+      "web_encoding": "Lossless WebP; decoded RGB pixels verified identical to the source PNG."
+    },
+    {
+      "arm": "A_point_dns",
+      "component": "u",
+      "first_frame": 225,
+      "last_frame": 324,
+      "frame": 275,
+      "seed": 42,
+      "checkpoint": "best",
+      "image": "assets/architecture-gallery/A_point_dns_u_f225_324_frame0275_best.webp",
+      "width": 2100,
+      "height": 1087,
+      "title": "u | Point-sampled DNS u/v labels | window 225–324 | frame 275 | seed 42",
+      "alt": "u: DNS versus single-head and multi-head, Point-sampled DNS labels, frame 275; full fields and own-profile fluctuations",
+      "caption": "Point-sampled DNS u/v labels · seed 42 · frames 225–324 · representative frame 275 · central plane z50. Columns: DNS, single-head and multi-head. Top: full u; bottom: each field’s own y-dependent profile over all 100 frames removed. Velocity is shown in native units. DNS-based colour limits are shared across both architectures and all three label choices for this field/window; extreme values are clipped at the colour-bar limits. Each model uses its own best held-out-u/v checkpoint; w and pressure are not supervised. Images use every native DNS node inside PIV coverage. The tables retain the existing stride-4 grid and pool all 100 frames.",
+      "pressure_display_scale": null,
+      "full_colour_limits": [
+        0.6548352116346359,
+        1.189585485458374
+      ],
+      "fluct_colour_limits": [
+        -0.16606555218497507,
+        0.16606555218497507
+      ],
+      "single_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1474726_singlehead_labels_5windows/job_1474726_1_singlehead_A_point_dns_uv_f225_324/model.pt",
+        "checkpoint_sha256": "22c3f699861621072f8befa015f1c78eb8e7786a78fb6c20bebb7f144c94fa46",
+        "epoch": 695,
+        "seed": 42,
+        "architecture": "single_head",
+        "arm": "A_point_dns",
+        "first_frame": 225,
+        "last_frame": 324
+      },
+      "multi_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_1_A_point_dns_uv_f225_324/model.pt",
+        "checkpoint_sha256": "674c36600f47e6fc7df0048a070592623a93be797c7ac4a19a9f6cedf6efe36d",
+        "epoch": 669,
+        "seed": 42,
+        "architecture": "multihead",
+        "arm": "A_point_dns",
+        "first_frame": 225,
+        "last_frame": 324
+      },
+      "image_sha256": "c62f922c96195ec7ac032afdb9a960533f3f6c11ee8432c8daa99721a19ecb27",
+      "local_pdf": "experiment/report_figures/results/architecture_gallery_best_5windows/A_point_dns_u_f225_324_frame0275_best.pdf",
+      "original_png": "experiment/report_figures/results/architecture_gallery_best_5windows/A_point_dns_u_f225_324_frame0275_best.png",
+      "original_png_sha256": "61b970e3dd3f67045860d2892581bd6fde89d5d00130a7aedeffafebf79b7c94",
+      "web_encoding": "Lossless WebP; decoded RGB pixels verified identical to the source PNG."
+    },
+    {
+      "arm": "A_point_dns",
+      "component": "v",
+      "first_frame": 225,
+      "last_frame": 324,
+      "frame": 275,
+      "seed": 42,
+      "checkpoint": "best",
+      "image": "assets/architecture-gallery/A_point_dns_v_f225_324_frame0275_best.webp",
+      "width": 2100,
+      "height": 1087,
+      "title": "v | Point-sampled DNS u/v labels | window 225–324 | frame 275 | seed 42",
+      "alt": "v: DNS versus single-head and multi-head, Point-sampled DNS labels, frame 275; full fields and own-profile fluctuations",
+      "caption": "Point-sampled DNS u/v labels · seed 42 · frames 225–324 · representative frame 275 · central plane z50. Columns: DNS, single-head and multi-head. Top: full v; bottom: each field’s own y-dependent profile over all 100 frames removed. Velocity is shown in native units. DNS-based colour limits are shared across both architectures and all three label choices for this field/window; extreme values are clipped at the colour-bar limits. Each model uses its own best held-out-u/v checkpoint; w and pressure are not supervised. Images use every native DNS node inside PIV coverage. The tables retain the existing stride-4 grid and pool all 100 frames.",
+      "pressure_display_scale": null,
+      "full_colour_limits": [
+        -0.12305892780423171,
+        0.12305892780423171
+      ],
+      "fluct_colour_limits": [
+        -0.11856329836746633,
+        0.11856329836746633
+      ],
+      "single_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1474726_singlehead_labels_5windows/job_1474726_1_singlehead_A_point_dns_uv_f225_324/model.pt",
+        "checkpoint_sha256": "22c3f699861621072f8befa015f1c78eb8e7786a78fb6c20bebb7f144c94fa46",
+        "epoch": 695,
+        "seed": 42,
+        "architecture": "single_head",
+        "arm": "A_point_dns",
+        "first_frame": 225,
+        "last_frame": 324
+      },
+      "multi_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_1_A_point_dns_uv_f225_324/model.pt",
+        "checkpoint_sha256": "674c36600f47e6fc7df0048a070592623a93be797c7ac4a19a9f6cedf6efe36d",
+        "epoch": 669,
+        "seed": 42,
+        "architecture": "multihead",
+        "arm": "A_point_dns",
+        "first_frame": 225,
+        "last_frame": 324
+      },
+      "image_sha256": "c947326ac05bc4f84053c6f4ebee6bf21e4356de861d697335158f85f588b57b",
+      "local_pdf": "experiment/report_figures/results/architecture_gallery_best_5windows/A_point_dns_v_f225_324_frame0275_best.pdf",
+      "original_png": "experiment/report_figures/results/architecture_gallery_best_5windows/A_point_dns_v_f225_324_frame0275_best.png",
+      "original_png_sha256": "29908e97821b6883edad9bb2d7ff4417184e782e41d784d795ba7e3c8d68fa29",
+      "web_encoding": "Lossless WebP; decoded RGB pixels verified identical to the source PNG."
+    },
+    {
+      "arm": "A_point_dns",
+      "component": "w",
+      "first_frame": 225,
+      "last_frame": 324,
+      "frame": 275,
+      "seed": 42,
+      "checkpoint": "best",
+      "image": "assets/architecture-gallery/A_point_dns_w_f225_324_frame0275_best.webp",
+      "width": 2100,
+      "height": 1087,
+      "title": "w | Point-sampled DNS u/v labels | window 225–324 | frame 275 | seed 42",
+      "alt": "w: DNS versus single-head and multi-head, Point-sampled DNS labels, frame 275; full fields and own-profile fluctuations",
+      "caption": "Point-sampled DNS u/v labels · seed 42 · frames 225–324 · representative frame 275 · central plane z50. Columns: DNS, single-head and multi-head. Top: full w; bottom: each field’s own y-dependent profile over all 100 frames removed. Velocity is shown in native units. DNS-based colour limits are shared across both architectures and all three label choices for this field/window; extreme values are clipped at the colour-bar limits. Each model uses its own best held-out-u/v checkpoint; w and pressure are not supervised. Images use every native DNS node inside PIV coverage. The tables retain the existing stride-4 grid and pool all 100 frames.",
+      "pressure_display_scale": null,
+      "full_colour_limits": [
+        -0.1456914703547955,
+        0.1456914703547955
+      ],
+      "fluct_colour_limits": [
+        -0.14476518183894832,
+        0.14476518183894832
+      ],
+      "single_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1474726_singlehead_labels_5windows/job_1474726_1_singlehead_A_point_dns_uv_f225_324/model.pt",
+        "checkpoint_sha256": "22c3f699861621072f8befa015f1c78eb8e7786a78fb6c20bebb7f144c94fa46",
+        "epoch": 695,
+        "seed": 42,
+        "architecture": "single_head",
+        "arm": "A_point_dns",
+        "first_frame": 225,
+        "last_frame": 324
+      },
+      "multi_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_1_A_point_dns_uv_f225_324/model.pt",
+        "checkpoint_sha256": "674c36600f47e6fc7df0048a070592623a93be797c7ac4a19a9f6cedf6efe36d",
+        "epoch": 669,
+        "seed": 42,
+        "architecture": "multihead",
+        "arm": "A_point_dns",
+        "first_frame": 225,
+        "last_frame": 324
+      },
+      "image_sha256": "a07fcfad6920c22e2f6c2ddf6c2b5795b0dac84b7342f8ba79a1f4314c71b532",
+      "local_pdf": "experiment/report_figures/results/architecture_gallery_best_5windows/A_point_dns_w_f225_324_frame0275_best.pdf",
+      "original_png": "experiment/report_figures/results/architecture_gallery_best_5windows/A_point_dns_w_f225_324_frame0275_best.png",
+      "original_png_sha256": "7294be36352c14c8c0bd3f4930d7e9bda28eee5f5fa28abe26897576b7cca81f",
+      "web_encoding": "Lossless WebP; decoded RGB pixels verified identical to the source PNG."
+    },
+    {
+      "arm": "A_point_dns",
+      "component": "pressure_over_density",
+      "first_frame": 225,
+      "last_frame": 324,
+      "frame": 275,
+      "seed": 42,
+      "checkpoint": "best",
+      "image": "assets/architecture-gallery/A_point_dns_pressure_over_density_f225_324_frame0275_best.webp",
+      "width": 2100,
+      "height": 1087,
+      "title": "Pressure | Point-sampled DNS u/v labels | window 225–324 | frame 275 | seed 42",
+      "alt": "Pressure: DNS versus single-head and multi-head, Point-sampled DNS labels, frame 275; full fields and own-profile fluctuations",
+      "caption": "Point-sampled DNS u/v labels · seed 42 · frames 225–324 · representative frame 275 · central plane z50. Columns: DNS, single-head and multi-head. Top: full Pressure; bottom: each field’s own y-dependent profile over all 100 frames removed. Pressure is gauge-aligned per frame; all panels divide by the same DNS pressure-fluctuation RMS. DNS-based colour limits are shared across both architectures and all three label choices for this field/window; extreme values are clipped at the colour-bar limits. Each model uses its own best held-out-u/v checkpoint; w and pressure are not supervised. Images use every native DNS node inside PIV coverage. The tables retain the existing stride-4 grid and pool all 100 frames.",
+      "pressure_display_scale": 0.003819384804076711,
+      "full_colour_limits": [
+        -3.33938356997971,
+        3.33938356997971
+      ],
+      "fluct_colour_limits": [
+        -3.2685373063871275,
+        3.2685373063871275
+      ],
+      "single_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1474726_singlehead_labels_5windows/job_1474726_1_singlehead_A_point_dns_uv_f225_324/model.pt",
+        "checkpoint_sha256": "22c3f699861621072f8befa015f1c78eb8e7786a78fb6c20bebb7f144c94fa46",
+        "epoch": 695,
+        "seed": 42,
+        "architecture": "single_head",
+        "arm": "A_point_dns",
+        "first_frame": 225,
+        "last_frame": 324
+      },
+      "multi_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_1_A_point_dns_uv_f225_324/model.pt",
+        "checkpoint_sha256": "674c36600f47e6fc7df0048a070592623a93be797c7ac4a19a9f6cedf6efe36d",
+        "epoch": 669,
+        "seed": 42,
+        "architecture": "multihead",
+        "arm": "A_point_dns",
+        "first_frame": 225,
+        "last_frame": 324
+      },
+      "image_sha256": "eb358e852e8ae9969896c5d2b9b2cfcfa5aaeabbb4ace7059c6223a5de13fceb",
+      "local_pdf": "experiment/report_figures/results/architecture_gallery_best_5windows/A_point_dns_pressure_over_density_f225_324_frame0275_best.pdf",
+      "original_png": "experiment/report_figures/results/architecture_gallery_best_5windows/A_point_dns_pressure_over_density_f225_324_frame0275_best.png",
+      "original_png_sha256": "a1830cbaf436cf10e49710cb9d049e1c993195e5e21b59cf46cc19e22e2950d8",
+      "web_encoding": "Lossless WebP; decoded RGB pixels verified identical to the source PNG."
+    },
+    {
+      "arm": "B_window_dns",
+      "component": "u",
+      "first_frame": 225,
+      "last_frame": 324,
+      "frame": 275,
+      "seed": 42,
+      "checkpoint": "best",
+      "image": "assets/architecture-gallery/B_window_dns_u_f225_324_frame0275_best.webp",
+      "width": 2100,
+      "height": 1087,
+      "title": "u | Window-averaged DNS u/v labels | window 225–324 | frame 275 | seed 42",
+      "alt": "u: DNS versus single-head and multi-head, Window-averaged DNS labels, frame 275; full fields and own-profile fluctuations",
+      "caption": "Window-averaged DNS u/v labels · seed 42 · frames 225–324 · representative frame 275 · central plane z50. Columns: DNS, single-head and multi-head. Top: full u; bottom: each field’s own y-dependent profile over all 100 frames removed. Velocity is shown in native units. DNS-based colour limits are shared across both architectures and all three label choices for this field/window; extreme values are clipped at the colour-bar limits. Each model uses its own best held-out-u/v checkpoint; w and pressure are not supervised. Images use every native DNS node inside PIV coverage. The tables retain the existing stride-4 grid and pool all 100 frames.",
+      "pressure_display_scale": null,
+      "full_colour_limits": [
+        0.6548352116346359,
+        1.189585485458374
+      ],
+      "fluct_colour_limits": [
+        -0.16606555218497507,
+        0.16606555218497507
+      ],
+      "single_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1474726_singlehead_labels_5windows/job_1474726_6_singlehead_B_window_dns_uv_f225_324/model.pt",
+        "checkpoint_sha256": "0082599eb5ae7184aa57e8ba2b237b8af264ca82538942d53fad53f38f3a6372",
+        "epoch": 769,
+        "seed": 42,
+        "architecture": "single_head",
+        "arm": "B_window_dns",
+        "first_frame": 225,
+        "last_frame": 324
+      },
+      "multi_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_6_B_window_dns_uv_f225_324/model.pt",
+        "checkpoint_sha256": "c1c7eb024f40596fa852ef0ab6685be6f77905701a5b87a7df4143fda419c17d",
+        "epoch": 762,
+        "seed": 42,
+        "architecture": "multihead",
+        "arm": "B_window_dns",
+        "first_frame": 225,
+        "last_frame": 324
+      },
+      "image_sha256": "d5c8ec96ef5017ccaa62cfc6edccfbeaf539f54a3cde441e0a895a6e6ddf7aba",
+      "local_pdf": "experiment/report_figures/results/architecture_gallery_best_5windows/B_window_dns_u_f225_324_frame0275_best.pdf",
+      "original_png": "experiment/report_figures/results/architecture_gallery_best_5windows/B_window_dns_u_f225_324_frame0275_best.png",
+      "original_png_sha256": "ef0ba4b1cd0d65767c7b7e665cbbf7a1b9e4fadff9fdb2562c0462a8e2a45cff",
+      "web_encoding": "Lossless WebP; decoded RGB pixels verified identical to the source PNG."
+    },
+    {
+      "arm": "B_window_dns",
+      "component": "v",
+      "first_frame": 225,
+      "last_frame": 324,
+      "frame": 275,
+      "seed": 42,
+      "checkpoint": "best",
+      "image": "assets/architecture-gallery/B_window_dns_v_f225_324_frame0275_best.webp",
+      "width": 2100,
+      "height": 1087,
+      "title": "v | Window-averaged DNS u/v labels | window 225–324 | frame 275 | seed 42",
+      "alt": "v: DNS versus single-head and multi-head, Window-averaged DNS labels, frame 275; full fields and own-profile fluctuations",
+      "caption": "Window-averaged DNS u/v labels · seed 42 · frames 225–324 · representative frame 275 · central plane z50. Columns: DNS, single-head and multi-head. Top: full v; bottom: each field’s own y-dependent profile over all 100 frames removed. Velocity is shown in native units. DNS-based colour limits are shared across both architectures and all three label choices for this field/window; extreme values are clipped at the colour-bar limits. Each model uses its own best held-out-u/v checkpoint; w and pressure are not supervised. Images use every native DNS node inside PIV coverage. The tables retain the existing stride-4 grid and pool all 100 frames.",
+      "pressure_display_scale": null,
+      "full_colour_limits": [
+        -0.12305892780423171,
+        0.12305892780423171
+      ],
+      "fluct_colour_limits": [
+        -0.11856329836746633,
+        0.11856329836746633
+      ],
+      "single_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1474726_singlehead_labels_5windows/job_1474726_6_singlehead_B_window_dns_uv_f225_324/model.pt",
+        "checkpoint_sha256": "0082599eb5ae7184aa57e8ba2b237b8af264ca82538942d53fad53f38f3a6372",
+        "epoch": 769,
+        "seed": 42,
+        "architecture": "single_head",
+        "arm": "B_window_dns",
+        "first_frame": 225,
+        "last_frame": 324
+      },
+      "multi_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_6_B_window_dns_uv_f225_324/model.pt",
+        "checkpoint_sha256": "c1c7eb024f40596fa852ef0ab6685be6f77905701a5b87a7df4143fda419c17d",
+        "epoch": 762,
+        "seed": 42,
+        "architecture": "multihead",
+        "arm": "B_window_dns",
+        "first_frame": 225,
+        "last_frame": 324
+      },
+      "image_sha256": "dfcfad71fddd5423340068575284dfb5ee7f51aab2f0e14d2334b0eaed60b503",
+      "local_pdf": "experiment/report_figures/results/architecture_gallery_best_5windows/B_window_dns_v_f225_324_frame0275_best.pdf",
+      "original_png": "experiment/report_figures/results/architecture_gallery_best_5windows/B_window_dns_v_f225_324_frame0275_best.png",
+      "original_png_sha256": "d9091a3d2a1cd86aaa41b9e743fb7f944b999888de9346bf8467e111f5a374b7",
+      "web_encoding": "Lossless WebP; decoded RGB pixels verified identical to the source PNG."
+    },
+    {
+      "arm": "B_window_dns",
+      "component": "w",
+      "first_frame": 225,
+      "last_frame": 324,
+      "frame": 275,
+      "seed": 42,
+      "checkpoint": "best",
+      "image": "assets/architecture-gallery/B_window_dns_w_f225_324_frame0275_best.webp",
+      "width": 2100,
+      "height": 1087,
+      "title": "w | Window-averaged DNS u/v labels | window 225–324 | frame 275 | seed 42",
+      "alt": "w: DNS versus single-head and multi-head, Window-averaged DNS labels, frame 275; full fields and own-profile fluctuations",
+      "caption": "Window-averaged DNS u/v labels · seed 42 · frames 225–324 · representative frame 275 · central plane z50. Columns: DNS, single-head and multi-head. Top: full w; bottom: each field’s own y-dependent profile over all 100 frames removed. Velocity is shown in native units. DNS-based colour limits are shared across both architectures and all three label choices for this field/window; extreme values are clipped at the colour-bar limits. Each model uses its own best held-out-u/v checkpoint; w and pressure are not supervised. Images use every native DNS node inside PIV coverage. The tables retain the existing stride-4 grid and pool all 100 frames.",
+      "pressure_display_scale": null,
+      "full_colour_limits": [
+        -0.1456914703547955,
+        0.1456914703547955
+      ],
+      "fluct_colour_limits": [
+        -0.14476518183894832,
+        0.14476518183894832
+      ],
+      "single_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1474726_singlehead_labels_5windows/job_1474726_6_singlehead_B_window_dns_uv_f225_324/model.pt",
+        "checkpoint_sha256": "0082599eb5ae7184aa57e8ba2b237b8af264ca82538942d53fad53f38f3a6372",
+        "epoch": 769,
+        "seed": 42,
+        "architecture": "single_head",
+        "arm": "B_window_dns",
+        "first_frame": 225,
+        "last_frame": 324
+      },
+      "multi_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_6_B_window_dns_uv_f225_324/model.pt",
+        "checkpoint_sha256": "c1c7eb024f40596fa852ef0ab6685be6f77905701a5b87a7df4143fda419c17d",
+        "epoch": 762,
+        "seed": 42,
+        "architecture": "multihead",
+        "arm": "B_window_dns",
+        "first_frame": 225,
+        "last_frame": 324
+      },
+      "image_sha256": "f888559a2ba578d8dba81dc8d9d31a55af02046f0beae4075d5d5d592b755980",
+      "local_pdf": "experiment/report_figures/results/architecture_gallery_best_5windows/B_window_dns_w_f225_324_frame0275_best.pdf",
+      "original_png": "experiment/report_figures/results/architecture_gallery_best_5windows/B_window_dns_w_f225_324_frame0275_best.png",
+      "original_png_sha256": "83bd66942fa0b53e743678cd0e8460ee78d2adcd37a493dc079f557d9c48363f",
+      "web_encoding": "Lossless WebP; decoded RGB pixels verified identical to the source PNG."
+    },
+    {
+      "arm": "B_window_dns",
+      "component": "pressure_over_density",
+      "first_frame": 225,
+      "last_frame": 324,
+      "frame": 275,
+      "seed": 42,
+      "checkpoint": "best",
+      "image": "assets/architecture-gallery/B_window_dns_pressure_over_density_f225_324_frame0275_best.webp",
+      "width": 2100,
+      "height": 1087,
+      "title": "Pressure | Window-averaged DNS u/v labels | window 225–324 | frame 275 | seed 42",
+      "alt": "Pressure: DNS versus single-head and multi-head, Window-averaged DNS labels, frame 275; full fields and own-profile fluctuations",
+      "caption": "Window-averaged DNS u/v labels · seed 42 · frames 225–324 · representative frame 275 · central plane z50. Columns: DNS, single-head and multi-head. Top: full Pressure; bottom: each field’s own y-dependent profile over all 100 frames removed. Pressure is gauge-aligned per frame; all panels divide by the same DNS pressure-fluctuation RMS. DNS-based colour limits are shared across both architectures and all three label choices for this field/window; extreme values are clipped at the colour-bar limits. Each model uses its own best held-out-u/v checkpoint; w and pressure are not supervised. Images use every native DNS node inside PIV coverage. The tables retain the existing stride-4 grid and pool all 100 frames.",
+      "pressure_display_scale": 0.003819384804076711,
+      "full_colour_limits": [
+        -3.33938356997971,
+        3.33938356997971
+      ],
+      "fluct_colour_limits": [
+        -3.2685373063871275,
+        3.2685373063871275
+      ],
+      "single_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1474726_singlehead_labels_5windows/job_1474726_6_singlehead_B_window_dns_uv_f225_324/model.pt",
+        "checkpoint_sha256": "0082599eb5ae7184aa57e8ba2b237b8af264ca82538942d53fad53f38f3a6372",
+        "epoch": 769,
+        "seed": 42,
+        "architecture": "single_head",
+        "arm": "B_window_dns",
+        "first_frame": 225,
+        "last_frame": 324
+      },
+      "multi_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_6_B_window_dns_uv_f225_324/model.pt",
+        "checkpoint_sha256": "c1c7eb024f40596fa852ef0ab6685be6f77905701a5b87a7df4143fda419c17d",
+        "epoch": 762,
+        "seed": 42,
+        "architecture": "multihead",
+        "arm": "B_window_dns",
+        "first_frame": 225,
+        "last_frame": 324
+      },
+      "image_sha256": "c176cbf3ac2af765d9cd9ef5af8f580ec4eea04fe41b6bd22576c76d69ce35a7",
+      "local_pdf": "experiment/report_figures/results/architecture_gallery_best_5windows/B_window_dns_pressure_over_density_f225_324_frame0275_best.pdf",
+      "original_png": "experiment/report_figures/results/architecture_gallery_best_5windows/B_window_dns_pressure_over_density_f225_324_frame0275_best.png",
+      "original_png_sha256": "a89c3b441208b8528515c5ea60115e255130087327d4868dba8991ff7e76016e",
+      "web_encoding": "Lossless WebP; decoded RGB pixels verified identical to the source PNG."
+    },
+    {
+      "arm": "C_openpiv",
+      "component": "u",
+      "first_frame": 225,
+      "last_frame": 324,
+      "frame": 275,
+      "seed": 42,
+      "checkpoint": "best",
+      "image": "assets/architecture-gallery/C_openpiv_u_f225_324_frame0275_best.webp",
+      "width": 2100,
+      "height": 1087,
+      "title": "u | OpenPIV u/v labels | window 225–324 | frame 275 | seed 42",
+      "alt": "u: DNS versus single-head and multi-head, OpenPIV labels, frame 275; full fields and own-profile fluctuations",
+      "caption": "OpenPIV u/v labels · seed 42 · frames 225–324 · representative frame 275 · central plane z50. Columns: DNS, single-head and multi-head. Top: full u; bottom: each field’s own y-dependent profile over all 100 frames removed. Velocity is shown in native units. DNS-based colour limits are shared across both architectures and all three label choices for this field/window; extreme values are clipped at the colour-bar limits. Each model uses its own best held-out-u/v checkpoint; w and pressure are not supervised. Images use every native DNS node inside PIV coverage. The tables retain the existing stride-4 grid and pool all 100 frames.",
+      "pressure_display_scale": null,
+      "full_colour_limits": [
+        0.6548352116346359,
+        1.189585485458374
+      ],
+      "fluct_colour_limits": [
+        -0.16606555218497507,
+        0.16606555218497507
+      ],
+      "single_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1474726_singlehead_labels_5windows/job_1474726_11_singlehead_C_openpiv_uv_f225_324/model.pt",
+        "checkpoint_sha256": "2491e4c03039486e2845b4830b6fa965735b6fafd21bacb02abcb53163ef1d51",
+        "epoch": 626,
+        "seed": 42,
+        "architecture": "single_head",
+        "arm": "C_openpiv",
+        "first_frame": 225,
+        "last_frame": 324
+      },
+      "multi_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_11_C_openpiv_uv_f225_324/model.pt",
+        "checkpoint_sha256": "91823d3c58c20a4aea6838ba19ce46244a7936b37e0903d73d6a21f4394b8020",
+        "epoch": 629,
+        "seed": 42,
+        "architecture": "multihead",
+        "arm": "C_openpiv",
+        "first_frame": 225,
+        "last_frame": 324
+      },
+      "image_sha256": "b364996243c5b9d19d8c68a2ec5b0cd8e1358d1eaf59fac0c79729fae81f19b2",
+      "local_pdf": "experiment/report_figures/results/architecture_gallery_best_5windows/C_openpiv_u_f225_324_frame0275_best.pdf",
+      "original_png": "experiment/report_figures/results/architecture_gallery_best_5windows/C_openpiv_u_f225_324_frame0275_best.png",
+      "original_png_sha256": "12c52ff4c6be3c145f56eefb64d61031331481203861ec25fcf391cfa2e52390",
+      "web_encoding": "Lossless WebP; decoded RGB pixels verified identical to the source PNG."
+    },
+    {
+      "arm": "C_openpiv",
+      "component": "v",
+      "first_frame": 225,
+      "last_frame": 324,
+      "frame": 275,
+      "seed": 42,
+      "checkpoint": "best",
+      "image": "assets/architecture-gallery/C_openpiv_v_f225_324_frame0275_best.webp",
+      "width": 2100,
+      "height": 1087,
+      "title": "v | OpenPIV u/v labels | window 225–324 | frame 275 | seed 42",
+      "alt": "v: DNS versus single-head and multi-head, OpenPIV labels, frame 275; full fields and own-profile fluctuations",
+      "caption": "OpenPIV u/v labels · seed 42 · frames 225–324 · representative frame 275 · central plane z50. Columns: DNS, single-head and multi-head. Top: full v; bottom: each field’s own y-dependent profile over all 100 frames removed. Velocity is shown in native units. DNS-based colour limits are shared across both architectures and all three label choices for this field/window; extreme values are clipped at the colour-bar limits. Each model uses its own best held-out-u/v checkpoint; w and pressure are not supervised. Images use every native DNS node inside PIV coverage. The tables retain the existing stride-4 grid and pool all 100 frames.",
+      "pressure_display_scale": null,
+      "full_colour_limits": [
+        -0.12305892780423171,
+        0.12305892780423171
+      ],
+      "fluct_colour_limits": [
+        -0.11856329836746633,
+        0.11856329836746633
+      ],
+      "single_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1474726_singlehead_labels_5windows/job_1474726_11_singlehead_C_openpiv_uv_f225_324/model.pt",
+        "checkpoint_sha256": "2491e4c03039486e2845b4830b6fa965735b6fafd21bacb02abcb53163ef1d51",
+        "epoch": 626,
+        "seed": 42,
+        "architecture": "single_head",
+        "arm": "C_openpiv",
+        "first_frame": 225,
+        "last_frame": 324
+      },
+      "multi_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_11_C_openpiv_uv_f225_324/model.pt",
+        "checkpoint_sha256": "91823d3c58c20a4aea6838ba19ce46244a7936b37e0903d73d6a21f4394b8020",
+        "epoch": 629,
+        "seed": 42,
+        "architecture": "multihead",
+        "arm": "C_openpiv",
+        "first_frame": 225,
+        "last_frame": 324
+      },
+      "image_sha256": "a37b2513b3c1294eb9d9d1757252141d4602bfdfa13ad0a775c3592eb5747538",
+      "local_pdf": "experiment/report_figures/results/architecture_gallery_best_5windows/C_openpiv_v_f225_324_frame0275_best.pdf",
+      "original_png": "experiment/report_figures/results/architecture_gallery_best_5windows/C_openpiv_v_f225_324_frame0275_best.png",
+      "original_png_sha256": "ab1282a1a16e489e2958e37bc224cd24709ddc7e3c92178e3698e02932c14a7e",
+      "web_encoding": "Lossless WebP; decoded RGB pixels verified identical to the source PNG."
+    },
+    {
+      "arm": "C_openpiv",
+      "component": "w",
+      "first_frame": 225,
+      "last_frame": 324,
+      "frame": 275,
+      "seed": 42,
+      "checkpoint": "best",
+      "image": "assets/architecture-gallery/C_openpiv_w_f225_324_frame0275_best.webp",
+      "width": 2100,
+      "height": 1087,
+      "title": "w | OpenPIV u/v labels | window 225–324 | frame 275 | seed 42",
+      "alt": "w: DNS versus single-head and multi-head, OpenPIV labels, frame 275; full fields and own-profile fluctuations",
+      "caption": "OpenPIV u/v labels · seed 42 · frames 225–324 · representative frame 275 · central plane z50. Columns: DNS, single-head and multi-head. Top: full w; bottom: each field’s own y-dependent profile over all 100 frames removed. Velocity is shown in native units. DNS-based colour limits are shared across both architectures and all three label choices for this field/window; extreme values are clipped at the colour-bar limits. Each model uses its own best held-out-u/v checkpoint; w and pressure are not supervised. Images use every native DNS node inside PIV coverage. The tables retain the existing stride-4 grid and pool all 100 frames.",
+      "pressure_display_scale": null,
+      "full_colour_limits": [
+        -0.1456914703547955,
+        0.1456914703547955
+      ],
+      "fluct_colour_limits": [
+        -0.14476518183894832,
+        0.14476518183894832
+      ],
+      "single_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1474726_singlehead_labels_5windows/job_1474726_11_singlehead_C_openpiv_uv_f225_324/model.pt",
+        "checkpoint_sha256": "2491e4c03039486e2845b4830b6fa965735b6fafd21bacb02abcb53163ef1d51",
+        "epoch": 626,
+        "seed": 42,
+        "architecture": "single_head",
+        "arm": "C_openpiv",
+        "first_frame": 225,
+        "last_frame": 324
+      },
+      "multi_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_11_C_openpiv_uv_f225_324/model.pt",
+        "checkpoint_sha256": "91823d3c58c20a4aea6838ba19ce46244a7936b37e0903d73d6a21f4394b8020",
+        "epoch": 629,
+        "seed": 42,
+        "architecture": "multihead",
+        "arm": "C_openpiv",
+        "first_frame": 225,
+        "last_frame": 324
+      },
+      "image_sha256": "4b50cf5cffcc3943c05392cf678925fffa54d11a83aa32f6f7ebbb0693b4bc1d",
+      "local_pdf": "experiment/report_figures/results/architecture_gallery_best_5windows/C_openpiv_w_f225_324_frame0275_best.pdf",
+      "original_png": "experiment/report_figures/results/architecture_gallery_best_5windows/C_openpiv_w_f225_324_frame0275_best.png",
+      "original_png_sha256": "daa13963144bc8dec679e49ae50f10d8d7f672166c4b98de10826d4a147ae320",
+      "web_encoding": "Lossless WebP; decoded RGB pixels verified identical to the source PNG."
+    },
+    {
+      "arm": "C_openpiv",
+      "component": "pressure_over_density",
+      "first_frame": 225,
+      "last_frame": 324,
+      "frame": 275,
+      "seed": 42,
+      "checkpoint": "best",
+      "image": "assets/architecture-gallery/C_openpiv_pressure_over_density_f225_324_frame0275_best.webp",
+      "width": 2100,
+      "height": 1087,
+      "title": "Pressure | OpenPIV u/v labels | window 225–324 | frame 275 | seed 42",
+      "alt": "Pressure: DNS versus single-head and multi-head, OpenPIV labels, frame 275; full fields and own-profile fluctuations",
+      "caption": "OpenPIV u/v labels · seed 42 · frames 225–324 · representative frame 275 · central plane z50. Columns: DNS, single-head and multi-head. Top: full Pressure; bottom: each field’s own y-dependent profile over all 100 frames removed. Pressure is gauge-aligned per frame; all panels divide by the same DNS pressure-fluctuation RMS. DNS-based colour limits are shared across both architectures and all three label choices for this field/window; extreme values are clipped at the colour-bar limits. Each model uses its own best held-out-u/v checkpoint; w and pressure are not supervised. Images use every native DNS node inside PIV coverage. The tables retain the existing stride-4 grid and pool all 100 frames.",
+      "pressure_display_scale": 0.003819384804076711,
+      "full_colour_limits": [
+        -3.33938356997971,
+        3.33938356997971
+      ],
+      "fluct_colour_limits": [
+        -3.2685373063871275,
+        3.2685373063871275
+      ],
+      "single_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1474726_singlehead_labels_5windows/job_1474726_11_singlehead_C_openpiv_uv_f225_324/model.pt",
+        "checkpoint_sha256": "2491e4c03039486e2845b4830b6fa965735b6fafd21bacb02abcb53163ef1d51",
+        "epoch": 626,
+        "seed": 42,
+        "architecture": "single_head",
+        "arm": "C_openpiv",
+        "first_frame": 225,
+        "last_frame": 324
+      },
+      "multi_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_11_C_openpiv_uv_f225_324/model.pt",
+        "checkpoint_sha256": "91823d3c58c20a4aea6838ba19ce46244a7936b37e0903d73d6a21f4394b8020",
+        "epoch": 629,
+        "seed": 42,
+        "architecture": "multihead",
+        "arm": "C_openpiv",
+        "first_frame": 225,
+        "last_frame": 324
+      },
+      "image_sha256": "b4fc4e0e5b76982e0dcd4915e4ee79bcb6c9698ff5e09f02686d655f333f3e0f",
+      "local_pdf": "experiment/report_figures/results/architecture_gallery_best_5windows/C_openpiv_pressure_over_density_f225_324_frame0275_best.pdf",
+      "original_png": "experiment/report_figures/results/architecture_gallery_best_5windows/C_openpiv_pressure_over_density_f225_324_frame0275_best.png",
+      "original_png_sha256": "2148c2354cce2c72489d2849c54cc65470622b7373088a6fc478d07067ec25a1",
+      "web_encoding": "Lossless WebP; decoded RGB pixels verified identical to the source PNG."
+    },
+    {
+      "arm": "A_point_dns",
+      "component": "u",
+      "first_frame": 450,
+      "last_frame": 549,
+      "frame": 500,
+      "seed": 42,
+      "checkpoint": "best",
+      "image": "assets/architecture-gallery/A_point_dns_u_f450_549_frame0500_best.webp",
+      "width": 2100,
+      "height": 1087,
+      "title": "u | Point-sampled DNS u/v labels | window 450–549 | frame 500 | seed 42",
+      "alt": "u: DNS versus single-head and multi-head, Point-sampled DNS labels, frame 500; full fields and own-profile fluctuations",
+      "caption": "Point-sampled DNS u/v labels · seed 42 · frames 450–549 · representative frame 500 · central plane z50. Columns: DNS, single-head and multi-head. Top: full u; bottom: each field’s own y-dependent profile over all 100 frames removed. Velocity is shown in native units. DNS-based colour limits are shared across both architectures and all three label choices for this field/window; extreme values are clipped at the colour-bar limits. Each model uses its own best held-out-u/v checkpoint; w and pressure are not supervised. Images use every native DNS node inside PIV coverage. The tables retain the existing stride-4 grid and pool all 100 frames.",
+      "pressure_display_scale": null,
+      "full_colour_limits": [
+        0.627186244726181,
+        1.1924437439441682
+      ],
+      "fluct_colour_limits": [
+        -0.18181440307958116,
+        0.18181440307958116
+      ],
+      "single_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1474726_singlehead_labels_5windows/job_1474726_2_singlehead_A_point_dns_uv_f450_549/model.pt",
+        "checkpoint_sha256": "0e031900591751291e08eb60c5df5e379cace8b6eac80372a40d4b6c6765f41b",
+        "epoch": 744,
+        "seed": 42,
+        "architecture": "single_head",
+        "arm": "A_point_dns",
+        "first_frame": 450,
+        "last_frame": 549
+      },
+      "multi_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_2_A_point_dns_uv_f450_549/model.pt",
+        "checkpoint_sha256": "b6c97b807e16b205b21c2ff9722310a72c64e2d5c0b6c0b7689d8658a3692cf2",
+        "epoch": 625,
+        "seed": 42,
+        "architecture": "multihead",
+        "arm": "A_point_dns",
+        "first_frame": 450,
+        "last_frame": 549
+      },
+      "image_sha256": "9605b51ef40cf3d3f7d8723766fc6f7a2f0772917dd373a6891e4511ab7555cf",
+      "local_pdf": "experiment/report_figures/results/architecture_gallery_best_5windows/A_point_dns_u_f450_549_frame0500_best.pdf",
+      "original_png": "experiment/report_figures/results/architecture_gallery_best_5windows/A_point_dns_u_f450_549_frame0500_best.png",
+      "original_png_sha256": "cb2526df99b19e5948e0fa0a45c5bcb778c066b362f892139db5be23c776b25f",
+      "web_encoding": "Lossless WebP; decoded RGB pixels verified identical to the source PNG."
+    },
+    {
+      "arm": "A_point_dns",
+      "component": "v",
+      "first_frame": 450,
+      "last_frame": 549,
+      "frame": 500,
+      "seed": 42,
+      "checkpoint": "best",
+      "image": "assets/architecture-gallery/A_point_dns_v_f450_549_frame0500_best.webp",
+      "width": 2100,
+      "height": 1087,
+      "title": "v | Point-sampled DNS u/v labels | window 450–549 | frame 500 | seed 42",
+      "alt": "v: DNS versus single-head and multi-head, Point-sampled DNS labels, frame 500; full fields and own-profile fluctuations",
+      "caption": "Point-sampled DNS u/v labels · seed 42 · frames 450–549 · representative frame 500 · central plane z50. Columns: DNS, single-head and multi-head. Top: full v; bottom: each field’s own y-dependent profile over all 100 frames removed. Velocity is shown in native units. DNS-based colour limits are shared across both architectures and all three label choices for this field/window; extreme values are clipped at the colour-bar limits. Each model uses its own best held-out-u/v checkpoint; w and pressure are not supervised. Images use every native DNS node inside PIV coverage. The tables retain the existing stride-4 grid and pool all 100 frames.",
+      "pressure_display_scale": null,
+      "full_colour_limits": [
+        -0.13132763817906384,
+        0.13132763817906384
+      ],
+      "fluct_colour_limits": [
+        -0.1298541249684431,
+        0.1298541249684431
+      ],
+      "single_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1474726_singlehead_labels_5windows/job_1474726_2_singlehead_A_point_dns_uv_f450_549/model.pt",
+        "checkpoint_sha256": "0e031900591751291e08eb60c5df5e379cace8b6eac80372a40d4b6c6765f41b",
+        "epoch": 744,
+        "seed": 42,
+        "architecture": "single_head",
+        "arm": "A_point_dns",
+        "first_frame": 450,
+        "last_frame": 549
+      },
+      "multi_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_2_A_point_dns_uv_f450_549/model.pt",
+        "checkpoint_sha256": "b6c97b807e16b205b21c2ff9722310a72c64e2d5c0b6c0b7689d8658a3692cf2",
+        "epoch": 625,
+        "seed": 42,
+        "architecture": "multihead",
+        "arm": "A_point_dns",
+        "first_frame": 450,
+        "last_frame": 549
+      },
+      "image_sha256": "44350f01d5c7b1036a2ae8268f9dfc3fa64feb9545cab23fc6b7dd91f6b44daa",
+      "local_pdf": "experiment/report_figures/results/architecture_gallery_best_5windows/A_point_dns_v_f450_549_frame0500_best.pdf",
+      "original_png": "experiment/report_figures/results/architecture_gallery_best_5windows/A_point_dns_v_f450_549_frame0500_best.png",
+      "original_png_sha256": "e33f6d996a7493c4c70ece95da3ba71f8fdce44e08b00cd4f5ee4061f7b675cd",
+      "web_encoding": "Lossless WebP; decoded RGB pixels verified identical to the source PNG."
+    },
+    {
+      "arm": "A_point_dns",
+      "component": "w",
+      "first_frame": 450,
+      "last_frame": 549,
+      "frame": 500,
+      "seed": 42,
+      "checkpoint": "best",
+      "image": "assets/architecture-gallery/A_point_dns_w_f450_549_frame0500_best.webp",
+      "width": 2100,
+      "height": 1087,
+      "title": "w | Point-sampled DNS u/v labels | window 450–549 | frame 500 | seed 42",
+      "alt": "w: DNS versus single-head and multi-head, Point-sampled DNS labels, frame 500; full fields and own-profile fluctuations",
+      "caption": "Point-sampled DNS u/v labels · seed 42 · frames 450–549 · representative frame 500 · central plane z50. Columns: DNS, single-head and multi-head. Top: full w; bottom: each field’s own y-dependent profile over all 100 frames removed. Velocity is shown in native units. DNS-based colour limits are shared across both architectures and all three label choices for this field/window; extreme values are clipped at the colour-bar limits. Each model uses its own best held-out-u/v checkpoint; w and pressure are not supervised. Images use every native DNS node inside PIV coverage. The tables retain the existing stride-4 grid and pool all 100 frames.",
+      "pressure_display_scale": null,
+      "full_colour_limits": [
+        -0.148346648067236,
+        0.148346648067236
+      ],
+      "fluct_colour_limits": [
+        -0.1459857386661378,
+        0.1459857386661378
+      ],
+      "single_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1474726_singlehead_labels_5windows/job_1474726_2_singlehead_A_point_dns_uv_f450_549/model.pt",
+        "checkpoint_sha256": "0e031900591751291e08eb60c5df5e379cace8b6eac80372a40d4b6c6765f41b",
+        "epoch": 744,
+        "seed": 42,
+        "architecture": "single_head",
+        "arm": "A_point_dns",
+        "first_frame": 450,
+        "last_frame": 549
+      },
+      "multi_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_2_A_point_dns_uv_f450_549/model.pt",
+        "checkpoint_sha256": "b6c97b807e16b205b21c2ff9722310a72c64e2d5c0b6c0b7689d8658a3692cf2",
+        "epoch": 625,
+        "seed": 42,
+        "architecture": "multihead",
+        "arm": "A_point_dns",
+        "first_frame": 450,
+        "last_frame": 549
+      },
+      "image_sha256": "dbdb83eeec26bedc6397b3bdbccd34061c634aa2d0e17e219caaa3d4607ee805",
+      "local_pdf": "experiment/report_figures/results/architecture_gallery_best_5windows/A_point_dns_w_f450_549_frame0500_best.pdf",
+      "original_png": "experiment/report_figures/results/architecture_gallery_best_5windows/A_point_dns_w_f450_549_frame0500_best.png",
+      "original_png_sha256": "8cc3dcc185f6b09d025ffbdb085690f44eb9716ba647e320a452d5c3743c3ab6",
+      "web_encoding": "Lossless WebP; decoded RGB pixels verified identical to the source PNG."
+    },
+    {
+      "arm": "A_point_dns",
+      "component": "pressure_over_density",
+      "first_frame": 450,
+      "last_frame": 549,
+      "frame": 500,
+      "seed": 42,
+      "checkpoint": "best",
+      "image": "assets/architecture-gallery/A_point_dns_pressure_over_density_f450_549_frame0500_best.webp",
+      "width": 2100,
+      "height": 1087,
+      "title": "Pressure | Point-sampled DNS u/v labels | window 450–549 | frame 500 | seed 42",
+      "alt": "Pressure: DNS versus single-head and multi-head, Point-sampled DNS labels, frame 500; full fields and own-profile fluctuations",
+      "caption": "Point-sampled DNS u/v labels · seed 42 · frames 450–549 · representative frame 500 · central plane z50. Columns: DNS, single-head and multi-head. Top: full Pressure; bottom: each field’s own y-dependent profile over all 100 frames removed. Pressure is gauge-aligned per frame; all panels divide by the same DNS pressure-fluctuation RMS. DNS-based colour limits are shared across both architectures and all three label choices for this field/window; extreme values are clipped at the colour-bar limits. Each model uses its own best held-out-u/v checkpoint; w and pressure are not supervised. Images use every native DNS node inside PIV coverage. The tables retain the existing stride-4 grid and pool all 100 frames.",
+      "pressure_display_scale": 0.00422056952143262,
+      "full_colour_limits": [
+        -3.3852362082091383,
+        3.3852362082091383
+      ],
+      "fluct_colour_limits": [
+        -3.346514124715766,
+        3.346514124715766
+      ],
+      "single_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1474726_singlehead_labels_5windows/job_1474726_2_singlehead_A_point_dns_uv_f450_549/model.pt",
+        "checkpoint_sha256": "0e031900591751291e08eb60c5df5e379cace8b6eac80372a40d4b6c6765f41b",
+        "epoch": 744,
+        "seed": 42,
+        "architecture": "single_head",
+        "arm": "A_point_dns",
+        "first_frame": 450,
+        "last_frame": 549
+      },
+      "multi_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_2_A_point_dns_uv_f450_549/model.pt",
+        "checkpoint_sha256": "b6c97b807e16b205b21c2ff9722310a72c64e2d5c0b6c0b7689d8658a3692cf2",
+        "epoch": 625,
+        "seed": 42,
+        "architecture": "multihead",
+        "arm": "A_point_dns",
+        "first_frame": 450,
+        "last_frame": 549
+      },
+      "image_sha256": "1fea4242291a1edd457ebc08af4788c44e03e8728d4089e17477aab34b55ac5e",
+      "local_pdf": "experiment/report_figures/results/architecture_gallery_best_5windows/A_point_dns_pressure_over_density_f450_549_frame0500_best.pdf",
+      "original_png": "experiment/report_figures/results/architecture_gallery_best_5windows/A_point_dns_pressure_over_density_f450_549_frame0500_best.png",
+      "original_png_sha256": "88ce3c426ce10327ed07e1c0f5ce91c7d300e8a556d34725b1951e914e7b80c4",
+      "web_encoding": "Lossless WebP; decoded RGB pixels verified identical to the source PNG."
+    },
+    {
+      "arm": "B_window_dns",
+      "component": "u",
+      "first_frame": 450,
+      "last_frame": 549,
+      "frame": 500,
+      "seed": 42,
+      "checkpoint": "best",
+      "image": "assets/architecture-gallery/B_window_dns_u_f450_549_frame0500_best.webp",
+      "width": 2100,
+      "height": 1087,
+      "title": "u | Window-averaged DNS u/v labels | window 450–549 | frame 500 | seed 42",
+      "alt": "u: DNS versus single-head and multi-head, Window-averaged DNS labels, frame 500; full fields and own-profile fluctuations",
+      "caption": "Window-averaged DNS u/v labels · seed 42 · frames 450–549 · representative frame 500 · central plane z50. Columns: DNS, single-head and multi-head. Top: full u; bottom: each field’s own y-dependent profile over all 100 frames removed. Velocity is shown in native units. DNS-based colour limits are shared across both architectures and all three label choices for this field/window; extreme values are clipped at the colour-bar limits. Each model uses its own best held-out-u/v checkpoint; w and pressure are not supervised. Images use every native DNS node inside PIV coverage. The tables retain the existing stride-4 grid and pool all 100 frames.",
+      "pressure_display_scale": null,
+      "full_colour_limits": [
+        0.627186244726181,
+        1.1924437439441682
+      ],
+      "fluct_colour_limits": [
+        -0.18181440307958116,
+        0.18181440307958116
+      ],
+      "single_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1474726_singlehead_labels_5windows/job_1474726_7_singlehead_B_window_dns_uv_f450_549/model.pt",
+        "checkpoint_sha256": "1bcf2ee8f3e2e3f9b109e2d22cceea088df7925b19b1acb1184519deadd385d9",
+        "epoch": 783,
+        "seed": 42,
+        "architecture": "single_head",
+        "arm": "B_window_dns",
+        "first_frame": 450,
+        "last_frame": 549
+      },
+      "multi_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_7_B_window_dns_uv_f450_549/model.pt",
+        "checkpoint_sha256": "aa06ca4714eef1e8772aa5284cd3e811b351b9e4f0782996673bf7133f8e852d",
+        "epoch": 701,
+        "seed": 42,
+        "architecture": "multihead",
+        "arm": "B_window_dns",
+        "first_frame": 450,
+        "last_frame": 549
+      },
+      "image_sha256": "06f1dcba65c71cfcd0d5f9c0f65e9c689702d6887dc0a386895c33721080b478",
+      "local_pdf": "experiment/report_figures/results/architecture_gallery_best_5windows/B_window_dns_u_f450_549_frame0500_best.pdf",
+      "original_png": "experiment/report_figures/results/architecture_gallery_best_5windows/B_window_dns_u_f450_549_frame0500_best.png",
+      "original_png_sha256": "2c24a78932d170c88eb50ff528fb6fe2f3f3a0602fe648df38907517f3a3cc6e",
+      "web_encoding": "Lossless WebP; decoded RGB pixels verified identical to the source PNG."
+    },
+    {
+      "arm": "B_window_dns",
+      "component": "v",
+      "first_frame": 450,
+      "last_frame": 549,
+      "frame": 500,
+      "seed": 42,
+      "checkpoint": "best",
+      "image": "assets/architecture-gallery/B_window_dns_v_f450_549_frame0500_best.webp",
+      "width": 2100,
+      "height": 1087,
+      "title": "v | Window-averaged DNS u/v labels | window 450–549 | frame 500 | seed 42",
+      "alt": "v: DNS versus single-head and multi-head, Window-averaged DNS labels, frame 500; full fields and own-profile fluctuations",
+      "caption": "Window-averaged DNS u/v labels · seed 42 · frames 450–549 · representative frame 500 · central plane z50. Columns: DNS, single-head and multi-head. Top: full v; bottom: each field’s own y-dependent profile over all 100 frames removed. Velocity is shown in native units. DNS-based colour limits are shared across both architectures and all three label choices for this field/window; extreme values are clipped at the colour-bar limits. Each model uses its own best held-out-u/v checkpoint; w and pressure are not supervised. Images use every native DNS node inside PIV coverage. The tables retain the existing stride-4 grid and pool all 100 frames.",
+      "pressure_display_scale": null,
+      "full_colour_limits": [
+        -0.13132763817906384,
+        0.13132763817906384
+      ],
+      "fluct_colour_limits": [
+        -0.1298541249684431,
+        0.1298541249684431
+      ],
+      "single_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1474726_singlehead_labels_5windows/job_1474726_7_singlehead_B_window_dns_uv_f450_549/model.pt",
+        "checkpoint_sha256": "1bcf2ee8f3e2e3f9b109e2d22cceea088df7925b19b1acb1184519deadd385d9",
+        "epoch": 783,
+        "seed": 42,
+        "architecture": "single_head",
+        "arm": "B_window_dns",
+        "first_frame": 450,
+        "last_frame": 549
+      },
+      "multi_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_7_B_window_dns_uv_f450_549/model.pt",
+        "checkpoint_sha256": "aa06ca4714eef1e8772aa5284cd3e811b351b9e4f0782996673bf7133f8e852d",
+        "epoch": 701,
+        "seed": 42,
+        "architecture": "multihead",
+        "arm": "B_window_dns",
+        "first_frame": 450,
+        "last_frame": 549
+      },
+      "image_sha256": "8ac63bab8427766aa74d529d657689d16a481883555b233269b15c50698fe89d",
+      "local_pdf": "experiment/report_figures/results/architecture_gallery_best_5windows/B_window_dns_v_f450_549_frame0500_best.pdf",
+      "original_png": "experiment/report_figures/results/architecture_gallery_best_5windows/B_window_dns_v_f450_549_frame0500_best.png",
+      "original_png_sha256": "5f7af2517ceba5d9e67824940b9335a8fe25ee2acba9c76cd1acddfb17c82076",
+      "web_encoding": "Lossless WebP; decoded RGB pixels verified identical to the source PNG."
+    },
+    {
+      "arm": "B_window_dns",
+      "component": "w",
+      "first_frame": 450,
+      "last_frame": 549,
+      "frame": 500,
+      "seed": 42,
+      "checkpoint": "best",
+      "image": "assets/architecture-gallery/B_window_dns_w_f450_549_frame0500_best.webp",
+      "width": 2100,
+      "height": 1087,
+      "title": "w | Window-averaged DNS u/v labels | window 450–549 | frame 500 | seed 42",
+      "alt": "w: DNS versus single-head and multi-head, Window-averaged DNS labels, frame 500; full fields and own-profile fluctuations",
+      "caption": "Window-averaged DNS u/v labels · seed 42 · frames 450–549 · representative frame 500 · central plane z50. Columns: DNS, single-head and multi-head. Top: full w; bottom: each field’s own y-dependent profile over all 100 frames removed. Velocity is shown in native units. DNS-based colour limits are shared across both architectures and all three label choices for this field/window; extreme values are clipped at the colour-bar limits. Each model uses its own best held-out-u/v checkpoint; w and pressure are not supervised. Images use every native DNS node inside PIV coverage. The tables retain the existing stride-4 grid and pool all 100 frames.",
+      "pressure_display_scale": null,
+      "full_colour_limits": [
+        -0.148346648067236,
+        0.148346648067236
+      ],
+      "fluct_colour_limits": [
+        -0.1459857386661378,
+        0.1459857386661378
+      ],
+      "single_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1474726_singlehead_labels_5windows/job_1474726_7_singlehead_B_window_dns_uv_f450_549/model.pt",
+        "checkpoint_sha256": "1bcf2ee8f3e2e3f9b109e2d22cceea088df7925b19b1acb1184519deadd385d9",
+        "epoch": 783,
+        "seed": 42,
+        "architecture": "single_head",
+        "arm": "B_window_dns",
+        "first_frame": 450,
+        "last_frame": 549
+      },
+      "multi_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_7_B_window_dns_uv_f450_549/model.pt",
+        "checkpoint_sha256": "aa06ca4714eef1e8772aa5284cd3e811b351b9e4f0782996673bf7133f8e852d",
+        "epoch": 701,
+        "seed": 42,
+        "architecture": "multihead",
+        "arm": "B_window_dns",
+        "first_frame": 450,
+        "last_frame": 549
+      },
+      "image_sha256": "240d5f84ab674748b0262d15d331de3a085daeb13b49c53f667deafff8e3417d",
+      "local_pdf": "experiment/report_figures/results/architecture_gallery_best_5windows/B_window_dns_w_f450_549_frame0500_best.pdf",
+      "original_png": "experiment/report_figures/results/architecture_gallery_best_5windows/B_window_dns_w_f450_549_frame0500_best.png",
+      "original_png_sha256": "b65be5b7e8b80bec8570cc846b375c387ae3c4e97e96912db9dfd5ec0442e7c3",
+      "web_encoding": "Lossless WebP; decoded RGB pixels verified identical to the source PNG."
+    },
+    {
+      "arm": "B_window_dns",
+      "component": "pressure_over_density",
+      "first_frame": 450,
+      "last_frame": 549,
+      "frame": 500,
+      "seed": 42,
+      "checkpoint": "best",
+      "image": "assets/architecture-gallery/B_window_dns_pressure_over_density_f450_549_frame0500_best.webp",
+      "width": 2100,
+      "height": 1087,
+      "title": "Pressure | Window-averaged DNS u/v labels | window 450–549 | frame 500 | seed 42",
+      "alt": "Pressure: DNS versus single-head and multi-head, Window-averaged DNS labels, frame 500; full fields and own-profile fluctuations",
+      "caption": "Window-averaged DNS u/v labels · seed 42 · frames 450–549 · representative frame 500 · central plane z50. Columns: DNS, single-head and multi-head. Top: full Pressure; bottom: each field’s own y-dependent profile over all 100 frames removed. Pressure is gauge-aligned per frame; all panels divide by the same DNS pressure-fluctuation RMS. DNS-based colour limits are shared across both architectures and all three label choices for this field/window; extreme values are clipped at the colour-bar limits. Each model uses its own best held-out-u/v checkpoint; w and pressure are not supervised. Images use every native DNS node inside PIV coverage. The tables retain the existing stride-4 grid and pool all 100 frames.",
+      "pressure_display_scale": 0.00422056952143262,
+      "full_colour_limits": [
+        -3.3852362082091383,
+        3.3852362082091383
+      ],
+      "fluct_colour_limits": [
+        -3.346514124715766,
+        3.346514124715766
+      ],
+      "single_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1474726_singlehead_labels_5windows/job_1474726_7_singlehead_B_window_dns_uv_f450_549/model.pt",
+        "checkpoint_sha256": "1bcf2ee8f3e2e3f9b109e2d22cceea088df7925b19b1acb1184519deadd385d9",
+        "epoch": 783,
+        "seed": 42,
+        "architecture": "single_head",
+        "arm": "B_window_dns",
+        "first_frame": 450,
+        "last_frame": 549
+      },
+      "multi_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_7_B_window_dns_uv_f450_549/model.pt",
+        "checkpoint_sha256": "aa06ca4714eef1e8772aa5284cd3e811b351b9e4f0782996673bf7133f8e852d",
+        "epoch": 701,
+        "seed": 42,
+        "architecture": "multihead",
+        "arm": "B_window_dns",
+        "first_frame": 450,
+        "last_frame": 549
+      },
+      "image_sha256": "7244bb5f654ad77154373809b0113809b7d7ef7d82dd1b3129a6cfbc65ad661d",
+      "local_pdf": "experiment/report_figures/results/architecture_gallery_best_5windows/B_window_dns_pressure_over_density_f450_549_frame0500_best.pdf",
+      "original_png": "experiment/report_figures/results/architecture_gallery_best_5windows/B_window_dns_pressure_over_density_f450_549_frame0500_best.png",
+      "original_png_sha256": "4f8bd6dddf3a38529d7d63c3134a52203da254746f8398108c9c16482b5eec77",
+      "web_encoding": "Lossless WebP; decoded RGB pixels verified identical to the source PNG."
+    },
+    {
+      "arm": "C_openpiv",
+      "component": "u",
+      "first_frame": 450,
+      "last_frame": 549,
+      "frame": 500,
+      "seed": 42,
+      "checkpoint": "best",
+      "image": "assets/architecture-gallery/C_openpiv_u_f450_549_frame0500_best.webp",
+      "width": 2100,
+      "height": 1087,
+      "title": "u | OpenPIV u/v labels | window 450–549 | frame 500 | seed 42",
+      "alt": "u: DNS versus single-head and multi-head, OpenPIV labels, frame 500; full fields and own-profile fluctuations",
+      "caption": "OpenPIV u/v labels · seed 42 · frames 450–549 · representative frame 500 · central plane z50. Columns: DNS, single-head and multi-head. Top: full u; bottom: each field’s own y-dependent profile over all 100 frames removed. Velocity is shown in native units. DNS-based colour limits are shared across both architectures and all three label choices for this field/window; extreme values are clipped at the colour-bar limits. Each model uses its own best held-out-u/v checkpoint; w and pressure are not supervised. Images use every native DNS node inside PIV coverage. The tables retain the existing stride-4 grid and pool all 100 frames.",
+      "pressure_display_scale": null,
+      "full_colour_limits": [
+        0.627186244726181,
+        1.1924437439441682
+      ],
+      "fluct_colour_limits": [
+        -0.18181440307958116,
+        0.18181440307958116
+      ],
+      "single_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1474726_singlehead_labels_5windows/job_1474726_12_singlehead_C_openpiv_uv_f450_549/model.pt",
+        "checkpoint_sha256": "ef4693fb4e32466dcb5c86ae2241a35c98d78013f48ba070a7e3fcefb252ff5f",
+        "epoch": 686,
+        "seed": 42,
+        "architecture": "single_head",
+        "arm": "C_openpiv",
+        "first_frame": 450,
+        "last_frame": 549
+      },
+      "multi_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_12_C_openpiv_uv_f450_549/model.pt",
+        "checkpoint_sha256": "3d501a76f0a941bf905c0e67bdf5b6b613312c500fb059aa01dbed93af5f5527",
+        "epoch": 637,
+        "seed": 42,
+        "architecture": "multihead",
+        "arm": "C_openpiv",
+        "first_frame": 450,
+        "last_frame": 549
+      },
+      "image_sha256": "1332ccd164445b38d79af11b13d39047c9811927707c08c4c3b5e07002782758",
+      "local_pdf": "experiment/report_figures/results/architecture_gallery_best_5windows/C_openpiv_u_f450_549_frame0500_best.pdf",
+      "original_png": "experiment/report_figures/results/architecture_gallery_best_5windows/C_openpiv_u_f450_549_frame0500_best.png",
+      "original_png_sha256": "79dd2d7f852269c7ee1a273485799ff1781feb27a80bca1485816861749bb56d",
+      "web_encoding": "Lossless WebP; decoded RGB pixels verified identical to the source PNG."
+    },
+    {
+      "arm": "C_openpiv",
+      "component": "v",
+      "first_frame": 450,
+      "last_frame": 549,
+      "frame": 500,
+      "seed": 42,
+      "checkpoint": "best",
+      "image": "assets/architecture-gallery/C_openpiv_v_f450_549_frame0500_best.webp",
+      "width": 2100,
+      "height": 1087,
+      "title": "v | OpenPIV u/v labels | window 450–549 | frame 500 | seed 42",
+      "alt": "v: DNS versus single-head and multi-head, OpenPIV labels, frame 500; full fields and own-profile fluctuations",
+      "caption": "OpenPIV u/v labels · seed 42 · frames 450–549 · representative frame 500 · central plane z50. Columns: DNS, single-head and multi-head. Top: full v; bottom: each field’s own y-dependent profile over all 100 frames removed. Velocity is shown in native units. DNS-based colour limits are shared across both architectures and all three label choices for this field/window; extreme values are clipped at the colour-bar limits. Each model uses its own best held-out-u/v checkpoint; w and pressure are not supervised. Images use every native DNS node inside PIV coverage. The tables retain the existing stride-4 grid and pool all 100 frames.",
+      "pressure_display_scale": null,
+      "full_colour_limits": [
+        -0.13132763817906384,
+        0.13132763817906384
+      ],
+      "fluct_colour_limits": [
+        -0.1298541249684431,
+        0.1298541249684431
+      ],
+      "single_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1474726_singlehead_labels_5windows/job_1474726_12_singlehead_C_openpiv_uv_f450_549/model.pt",
+        "checkpoint_sha256": "ef4693fb4e32466dcb5c86ae2241a35c98d78013f48ba070a7e3fcefb252ff5f",
+        "epoch": 686,
+        "seed": 42,
+        "architecture": "single_head",
+        "arm": "C_openpiv",
+        "first_frame": 450,
+        "last_frame": 549
+      },
+      "multi_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_12_C_openpiv_uv_f450_549/model.pt",
+        "checkpoint_sha256": "3d501a76f0a941bf905c0e67bdf5b6b613312c500fb059aa01dbed93af5f5527",
+        "epoch": 637,
+        "seed": 42,
+        "architecture": "multihead",
+        "arm": "C_openpiv",
+        "first_frame": 450,
+        "last_frame": 549
+      },
+      "image_sha256": "f2e6166cf2bf55343fa44eb01c9a40294dbcf98be7d30d8e6426472b360eb2f2",
+      "local_pdf": "experiment/report_figures/results/architecture_gallery_best_5windows/C_openpiv_v_f450_549_frame0500_best.pdf",
+      "original_png": "experiment/report_figures/results/architecture_gallery_best_5windows/C_openpiv_v_f450_549_frame0500_best.png",
+      "original_png_sha256": "c4fb7726f565f5877021f07f587dc5f2ff7c851fb763d4610f13bb2af8252d00",
+      "web_encoding": "Lossless WebP; decoded RGB pixels verified identical to the source PNG."
+    },
+    {
+      "arm": "C_openpiv",
+      "component": "w",
+      "first_frame": 450,
+      "last_frame": 549,
+      "frame": 500,
+      "seed": 42,
+      "checkpoint": "best",
+      "image": "assets/architecture-gallery/C_openpiv_w_f450_549_frame0500_best.webp",
+      "width": 2100,
+      "height": 1087,
+      "title": "w | OpenPIV u/v labels | window 450–549 | frame 500 | seed 42",
+      "alt": "w: DNS versus single-head and multi-head, OpenPIV labels, frame 500; full fields and own-profile fluctuations",
+      "caption": "OpenPIV u/v labels · seed 42 · frames 450–549 · representative frame 500 · central plane z50. Columns: DNS, single-head and multi-head. Top: full w; bottom: each field’s own y-dependent profile over all 100 frames removed. Velocity is shown in native units. DNS-based colour limits are shared across both architectures and all three label choices for this field/window; extreme values are clipped at the colour-bar limits. Each model uses its own best held-out-u/v checkpoint; w and pressure are not supervised. Images use every native DNS node inside PIV coverage. The tables retain the existing stride-4 grid and pool all 100 frames.",
+      "pressure_display_scale": null,
+      "full_colour_limits": [
+        -0.148346648067236,
+        0.148346648067236
+      ],
+      "fluct_colour_limits": [
+        -0.1459857386661378,
+        0.1459857386661378
+      ],
+      "single_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1474726_singlehead_labels_5windows/job_1474726_12_singlehead_C_openpiv_uv_f450_549/model.pt",
+        "checkpoint_sha256": "ef4693fb4e32466dcb5c86ae2241a35c98d78013f48ba070a7e3fcefb252ff5f",
+        "epoch": 686,
+        "seed": 42,
+        "architecture": "single_head",
+        "arm": "C_openpiv",
+        "first_frame": 450,
+        "last_frame": 549
+      },
+      "multi_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_12_C_openpiv_uv_f450_549/model.pt",
+        "checkpoint_sha256": "3d501a76f0a941bf905c0e67bdf5b6b613312c500fb059aa01dbed93af5f5527",
+        "epoch": 637,
+        "seed": 42,
+        "architecture": "multihead",
+        "arm": "C_openpiv",
+        "first_frame": 450,
+        "last_frame": 549
+      },
+      "image_sha256": "c94ff0bb037d921a23e2af3473858e59e0c14087d6f13ffded2891682c0230a2",
+      "local_pdf": "experiment/report_figures/results/architecture_gallery_best_5windows/C_openpiv_w_f450_549_frame0500_best.pdf",
+      "original_png": "experiment/report_figures/results/architecture_gallery_best_5windows/C_openpiv_w_f450_549_frame0500_best.png",
+      "original_png_sha256": "ad67068fc676ab7f5244305d8b574aaf77c63ed26583620ff179baa2a5316540",
+      "web_encoding": "Lossless WebP; decoded RGB pixels verified identical to the source PNG."
+    },
+    {
+      "arm": "C_openpiv",
+      "component": "pressure_over_density",
+      "first_frame": 450,
+      "last_frame": 549,
+      "frame": 500,
+      "seed": 42,
+      "checkpoint": "best",
+      "image": "assets/architecture-gallery/C_openpiv_pressure_over_density_f450_549_frame0500_best.webp",
+      "width": 2100,
+      "height": 1087,
+      "title": "Pressure | OpenPIV u/v labels | window 450–549 | frame 500 | seed 42",
+      "alt": "Pressure: DNS versus single-head and multi-head, OpenPIV labels, frame 500; full fields and own-profile fluctuations",
+      "caption": "OpenPIV u/v labels · seed 42 · frames 450–549 · representative frame 500 · central plane z50. Columns: DNS, single-head and multi-head. Top: full Pressure; bottom: each field’s own y-dependent profile over all 100 frames removed. Pressure is gauge-aligned per frame; all panels divide by the same DNS pressure-fluctuation RMS. DNS-based colour limits are shared across both architectures and all three label choices for this field/window; extreme values are clipped at the colour-bar limits. Each model uses its own best held-out-u/v checkpoint; w and pressure are not supervised. Images use every native DNS node inside PIV coverage. The tables retain the existing stride-4 grid and pool all 100 frames.",
+      "pressure_display_scale": 0.00422056952143262,
+      "full_colour_limits": [
+        -3.3852362082091383,
+        3.3852362082091383
+      ],
+      "fluct_colour_limits": [
+        -3.346514124715766,
+        3.346514124715766
+      ],
+      "single_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1474726_singlehead_labels_5windows/job_1474726_12_singlehead_C_openpiv_uv_f450_549/model.pt",
+        "checkpoint_sha256": "ef4693fb4e32466dcb5c86ae2241a35c98d78013f48ba070a7e3fcefb252ff5f",
+        "epoch": 686,
+        "seed": 42,
+        "architecture": "single_head",
+        "arm": "C_openpiv",
+        "first_frame": 450,
+        "last_frame": 549
+      },
+      "multi_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_12_C_openpiv_uv_f450_549/model.pt",
+        "checkpoint_sha256": "3d501a76f0a941bf905c0e67bdf5b6b613312c500fb059aa01dbed93af5f5527",
+        "epoch": 637,
+        "seed": 42,
+        "architecture": "multihead",
+        "arm": "C_openpiv",
+        "first_frame": 450,
+        "last_frame": 549
+      },
+      "image_sha256": "aa31d88525491b4133285df6b226040a6b99d709ae300ae9fdb47e62e1ecb2ee",
+      "local_pdf": "experiment/report_figures/results/architecture_gallery_best_5windows/C_openpiv_pressure_over_density_f450_549_frame0500_best.pdf",
+      "original_png": "experiment/report_figures/results/architecture_gallery_best_5windows/C_openpiv_pressure_over_density_f450_549_frame0500_best.png",
+      "original_png_sha256": "a2e8ce50cb879e373d9623d6a0402e13022241b489e80e4311a77f44a7f13f0f",
+      "web_encoding": "Lossless WebP; decoded RGB pixels verified identical to the source PNG."
+    },
+    {
+      "arm": "A_point_dns",
+      "component": "u",
+      "first_frame": 675,
+      "last_frame": 774,
+      "frame": 725,
+      "seed": 42,
+      "checkpoint": "best",
+      "image": "assets/architecture-gallery/A_point_dns_u_f675_774_frame0725_best.webp",
+      "width": 2100,
+      "height": 1087,
+      "title": "u | Point-sampled DNS u/v labels | window 675–774 | frame 725 | seed 42",
+      "alt": "u: DNS versus single-head and multi-head, Point-sampled DNS labels, frame 725; full fields and own-profile fluctuations",
+      "caption": "Point-sampled DNS u/v labels · seed 42 · frames 675–774 · representative frame 725 · central plane z50. Columns: DNS, single-head and multi-head. Top: full u; bottom: each field’s own y-dependent profile over all 100 frames removed. Velocity is shown in native units. DNS-based colour limits are shared across both architectures and all three label choices for this field/window; extreme values are clipped at the colour-bar limits. Each model uses its own best held-out-u/v checkpoint; w and pressure are not supervised. Images use every native DNS node inside PIV coverage. The tables retain the existing stride-4 grid and pool all 100 frames.",
+      "pressure_display_scale": null,
+      "full_colour_limits": [
+        0.6343151599168777,
+        1.194762499332428
+      ],
+      "fluct_colour_limits": [
+        -0.17030175534355732,
+        0.17030175534355732
+      ],
+      "single_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1445507_singlehead_labels_2windows/job_1445507_1_singlehead_A_point_dns_uv_f675_774/model.pt",
+        "checkpoint_sha256": "4ba6fdd9bce22989e8f3309c06d6ffd31a20294d7469768f422a15d8fc1ba38b",
+        "epoch": 680,
+        "seed": 42,
+        "architecture": "single_head",
+        "arm": "A_point_dns",
+        "first_frame": 675,
+        "last_frame": 774
+      },
+      "multi_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_3_A_point_dns_uv_f675_774/model.pt",
+        "checkpoint_sha256": "f86773ab1010051975be4bf8627e10d6097a912f672e3171f0b4dfd8e2895524",
+        "epoch": 574,
+        "seed": 42,
+        "architecture": "multihead",
+        "arm": "A_point_dns",
+        "first_frame": 675,
+        "last_frame": 774
+      },
+      "image_sha256": "a0b5831f72dfb8ff2d987c17e7af5f98e3d72abee4302c9666ed597d0c50f17a",
+      "local_pdf": "experiment/report_figures/results/architecture_gallery_best_5windows/A_point_dns_u_f675_774_frame0725_best.pdf",
+      "original_png": "experiment/report_figures/results/architecture_gallery_best_5windows/A_point_dns_u_f675_774_frame0725_best.png",
+      "original_png_sha256": "b98ffe43e2c4545899b901f5a17aa26203919f04879a24c6317bdcffa010bd16",
+      "web_encoding": "Lossless WebP; decoded RGB pixels verified identical to the source PNG."
+    },
+    {
+      "arm": "A_point_dns",
+      "component": "v",
+      "first_frame": 675,
+      "last_frame": 774,
+      "frame": 725,
+      "seed": 42,
+      "checkpoint": "best",
+      "image": "assets/architecture-gallery/A_point_dns_v_f675_774_frame0725_best.webp",
+      "width": 2100,
+      "height": 1087,
+      "title": "v | Point-sampled DNS u/v labels | window 675–774 | frame 725 | seed 42",
+      "alt": "v: DNS versus single-head and multi-head, Point-sampled DNS labels, frame 725; full fields and own-profile fluctuations",
+      "caption": "Point-sampled DNS u/v labels · seed 42 · frames 675–774 · representative frame 725 · central plane z50. Columns: DNS, single-head and multi-head. Top: full v; bottom: each field’s own y-dependent profile over all 100 frames removed. Velocity is shown in native units. DNS-based colour limits are shared across both architectures and all three label choices for this field/window; extreme values are clipped at the colour-bar limits. Each model uses its own best held-out-u/v checkpoint; w and pressure are not supervised. Images use every native DNS node inside PIV coverage. The tables retain the existing stride-4 grid and pool all 100 frames.",
+      "pressure_display_scale": null,
+      "full_colour_limits": [
+        -0.11462937511503705,
+        0.11462937511503705
+      ],
+      "fluct_colour_limits": [
+        -0.11427498881356005,
+        0.11427498881356005
+      ],
+      "single_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1445507_singlehead_labels_2windows/job_1445507_1_singlehead_A_point_dns_uv_f675_774/model.pt",
+        "checkpoint_sha256": "4ba6fdd9bce22989e8f3309c06d6ffd31a20294d7469768f422a15d8fc1ba38b",
+        "epoch": 680,
+        "seed": 42,
+        "architecture": "single_head",
+        "arm": "A_point_dns",
+        "first_frame": 675,
+        "last_frame": 774
+      },
+      "multi_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_3_A_point_dns_uv_f675_774/model.pt",
+        "checkpoint_sha256": "f86773ab1010051975be4bf8627e10d6097a912f672e3171f0b4dfd8e2895524",
+        "epoch": 574,
+        "seed": 42,
+        "architecture": "multihead",
+        "arm": "A_point_dns",
+        "first_frame": 675,
+        "last_frame": 774
+      },
+      "image_sha256": "9541c0ad498650f36dd04387861858ea9f08d82cdbbb501f6896d9c78833446e",
+      "local_pdf": "experiment/report_figures/results/architecture_gallery_best_5windows/A_point_dns_v_f675_774_frame0725_best.pdf",
+      "original_png": "experiment/report_figures/results/architecture_gallery_best_5windows/A_point_dns_v_f675_774_frame0725_best.png",
+      "original_png_sha256": "0e6e9a8dadc164bf065ff5358c661325470a693a34b3a0f341b3ccd05254cdb1",
+      "web_encoding": "Lossless WebP; decoded RGB pixels verified identical to the source PNG."
+    },
+    {
+      "arm": "A_point_dns",
+      "component": "w",
+      "first_frame": 675,
+      "last_frame": 774,
+      "frame": 725,
+      "seed": 42,
+      "checkpoint": "best",
+      "image": "assets/architecture-gallery/A_point_dns_w_f675_774_frame0725_best.webp",
+      "width": 2100,
+      "height": 1087,
+      "title": "w | Point-sampled DNS u/v labels | window 675–774 | frame 725 | seed 42",
+      "alt": "w: DNS versus single-head and multi-head, Point-sampled DNS labels, frame 725; full fields and own-profile fluctuations",
+      "caption": "Point-sampled DNS u/v labels · seed 42 · frames 675–774 · representative frame 725 · central plane z50. Columns: DNS, single-head and multi-head. Top: full w; bottom: each field’s own y-dependent profile over all 100 frames removed. Velocity is shown in native units. DNS-based colour limits are shared across both architectures and all three label choices for this field/window; extreme values are clipped at the colour-bar limits. Each model uses its own best held-out-u/v checkpoint; w and pressure are not supervised. Images use every native DNS node inside PIV coverage. The tables retain the existing stride-4 grid and pool all 100 frames.",
+      "pressure_display_scale": null,
+      "full_colour_limits": [
+        -0.14245876759290726,
+        0.14245876759290726
+      ],
+      "fluct_colour_limits": [
+        -0.14081875411502862,
+        0.14081875411502862
+      ],
+      "single_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1445507_singlehead_labels_2windows/job_1445507_1_singlehead_A_point_dns_uv_f675_774/model.pt",
+        "checkpoint_sha256": "4ba6fdd9bce22989e8f3309c06d6ffd31a20294d7469768f422a15d8fc1ba38b",
+        "epoch": 680,
+        "seed": 42,
+        "architecture": "single_head",
+        "arm": "A_point_dns",
+        "first_frame": 675,
+        "last_frame": 774
+      },
+      "multi_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_3_A_point_dns_uv_f675_774/model.pt",
+        "checkpoint_sha256": "f86773ab1010051975be4bf8627e10d6097a912f672e3171f0b4dfd8e2895524",
+        "epoch": 574,
+        "seed": 42,
+        "architecture": "multihead",
+        "arm": "A_point_dns",
+        "first_frame": 675,
+        "last_frame": 774
+      },
+      "image_sha256": "6ca4a4eed88bdfa2ea71996669d3b43827e9fe295bd2691b350696b10a025baf",
+      "local_pdf": "experiment/report_figures/results/architecture_gallery_best_5windows/A_point_dns_w_f675_774_frame0725_best.pdf",
+      "original_png": "experiment/report_figures/results/architecture_gallery_best_5windows/A_point_dns_w_f675_774_frame0725_best.png",
+      "original_png_sha256": "dc0ed9f20fbec475de923a1d2d231dd15f105601479b551bec9099234ec66041",
+      "web_encoding": "Lossless WebP; decoded RGB pixels verified identical to the source PNG."
+    },
+    {
+      "arm": "A_point_dns",
+      "component": "pressure_over_density",
+      "first_frame": 675,
+      "last_frame": 774,
+      "frame": 725,
+      "seed": 42,
+      "checkpoint": "best",
+      "image": "assets/architecture-gallery/A_point_dns_pressure_over_density_f675_774_frame0725_best.webp",
+      "width": 2100,
+      "height": 1087,
+      "title": "Pressure | Point-sampled DNS u/v labels | window 675–774 | frame 725 | seed 42",
+      "alt": "Pressure: DNS versus single-head and multi-head, Point-sampled DNS labels, frame 725; full fields and own-profile fluctuations",
+      "caption": "Point-sampled DNS u/v labels · seed 42 · frames 675–774 · representative frame 725 · central plane z50. Columns: DNS, single-head and multi-head. Top: full Pressure; bottom: each field’s own y-dependent profile over all 100 frames removed. Pressure is gauge-aligned per frame; all panels divide by the same DNS pressure-fluctuation RMS. DNS-based colour limits are shared across both architectures and all three label choices for this field/window; extreme values are clipped at the colour-bar limits. Each model uses its own best held-out-u/v checkpoint; w and pressure are not supervised. Images use every native DNS node inside PIV coverage. The tables retain the existing stride-4 grid and pool all 100 frames.",
+      "pressure_display_scale": 0.003997071055574511,
+      "full_colour_limits": [
+        -3.2714714243783765,
+        3.2714714243783765
+      ],
+      "fluct_colour_limits": [
+        -3.1835317970339636,
+        3.1835317970339636
+      ],
+      "single_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1445507_singlehead_labels_2windows/job_1445507_1_singlehead_A_point_dns_uv_f675_774/model.pt",
+        "checkpoint_sha256": "4ba6fdd9bce22989e8f3309c06d6ffd31a20294d7469768f422a15d8fc1ba38b",
+        "epoch": 680,
+        "seed": 42,
+        "architecture": "single_head",
+        "arm": "A_point_dns",
+        "first_frame": 675,
+        "last_frame": 774
+      },
+      "multi_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_3_A_point_dns_uv_f675_774/model.pt",
+        "checkpoint_sha256": "f86773ab1010051975be4bf8627e10d6097a912f672e3171f0b4dfd8e2895524",
+        "epoch": 574,
+        "seed": 42,
+        "architecture": "multihead",
+        "arm": "A_point_dns",
+        "first_frame": 675,
+        "last_frame": 774
+      },
+      "image_sha256": "1404c213847dfbdf049ce2f08e34248305102091f998b50649a3f66490ff486f",
+      "local_pdf": "experiment/report_figures/results/architecture_gallery_best_5windows/A_point_dns_pressure_over_density_f675_774_frame0725_best.pdf",
+      "original_png": "experiment/report_figures/results/architecture_gallery_best_5windows/A_point_dns_pressure_over_density_f675_774_frame0725_best.png",
+      "original_png_sha256": "08c10f8fb4027284be47338f6e0a1d40d076497281e7a407db86ebe0aefa0583",
+      "web_encoding": "Lossless WebP; decoded RGB pixels verified identical to the source PNG."
+    },
+    {
+      "arm": "B_window_dns",
+      "component": "u",
+      "first_frame": 675,
+      "last_frame": 774,
+      "frame": 725,
+      "seed": 42,
+      "checkpoint": "best",
+      "image": "assets/architecture-gallery/B_window_dns_u_f675_774_frame0725_best.webp",
+      "width": 2100,
+      "height": 1087,
+      "title": "u | Window-averaged DNS u/v labels | window 675–774 | frame 725 | seed 42",
+      "alt": "u: DNS versus single-head and multi-head, Window-averaged DNS labels, frame 725; full fields and own-profile fluctuations",
+      "caption": "Window-averaged DNS u/v labels · seed 42 · frames 675–774 · representative frame 725 · central plane z50. Columns: DNS, single-head and multi-head. Top: full u; bottom: each field’s own y-dependent profile over all 100 frames removed. Velocity is shown in native units. DNS-based colour limits are shared across both architectures and all three label choices for this field/window; extreme values are clipped at the colour-bar limits. Each model uses its own best held-out-u/v checkpoint; w and pressure are not supervised. Images use every native DNS node inside PIV coverage. The tables retain the existing stride-4 grid and pool all 100 frames.",
+      "pressure_display_scale": null,
+      "full_colour_limits": [
+        0.6343151599168777,
+        1.194762499332428
+      ],
+      "fluct_colour_limits": [
+        -0.17030175534355732,
+        0.17030175534355732
+      ],
+      "single_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1445507_singlehead_labels_2windows/job_1445507_3_singlehead_B_window_dns_uv_f675_774/model.pt",
+        "checkpoint_sha256": "076fd7e5dfd20dafe97511e798c279b12f9204f4c431439c224d79b2d8f35c89",
+        "epoch": 672,
+        "seed": 42,
+        "architecture": "single_head",
+        "arm": "B_window_dns",
+        "first_frame": 675,
+        "last_frame": 774
+      },
+      "multi_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_8_B_window_dns_uv_f675_774/model.pt",
+        "checkpoint_sha256": "1859d3be9d1339cdd471e19c243237903c8cbf35925bb576c205c23db94384f6",
+        "epoch": 774,
+        "seed": 42,
+        "architecture": "multihead",
+        "arm": "B_window_dns",
+        "first_frame": 675,
+        "last_frame": 774
+      },
+      "image_sha256": "8a3ff33d307d9315abd4ee4cb61d25299eef75c2521495260b6318e2b7d6b42b",
+      "local_pdf": "experiment/report_figures/results/architecture_gallery_best_5windows/B_window_dns_u_f675_774_frame0725_best.pdf",
+      "original_png": "experiment/report_figures/results/architecture_gallery_best_5windows/B_window_dns_u_f675_774_frame0725_best.png",
+      "original_png_sha256": "7e70d84152ca8e832bc9f779609a27609de645c21b8a8834d42fec3837e2b52f",
+      "web_encoding": "Lossless WebP; decoded RGB pixels verified identical to the source PNG."
+    },
+    {
+      "arm": "B_window_dns",
+      "component": "v",
+      "first_frame": 675,
+      "last_frame": 774,
+      "frame": 725,
+      "seed": 42,
+      "checkpoint": "best",
+      "image": "assets/architecture-gallery/B_window_dns_v_f675_774_frame0725_best.webp",
+      "width": 2100,
+      "height": 1087,
+      "title": "v | Window-averaged DNS u/v labels | window 675–774 | frame 725 | seed 42",
+      "alt": "v: DNS versus single-head and multi-head, Window-averaged DNS labels, frame 725; full fields and own-profile fluctuations",
+      "caption": "Window-averaged DNS u/v labels · seed 42 · frames 675–774 · representative frame 725 · central plane z50. Columns: DNS, single-head and multi-head. Top: full v; bottom: each field’s own y-dependent profile over all 100 frames removed. Velocity is shown in native units. DNS-based colour limits are shared across both architectures and all three label choices for this field/window; extreme values are clipped at the colour-bar limits. Each model uses its own best held-out-u/v checkpoint; w and pressure are not supervised. Images use every native DNS node inside PIV coverage. The tables retain the existing stride-4 grid and pool all 100 frames.",
+      "pressure_display_scale": null,
+      "full_colour_limits": [
+        -0.11462937511503705,
+        0.11462937511503705
+      ],
+      "fluct_colour_limits": [
+        -0.11427498881356005,
+        0.11427498881356005
+      ],
+      "single_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1445507_singlehead_labels_2windows/job_1445507_3_singlehead_B_window_dns_uv_f675_774/model.pt",
+        "checkpoint_sha256": "076fd7e5dfd20dafe97511e798c279b12f9204f4c431439c224d79b2d8f35c89",
+        "epoch": 672,
+        "seed": 42,
+        "architecture": "single_head",
+        "arm": "B_window_dns",
+        "first_frame": 675,
+        "last_frame": 774
+      },
+      "multi_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_8_B_window_dns_uv_f675_774/model.pt",
+        "checkpoint_sha256": "1859d3be9d1339cdd471e19c243237903c8cbf35925bb576c205c23db94384f6",
+        "epoch": 774,
+        "seed": 42,
+        "architecture": "multihead",
+        "arm": "B_window_dns",
+        "first_frame": 675,
+        "last_frame": 774
+      },
+      "image_sha256": "023a194bcd3a38a18fa48639c03088af4980d923738a8c7506175d4311d23750",
+      "local_pdf": "experiment/report_figures/results/architecture_gallery_best_5windows/B_window_dns_v_f675_774_frame0725_best.pdf",
+      "original_png": "experiment/report_figures/results/architecture_gallery_best_5windows/B_window_dns_v_f675_774_frame0725_best.png",
+      "original_png_sha256": "f45cc60a32a10d74cf143727e82856b9865d57293d46768326dbf611ace3f691",
+      "web_encoding": "Lossless WebP; decoded RGB pixels verified identical to the source PNG."
+    },
+    {
+      "arm": "B_window_dns",
+      "component": "w",
+      "first_frame": 675,
+      "last_frame": 774,
+      "frame": 725,
+      "seed": 42,
+      "checkpoint": "best",
+      "image": "assets/architecture-gallery/B_window_dns_w_f675_774_frame0725_best.webp",
+      "width": 2100,
+      "height": 1087,
+      "title": "w | Window-averaged DNS u/v labels | window 675–774 | frame 725 | seed 42",
+      "alt": "w: DNS versus single-head and multi-head, Window-averaged DNS labels, frame 725; full fields and own-profile fluctuations",
+      "caption": "Window-averaged DNS u/v labels · seed 42 · frames 675–774 · representative frame 725 · central plane z50. Columns: DNS, single-head and multi-head. Top: full w; bottom: each field’s own y-dependent profile over all 100 frames removed. Velocity is shown in native units. DNS-based colour limits are shared across both architectures and all three label choices for this field/window; extreme values are clipped at the colour-bar limits. Each model uses its own best held-out-u/v checkpoint; w and pressure are not supervised. Images use every native DNS node inside PIV coverage. The tables retain the existing stride-4 grid and pool all 100 frames.",
+      "pressure_display_scale": null,
+      "full_colour_limits": [
+        -0.14245876759290726,
+        0.14245876759290726
+      ],
+      "fluct_colour_limits": [
+        -0.14081875411502862,
+        0.14081875411502862
+      ],
+      "single_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1445507_singlehead_labels_2windows/job_1445507_3_singlehead_B_window_dns_uv_f675_774/model.pt",
+        "checkpoint_sha256": "076fd7e5dfd20dafe97511e798c279b12f9204f4c431439c224d79b2d8f35c89",
+        "epoch": 672,
+        "seed": 42,
+        "architecture": "single_head",
+        "arm": "B_window_dns",
+        "first_frame": 675,
+        "last_frame": 774
+      },
+      "multi_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_8_B_window_dns_uv_f675_774/model.pt",
+        "checkpoint_sha256": "1859d3be9d1339cdd471e19c243237903c8cbf35925bb576c205c23db94384f6",
+        "epoch": 774,
+        "seed": 42,
+        "architecture": "multihead",
+        "arm": "B_window_dns",
+        "first_frame": 675,
+        "last_frame": 774
+      },
+      "image_sha256": "7d5ec0d5c6f30d4b8696cf6af1e3211151208d5785cacf49f1ee3185e054a345",
+      "local_pdf": "experiment/report_figures/results/architecture_gallery_best_5windows/B_window_dns_w_f675_774_frame0725_best.pdf",
+      "original_png": "experiment/report_figures/results/architecture_gallery_best_5windows/B_window_dns_w_f675_774_frame0725_best.png",
+      "original_png_sha256": "f6607c1f4f1744c5c733087bef5e1ab9dde0d9ec8c722377ff725339d65d2763",
+      "web_encoding": "Lossless WebP; decoded RGB pixels verified identical to the source PNG."
+    },
+    {
+      "arm": "B_window_dns",
+      "component": "pressure_over_density",
+      "first_frame": 675,
+      "last_frame": 774,
+      "frame": 725,
+      "seed": 42,
+      "checkpoint": "best",
+      "image": "assets/architecture-gallery/B_window_dns_pressure_over_density_f675_774_frame0725_best.webp",
+      "width": 2100,
+      "height": 1087,
+      "title": "Pressure | Window-averaged DNS u/v labels | window 675–774 | frame 725 | seed 42",
+      "alt": "Pressure: DNS versus single-head and multi-head, Window-averaged DNS labels, frame 725; full fields and own-profile fluctuations",
+      "caption": "Window-averaged DNS u/v labels · seed 42 · frames 675–774 · representative frame 725 · central plane z50. Columns: DNS, single-head and multi-head. Top: full Pressure; bottom: each field’s own y-dependent profile over all 100 frames removed. Pressure is gauge-aligned per frame; all panels divide by the same DNS pressure-fluctuation RMS. DNS-based colour limits are shared across both architectures and all three label choices for this field/window; extreme values are clipped at the colour-bar limits. Each model uses its own best held-out-u/v checkpoint; w and pressure are not supervised. Images use every native DNS node inside PIV coverage. The tables retain the existing stride-4 grid and pool all 100 frames.",
+      "pressure_display_scale": 0.003997071055574511,
+      "full_colour_limits": [
+        -3.2714714243783765,
+        3.2714714243783765
+      ],
+      "fluct_colour_limits": [
+        -3.1835317970339636,
+        3.1835317970339636
+      ],
+      "single_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1445507_singlehead_labels_2windows/job_1445507_3_singlehead_B_window_dns_uv_f675_774/model.pt",
+        "checkpoint_sha256": "076fd7e5dfd20dafe97511e798c279b12f9204f4c431439c224d79b2d8f35c89",
+        "epoch": 672,
+        "seed": 42,
+        "architecture": "single_head",
+        "arm": "B_window_dns",
+        "first_frame": 675,
+        "last_frame": 774
+      },
+      "multi_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_8_B_window_dns_uv_f675_774/model.pt",
+        "checkpoint_sha256": "1859d3be9d1339cdd471e19c243237903c8cbf35925bb576c205c23db94384f6",
+        "epoch": 774,
+        "seed": 42,
+        "architecture": "multihead",
+        "arm": "B_window_dns",
+        "first_frame": 675,
+        "last_frame": 774
+      },
+      "image_sha256": "7245d8d681597f3d25d7bbbae1804c1856b242a96e45ee25dac227afe06ac648",
+      "local_pdf": "experiment/report_figures/results/architecture_gallery_best_5windows/B_window_dns_pressure_over_density_f675_774_frame0725_best.pdf",
+      "original_png": "experiment/report_figures/results/architecture_gallery_best_5windows/B_window_dns_pressure_over_density_f675_774_frame0725_best.png",
+      "original_png_sha256": "0ccda89c524a08f32bf5ab4e8ae6efda44475ebc8c411ca127244f5a89c5f9db",
+      "web_encoding": "Lossless WebP; decoded RGB pixels verified identical to the source PNG."
+    },
+    {
+      "arm": "C_openpiv",
+      "component": "u",
+      "first_frame": 675,
+      "last_frame": 774,
+      "frame": 725,
+      "seed": 42,
+      "checkpoint": "best",
+      "image": "assets/architecture-gallery/C_openpiv_u_f675_774_frame0725_best.webp",
+      "width": 2100,
+      "height": 1087,
+      "title": "u | OpenPIV u/v labels | window 675–774 | frame 725 | seed 42",
+      "alt": "u: DNS versus single-head and multi-head, OpenPIV labels, frame 725; full fields and own-profile fluctuations",
+      "caption": "OpenPIV u/v labels · seed 42 · frames 675–774 · representative frame 725 · central plane z50. Columns: DNS, single-head and multi-head. Top: full u; bottom: each field’s own y-dependent profile over all 100 frames removed. Velocity is shown in native units. DNS-based colour limits are shared across both architectures and all three label choices for this field/window; extreme values are clipped at the colour-bar limits. Each model uses its own best held-out-u/v checkpoint; w and pressure are not supervised. Images use every native DNS node inside PIV coverage. The tables retain the existing stride-4 grid and pool all 100 frames.",
+      "pressure_display_scale": null,
+      "full_colour_limits": [
+        0.6343151599168777,
+        1.194762499332428
+      ],
+      "fluct_colour_limits": [
+        -0.17030175534355732,
+        0.17030175534355732
+      ],
+      "single_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1445507_singlehead_labels_2windows/job_1445507_5_singlehead_C_openpiv_uv_f675_774/model.pt",
+        "checkpoint_sha256": "4e572373876b8777bab6fff6a9bef8e39736249640261905242aa71f2abfc10c",
+        "epoch": 742,
+        "seed": 42,
+        "architecture": "single_head",
+        "arm": "C_openpiv",
+        "first_frame": 675,
+        "last_frame": 774
+      },
+      "multi_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_13_C_openpiv_uv_f675_774/model.pt",
+        "checkpoint_sha256": "a0e09a374a8850e1367b03d5c6596131d29c11ccb1f09e5aa41a665a08c7d3b3",
+        "epoch": 702,
+        "seed": 42,
+        "architecture": "multihead",
+        "arm": "C_openpiv",
+        "first_frame": 675,
+        "last_frame": 774
+      },
+      "image_sha256": "4f8f38f7361bc244415e94a2dfe8f88b6a9fa61fd73d9f404d45f217754ac7c2",
+      "local_pdf": "experiment/report_figures/results/architecture_gallery_best_5windows/C_openpiv_u_f675_774_frame0725_best.pdf",
+      "original_png": "experiment/report_figures/results/architecture_gallery_best_5windows/C_openpiv_u_f675_774_frame0725_best.png",
+      "original_png_sha256": "eba10352c75cc6f13787511cdbcb499b136037fbbf983c7cb0457b3c1f6cb79e",
+      "web_encoding": "Lossless WebP; decoded RGB pixels verified identical to the source PNG."
+    },
+    {
+      "arm": "C_openpiv",
+      "component": "v",
+      "first_frame": 675,
+      "last_frame": 774,
+      "frame": 725,
+      "seed": 42,
+      "checkpoint": "best",
+      "image": "assets/architecture-gallery/C_openpiv_v_f675_774_frame0725_best.webp",
+      "width": 2100,
+      "height": 1087,
+      "title": "v | OpenPIV u/v labels | window 675–774 | frame 725 | seed 42",
+      "alt": "v: DNS versus single-head and multi-head, OpenPIV labels, frame 725; full fields and own-profile fluctuations",
+      "caption": "OpenPIV u/v labels · seed 42 · frames 675–774 · representative frame 725 · central plane z50. Columns: DNS, single-head and multi-head. Top: full v; bottom: each field’s own y-dependent profile over all 100 frames removed. Velocity is shown in native units. DNS-based colour limits are shared across both architectures and all three label choices for this field/window; extreme values are clipped at the colour-bar limits. Each model uses its own best held-out-u/v checkpoint; w and pressure are not supervised. Images use every native DNS node inside PIV coverage. The tables retain the existing stride-4 grid and pool all 100 frames.",
+      "pressure_display_scale": null,
+      "full_colour_limits": [
+        -0.11462937511503705,
+        0.11462937511503705
+      ],
+      "fluct_colour_limits": [
+        -0.11427498881356005,
+        0.11427498881356005
+      ],
+      "single_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1445507_singlehead_labels_2windows/job_1445507_5_singlehead_C_openpiv_uv_f675_774/model.pt",
+        "checkpoint_sha256": "4e572373876b8777bab6fff6a9bef8e39736249640261905242aa71f2abfc10c",
+        "epoch": 742,
+        "seed": 42,
+        "architecture": "single_head",
+        "arm": "C_openpiv",
+        "first_frame": 675,
+        "last_frame": 774
+      },
+      "multi_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_13_C_openpiv_uv_f675_774/model.pt",
+        "checkpoint_sha256": "a0e09a374a8850e1367b03d5c6596131d29c11ccb1f09e5aa41a665a08c7d3b3",
+        "epoch": 702,
+        "seed": 42,
+        "architecture": "multihead",
+        "arm": "C_openpiv",
+        "first_frame": 675,
+        "last_frame": 774
+      },
+      "image_sha256": "e3a1628940c24767a159a7dc40d0d78b57195fc37f798fbc03d38c0cc6c6f7f6",
+      "local_pdf": "experiment/report_figures/results/architecture_gallery_best_5windows/C_openpiv_v_f675_774_frame0725_best.pdf",
+      "original_png": "experiment/report_figures/results/architecture_gallery_best_5windows/C_openpiv_v_f675_774_frame0725_best.png",
+      "original_png_sha256": "fadbee4e0272ecd843f8d6c142ae2e64f8aefff31d32dec46186bc9a8e9d5f2c",
+      "web_encoding": "Lossless WebP; decoded RGB pixels verified identical to the source PNG."
+    },
+    {
+      "arm": "C_openpiv",
+      "component": "w",
+      "first_frame": 675,
+      "last_frame": 774,
+      "frame": 725,
+      "seed": 42,
+      "checkpoint": "best",
+      "image": "assets/architecture-gallery/C_openpiv_w_f675_774_frame0725_best.webp",
+      "width": 2100,
+      "height": 1087,
+      "title": "w | OpenPIV u/v labels | window 675–774 | frame 725 | seed 42",
+      "alt": "w: DNS versus single-head and multi-head, OpenPIV labels, frame 725; full fields and own-profile fluctuations",
+      "caption": "OpenPIV u/v labels · seed 42 · frames 675–774 · representative frame 725 · central plane z50. Columns: DNS, single-head and multi-head. Top: full w; bottom: each field’s own y-dependent profile over all 100 frames removed. Velocity is shown in native units. DNS-based colour limits are shared across both architectures and all three label choices for this field/window; extreme values are clipped at the colour-bar limits. Each model uses its own best held-out-u/v checkpoint; w and pressure are not supervised. Images use every native DNS node inside PIV coverage. The tables retain the existing stride-4 grid and pool all 100 frames.",
+      "pressure_display_scale": null,
+      "full_colour_limits": [
+        -0.14245876759290726,
+        0.14245876759290726
+      ],
+      "fluct_colour_limits": [
+        -0.14081875411502862,
+        0.14081875411502862
+      ],
+      "single_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1445507_singlehead_labels_2windows/job_1445507_5_singlehead_C_openpiv_uv_f675_774/model.pt",
+        "checkpoint_sha256": "4e572373876b8777bab6fff6a9bef8e39736249640261905242aa71f2abfc10c",
+        "epoch": 742,
+        "seed": 42,
+        "architecture": "single_head",
+        "arm": "C_openpiv",
+        "first_frame": 675,
+        "last_frame": 774
+      },
+      "multi_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_13_C_openpiv_uv_f675_774/model.pt",
+        "checkpoint_sha256": "a0e09a374a8850e1367b03d5c6596131d29c11ccb1f09e5aa41a665a08c7d3b3",
+        "epoch": 702,
+        "seed": 42,
+        "architecture": "multihead",
+        "arm": "C_openpiv",
+        "first_frame": 675,
+        "last_frame": 774
+      },
+      "image_sha256": "d33d965f0423e1453f566842e8daaf976a4418999f9fff7bcb49a0e8443edc6c",
+      "local_pdf": "experiment/report_figures/results/architecture_gallery_best_5windows/C_openpiv_w_f675_774_frame0725_best.pdf",
+      "original_png": "experiment/report_figures/results/architecture_gallery_best_5windows/C_openpiv_w_f675_774_frame0725_best.png",
+      "original_png_sha256": "8940db0007248de020cd2cd8e45e201a24a03a8da5f2a560ebc06451f6303efb",
+      "web_encoding": "Lossless WebP; decoded RGB pixels verified identical to the source PNG."
+    },
+    {
+      "arm": "C_openpiv",
+      "component": "pressure_over_density",
+      "first_frame": 675,
+      "last_frame": 774,
+      "frame": 725,
+      "seed": 42,
+      "checkpoint": "best",
+      "image": "assets/architecture-gallery/C_openpiv_pressure_over_density_f675_774_frame0725_best.webp",
+      "width": 2100,
+      "height": 1087,
+      "title": "Pressure | OpenPIV u/v labels | window 675–774 | frame 725 | seed 42",
+      "alt": "Pressure: DNS versus single-head and multi-head, OpenPIV labels, frame 725; full fields and own-profile fluctuations",
+      "caption": "OpenPIV u/v labels · seed 42 · frames 675–774 · representative frame 725 · central plane z50. Columns: DNS, single-head and multi-head. Top: full Pressure; bottom: each field’s own y-dependent profile over all 100 frames removed. Pressure is gauge-aligned per frame; all panels divide by the same DNS pressure-fluctuation RMS. DNS-based colour limits are shared across both architectures and all three label choices for this field/window; extreme values are clipped at the colour-bar limits. Each model uses its own best held-out-u/v checkpoint; w and pressure are not supervised. Images use every native DNS node inside PIV coverage. The tables retain the existing stride-4 grid and pool all 100 frames.",
+      "pressure_display_scale": 0.003997071055574511,
+      "full_colour_limits": [
+        -3.2714714243783765,
+        3.2714714243783765
+      ],
+      "fluct_colour_limits": [
+        -3.1835317970339636,
+        3.1835317970339636
+      ],
+      "single_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1445507_singlehead_labels_2windows/job_1445507_5_singlehead_C_openpiv_uv_f675_774/model.pt",
+        "checkpoint_sha256": "4e572373876b8777bab6fff6a9bef8e39736249640261905242aa71f2abfc10c",
+        "epoch": 742,
+        "seed": 42,
+        "architecture": "single_head",
+        "arm": "C_openpiv",
+        "first_frame": 675,
+        "last_frame": 774
+      },
+      "multi_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_13_C_openpiv_uv_f675_774/model.pt",
+        "checkpoint_sha256": "a0e09a374a8850e1367b03d5c6596131d29c11ccb1f09e5aa41a665a08c7d3b3",
+        "epoch": 702,
+        "seed": 42,
+        "architecture": "multihead",
+        "arm": "C_openpiv",
+        "first_frame": 675,
+        "last_frame": 774
+      },
+      "image_sha256": "de80e753c0dc9b3f2ca1c5bbba5d6e81c71137bb41cf739c662e69130ef670bf",
+      "local_pdf": "experiment/report_figures/results/architecture_gallery_best_5windows/C_openpiv_pressure_over_density_f675_774_frame0725_best.pdf",
+      "original_png": "experiment/report_figures/results/architecture_gallery_best_5windows/C_openpiv_pressure_over_density_f675_774_frame0725_best.png",
+      "original_png_sha256": "0b9750fd394bb1d8a867279ad8fe42021592897335cb128b27332771be56697a",
+      "web_encoding": "Lossless WebP; decoded RGB pixels verified identical to the source PNG."
+    },
+    {
+      "arm": "A_point_dns",
+      "component": "u",
+      "first_frame": 900,
+      "last_frame": 999,
+      "frame": 950,
+      "seed": 42,
+      "checkpoint": "best",
+      "image": "assets/architecture-gallery/A_point_dns_u_f900_999_frame0950_best.webp",
+      "width": 2100,
+      "height": 1087,
+      "title": "u | Point-sampled DNS u/v labels | window 900–999 | frame 950 | seed 42",
+      "alt": "u: DNS versus single-head and multi-head, Point-sampled DNS labels, frame 950; full fields and own-profile fluctuations",
+      "caption": "Point-sampled DNS u/v labels · seed 42 · frames 900–999 · representative frame 950 · central plane z50. Columns: DNS, single-head and multi-head. Top: full u; bottom: each field’s own y-dependent profile over all 100 frames removed. Velocity is shown in native units. DNS-based colour limits are shared across both architectures and all three label choices for this field/window; extreme values are clipped at the colour-bar limits. Each model uses its own best held-out-u/v checkpoint; w and pressure are not supervised. Images use every native DNS node inside PIV coverage. The tables retain the existing stride-4 grid and pool all 100 frames.",
+      "pressure_display_scale": null,
+      "full_colour_limits": [
+        0.6401541042327881,
+        1.1896199202537536
+      ],
+      "fluct_colour_limits": [
+        -0.17327951446996356,
+        0.17327951446996356
+      ],
+      "single_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1474726_singlehead_labels_5windows/job_1474726_4_singlehead_A_point_dns_uv_f900_999/model.pt",
+        "checkpoint_sha256": "c8fb66409ff2dc02868664b96b3c7fd86486a892688a1b75b7c9551c932cec0d",
+        "epoch": 733,
+        "seed": 42,
+        "architecture": "single_head",
+        "arm": "A_point_dns",
+        "first_frame": 900,
+        "last_frame": 999
+      },
+      "multi_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_4_A_point_dns_uv_f900_999/model.pt",
+        "checkpoint_sha256": "a449935584e0b1f5c1723f18b8564548dd4df094326ac1c0cf15fe9e8ad0e20b",
+        "epoch": 590,
+        "seed": 42,
+        "architecture": "multihead",
+        "arm": "A_point_dns",
+        "first_frame": 900,
+        "last_frame": 999
+      },
+      "image_sha256": "b81c7e95083b52fc3916075c2bfc7bffcf1c9180a8939e9df1919ba6f6ec5d77",
+      "local_pdf": "experiment/report_figures/results/architecture_gallery_best_5windows/A_point_dns_u_f900_999_frame0950_best.pdf",
+      "original_png": "experiment/report_figures/results/architecture_gallery_best_5windows/A_point_dns_u_f900_999_frame0950_best.png",
+      "original_png_sha256": "67ff8de7e05e6ca591f033b467d687de29bd6910c5c0c33ba1042ace50452d21",
+      "web_encoding": "Lossless WebP; decoded RGB pixels verified identical to the source PNG."
+    },
+    {
+      "arm": "A_point_dns",
+      "component": "v",
+      "first_frame": 900,
+      "last_frame": 999,
+      "frame": 950,
+      "seed": 42,
+      "checkpoint": "best",
+      "image": "assets/architecture-gallery/A_point_dns_v_f900_999_frame0950_best.webp",
+      "width": 2100,
+      "height": 1087,
+      "title": "v | Point-sampled DNS u/v labels | window 900–999 | frame 950 | seed 42",
+      "alt": "v: DNS versus single-head and multi-head, Point-sampled DNS labels, frame 950; full fields and own-profile fluctuations",
+      "caption": "Point-sampled DNS u/v labels · seed 42 · frames 900–999 · representative frame 950 · central plane z50. Columns: DNS, single-head and multi-head. Top: full v; bottom: each field’s own y-dependent profile over all 100 frames removed. Velocity is shown in native units. DNS-based colour limits are shared across both architectures and all three label choices for this field/window; extreme values are clipped at the colour-bar limits. Each model uses its own best held-out-u/v checkpoint; w and pressure are not supervised. Images use every native DNS node inside PIV coverage. The tables retain the existing stride-4 grid and pool all 100 frames.",
+      "pressure_display_scale": null,
+      "full_colour_limits": [
+        -0.11671674005687258,
+        0.11671674005687258
+      ],
+      "fluct_colour_limits": [
+        -0.11610715858070172,
+        0.11610715858070172
+      ],
+      "single_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1474726_singlehead_labels_5windows/job_1474726_4_singlehead_A_point_dns_uv_f900_999/model.pt",
+        "checkpoint_sha256": "c8fb66409ff2dc02868664b96b3c7fd86486a892688a1b75b7c9551c932cec0d",
+        "epoch": 733,
+        "seed": 42,
+        "architecture": "single_head",
+        "arm": "A_point_dns",
+        "first_frame": 900,
+        "last_frame": 999
+      },
+      "multi_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_4_A_point_dns_uv_f900_999/model.pt",
+        "checkpoint_sha256": "a449935584e0b1f5c1723f18b8564548dd4df094326ac1c0cf15fe9e8ad0e20b",
+        "epoch": 590,
+        "seed": 42,
+        "architecture": "multihead",
+        "arm": "A_point_dns",
+        "first_frame": 900,
+        "last_frame": 999
+      },
+      "image_sha256": "34a2edd2940ce4242b929765614a2bca528239d45335bc3695a78c77558eb4dc",
+      "local_pdf": "experiment/report_figures/results/architecture_gallery_best_5windows/A_point_dns_v_f900_999_frame0950_best.pdf",
+      "original_png": "experiment/report_figures/results/architecture_gallery_best_5windows/A_point_dns_v_f900_999_frame0950_best.png",
+      "original_png_sha256": "f3248b213ea84433aebab5c6e39226b0396daf588b499958dacd76be111e0152",
+      "web_encoding": "Lossless WebP; decoded RGB pixels verified identical to the source PNG."
+    },
+    {
+      "arm": "A_point_dns",
+      "component": "w",
+      "first_frame": 900,
+      "last_frame": 999,
+      "frame": 950,
+      "seed": 42,
+      "checkpoint": "best",
+      "image": "assets/architecture-gallery/A_point_dns_w_f900_999_frame0950_best.webp",
+      "width": 2100,
+      "height": 1087,
+      "title": "w | Point-sampled DNS u/v labels | window 900–999 | frame 950 | seed 42",
+      "alt": "w: DNS versus single-head and multi-head, Point-sampled DNS labels, frame 950; full fields and own-profile fluctuations",
+      "caption": "Point-sampled DNS u/v labels · seed 42 · frames 900–999 · representative frame 950 · central plane z50. Columns: DNS, single-head and multi-head. Top: full w; bottom: each field’s own y-dependent profile over all 100 frames removed. Velocity is shown in native units. DNS-based colour limits are shared across both architectures and all three label choices for this field/window; extreme values are clipped at the colour-bar limits. Each model uses its own best held-out-u/v checkpoint; w and pressure are not supervised. Images use every native DNS node inside PIV coverage. The tables retain the existing stride-4 grid and pool all 100 frames.",
+      "pressure_display_scale": null,
+      "full_colour_limits": [
+        -0.15083862870931644,
+        0.15083862870931644
+      ],
+      "fluct_colour_limits": [
+        -0.14912690940734838,
+        0.14912690940734838
+      ],
+      "single_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1474726_singlehead_labels_5windows/job_1474726_4_singlehead_A_point_dns_uv_f900_999/model.pt",
+        "checkpoint_sha256": "c8fb66409ff2dc02868664b96b3c7fd86486a892688a1b75b7c9551c932cec0d",
+        "epoch": 733,
+        "seed": 42,
+        "architecture": "single_head",
+        "arm": "A_point_dns",
+        "first_frame": 900,
+        "last_frame": 999
+      },
+      "multi_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_4_A_point_dns_uv_f900_999/model.pt",
+        "checkpoint_sha256": "a449935584e0b1f5c1723f18b8564548dd4df094326ac1c0cf15fe9e8ad0e20b",
+        "epoch": 590,
+        "seed": 42,
+        "architecture": "multihead",
+        "arm": "A_point_dns",
+        "first_frame": 900,
+        "last_frame": 999
+      },
+      "image_sha256": "0a3a0db8ed25537b59f557492d9d6ac52754bda1cf0bc9e81cd0c3668a45cf56",
+      "local_pdf": "experiment/report_figures/results/architecture_gallery_best_5windows/A_point_dns_w_f900_999_frame0950_best.pdf",
+      "original_png": "experiment/report_figures/results/architecture_gallery_best_5windows/A_point_dns_w_f900_999_frame0950_best.png",
+      "original_png_sha256": "65455bdc92169ae97a4798b3b633a5fbbfee8bf7170fe059004cdc4d3d8b5fa1",
+      "web_encoding": "Lossless WebP; decoded RGB pixels verified identical to the source PNG."
+    },
+    {
+      "arm": "A_point_dns",
+      "component": "pressure_over_density",
+      "first_frame": 900,
+      "last_frame": 999,
+      "frame": 950,
+      "seed": 42,
+      "checkpoint": "best",
+      "image": "assets/architecture-gallery/A_point_dns_pressure_over_density_f900_999_frame0950_best.webp",
+      "width": 2100,
+      "height": 1087,
+      "title": "Pressure | Point-sampled DNS u/v labels | window 900–999 | frame 950 | seed 42",
+      "alt": "Pressure: DNS versus single-head and multi-head, Point-sampled DNS labels, frame 950; full fields and own-profile fluctuations",
+      "caption": "Point-sampled DNS u/v labels · seed 42 · frames 900–999 · representative frame 950 · central plane z50. Columns: DNS, single-head and multi-head. Top: full Pressure; bottom: each field’s own y-dependent profile over all 100 frames removed. Pressure is gauge-aligned per frame; all panels divide by the same DNS pressure-fluctuation RMS. DNS-based colour limits are shared across both architectures and all three label choices for this field/window; extreme values are clipped at the colour-bar limits. Each model uses its own best held-out-u/v checkpoint; w and pressure are not supervised. Images use every native DNS node inside PIV coverage. The tables retain the existing stride-4 grid and pool all 100 frames.",
+      "pressure_display_scale": 0.004012343857127144,
+      "full_colour_limits": [
+        -3.53913719796555,
+        3.53913719796555
+      ],
+      "fluct_colour_limits": [
+        -3.5382151136485107,
+        3.5382151136485107
+      ],
+      "single_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1474726_singlehead_labels_5windows/job_1474726_4_singlehead_A_point_dns_uv_f900_999/model.pt",
+        "checkpoint_sha256": "c8fb66409ff2dc02868664b96b3c7fd86486a892688a1b75b7c9551c932cec0d",
+        "epoch": 733,
+        "seed": 42,
+        "architecture": "single_head",
+        "arm": "A_point_dns",
+        "first_frame": 900,
+        "last_frame": 999
+      },
+      "multi_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_4_A_point_dns_uv_f900_999/model.pt",
+        "checkpoint_sha256": "a449935584e0b1f5c1723f18b8564548dd4df094326ac1c0cf15fe9e8ad0e20b",
+        "epoch": 590,
+        "seed": 42,
+        "architecture": "multihead",
+        "arm": "A_point_dns",
+        "first_frame": 900,
+        "last_frame": 999
+      },
+      "image_sha256": "9074b13fc71d2e6034d5f32972e18c7fbbd6821ea841f747835c82162a8cd30c",
+      "local_pdf": "experiment/report_figures/results/architecture_gallery_best_5windows/A_point_dns_pressure_over_density_f900_999_frame0950_best.pdf",
+      "original_png": "experiment/report_figures/results/architecture_gallery_best_5windows/A_point_dns_pressure_over_density_f900_999_frame0950_best.png",
+      "original_png_sha256": "6bae86aeff28f5c1b30afb638576dceb9f9cfd87558635dad6a237136f7deba7",
+      "web_encoding": "Lossless WebP; decoded RGB pixels verified identical to the source PNG."
+    },
+    {
+      "arm": "B_window_dns",
+      "component": "u",
+      "first_frame": 900,
+      "last_frame": 999,
+      "frame": 950,
+      "seed": 42,
+      "checkpoint": "best",
+      "image": "assets/architecture-gallery/B_window_dns_u_f900_999_frame0950_best.webp",
+      "width": 2100,
+      "height": 1087,
+      "title": "u | Window-averaged DNS u/v labels | window 900–999 | frame 950 | seed 42",
+      "alt": "u: DNS versus single-head and multi-head, Window-averaged DNS labels, frame 950; full fields and own-profile fluctuations",
+      "caption": "Window-averaged DNS u/v labels · seed 42 · frames 900–999 · representative frame 950 · central plane z50. Columns: DNS, single-head and multi-head. Top: full u; bottom: each field’s own y-dependent profile over all 100 frames removed. Velocity is shown in native units. DNS-based colour limits are shared across both architectures and all three label choices for this field/window; extreme values are clipped at the colour-bar limits. Each model uses its own best held-out-u/v checkpoint; w and pressure are not supervised. Images use every native DNS node inside PIV coverage. The tables retain the existing stride-4 grid and pool all 100 frames.",
+      "pressure_display_scale": null,
+      "full_colour_limits": [
+        0.6401541042327881,
+        1.1896199202537536
+      ],
+      "fluct_colour_limits": [
+        -0.17327951446996356,
+        0.17327951446996356
+      ],
+      "single_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1474726_singlehead_labels_5windows/job_1474726_9_singlehead_B_window_dns_uv_f900_999/model.pt",
+        "checkpoint_sha256": "6c712ab7952e62b42235a62d891bba7c269becb9a3267dd40ff952c9acddbaf4",
+        "epoch": 747,
+        "seed": 42,
+        "architecture": "single_head",
+        "arm": "B_window_dns",
+        "first_frame": 900,
+        "last_frame": 999
+      },
+      "multi_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_9_B_window_dns_uv_f900_999/model.pt",
+        "checkpoint_sha256": "d52965465e0dde188413d471ef0646c3baad77bbaeab94abd56d3fb66b6caee2",
+        "epoch": 712,
+        "seed": 42,
+        "architecture": "multihead",
+        "arm": "B_window_dns",
+        "first_frame": 900,
+        "last_frame": 999
+      },
+      "image_sha256": "e02283e7654622d26e029a989b0d20892746345eadd9923a77833d5e09369d36",
+      "local_pdf": "experiment/report_figures/results/architecture_gallery_best_5windows/B_window_dns_u_f900_999_frame0950_best.pdf",
+      "original_png": "experiment/report_figures/results/architecture_gallery_best_5windows/B_window_dns_u_f900_999_frame0950_best.png",
+      "original_png_sha256": "ce1b883fd8a47a5234fe981de7859e2155363c688156659a87f31b41d0f538e5",
+      "web_encoding": "Lossless WebP; decoded RGB pixels verified identical to the source PNG."
+    },
+    {
+      "arm": "B_window_dns",
+      "component": "v",
+      "first_frame": 900,
+      "last_frame": 999,
+      "frame": 950,
+      "seed": 42,
+      "checkpoint": "best",
+      "image": "assets/architecture-gallery/B_window_dns_v_f900_999_frame0950_best.webp",
+      "width": 2100,
+      "height": 1087,
+      "title": "v | Window-averaged DNS u/v labels | window 900–999 | frame 950 | seed 42",
+      "alt": "v: DNS versus single-head and multi-head, Window-averaged DNS labels, frame 950; full fields and own-profile fluctuations",
+      "caption": "Window-averaged DNS u/v labels · seed 42 · frames 900–999 · representative frame 950 · central plane z50. Columns: DNS, single-head and multi-head. Top: full v; bottom: each field’s own y-dependent profile over all 100 frames removed. Velocity is shown in native units. DNS-based colour limits are shared across both architectures and all three label choices for this field/window; extreme values are clipped at the colour-bar limits. Each model uses its own best held-out-u/v checkpoint; w and pressure are not supervised. Images use every native DNS node inside PIV coverage. The tables retain the existing stride-4 grid and pool all 100 frames.",
+      "pressure_display_scale": null,
+      "full_colour_limits": [
+        -0.11671674005687258,
+        0.11671674005687258
+      ],
+      "fluct_colour_limits": [
+        -0.11610715858070172,
+        0.11610715858070172
+      ],
+      "single_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1474726_singlehead_labels_5windows/job_1474726_9_singlehead_B_window_dns_uv_f900_999/model.pt",
+        "checkpoint_sha256": "6c712ab7952e62b42235a62d891bba7c269becb9a3267dd40ff952c9acddbaf4",
+        "epoch": 747,
+        "seed": 42,
+        "architecture": "single_head",
+        "arm": "B_window_dns",
+        "first_frame": 900,
+        "last_frame": 999
+      },
+      "multi_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_9_B_window_dns_uv_f900_999/model.pt",
+        "checkpoint_sha256": "d52965465e0dde188413d471ef0646c3baad77bbaeab94abd56d3fb66b6caee2",
+        "epoch": 712,
+        "seed": 42,
+        "architecture": "multihead",
+        "arm": "B_window_dns",
+        "first_frame": 900,
+        "last_frame": 999
+      },
+      "image_sha256": "25eb7fd4cde61f9428404238a72a8faf2f024281c0aaf4d70d1a9c0e50b33ff6",
+      "local_pdf": "experiment/report_figures/results/architecture_gallery_best_5windows/B_window_dns_v_f900_999_frame0950_best.pdf",
+      "original_png": "experiment/report_figures/results/architecture_gallery_best_5windows/B_window_dns_v_f900_999_frame0950_best.png",
+      "original_png_sha256": "cdd6b30c94a78bb64d5a6e2e8c5805e6fbcc308795effa64a84ed29199ca87d9",
+      "web_encoding": "Lossless WebP; decoded RGB pixels verified identical to the source PNG."
+    },
+    {
+      "arm": "B_window_dns",
+      "component": "w",
+      "first_frame": 900,
+      "last_frame": 999,
+      "frame": 950,
+      "seed": 42,
+      "checkpoint": "best",
+      "image": "assets/architecture-gallery/B_window_dns_w_f900_999_frame0950_best.webp",
+      "width": 2100,
+      "height": 1087,
+      "title": "w | Window-averaged DNS u/v labels | window 900–999 | frame 950 | seed 42",
+      "alt": "w: DNS versus single-head and multi-head, Window-averaged DNS labels, frame 950; full fields and own-profile fluctuations",
+      "caption": "Window-averaged DNS u/v labels · seed 42 · frames 900–999 · representative frame 950 · central plane z50. Columns: DNS, single-head and multi-head. Top: full w; bottom: each field’s own y-dependent profile over all 100 frames removed. Velocity is shown in native units. DNS-based colour limits are shared across both architectures and all three label choices for this field/window; extreme values are clipped at the colour-bar limits. Each model uses its own best held-out-u/v checkpoint; w and pressure are not supervised. Images use every native DNS node inside PIV coverage. The tables retain the existing stride-4 grid and pool all 100 frames.",
+      "pressure_display_scale": null,
+      "full_colour_limits": [
+        -0.15083862870931644,
+        0.15083862870931644
+      ],
+      "fluct_colour_limits": [
+        -0.14912690940734838,
+        0.14912690940734838
+      ],
+      "single_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1474726_singlehead_labels_5windows/job_1474726_9_singlehead_B_window_dns_uv_f900_999/model.pt",
+        "checkpoint_sha256": "6c712ab7952e62b42235a62d891bba7c269becb9a3267dd40ff952c9acddbaf4",
+        "epoch": 747,
+        "seed": 42,
+        "architecture": "single_head",
+        "arm": "B_window_dns",
+        "first_frame": 900,
+        "last_frame": 999
+      },
+      "multi_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_9_B_window_dns_uv_f900_999/model.pt",
+        "checkpoint_sha256": "d52965465e0dde188413d471ef0646c3baad77bbaeab94abd56d3fb66b6caee2",
+        "epoch": 712,
+        "seed": 42,
+        "architecture": "multihead",
+        "arm": "B_window_dns",
+        "first_frame": 900,
+        "last_frame": 999
+      },
+      "image_sha256": "b71986f518254624198de39b994c4d7012a1baa9847282c61b00b182cf730c71",
+      "local_pdf": "experiment/report_figures/results/architecture_gallery_best_5windows/B_window_dns_w_f900_999_frame0950_best.pdf",
+      "original_png": "experiment/report_figures/results/architecture_gallery_best_5windows/B_window_dns_w_f900_999_frame0950_best.png",
+      "original_png_sha256": "ade1cded982e82be7f55a769344a05456702b70ae8d75e49f930f407db1c630a",
+      "web_encoding": "Lossless WebP; decoded RGB pixels verified identical to the source PNG."
+    },
+    {
+      "arm": "B_window_dns",
+      "component": "pressure_over_density",
+      "first_frame": 900,
+      "last_frame": 999,
+      "frame": 950,
+      "seed": 42,
+      "checkpoint": "best",
+      "image": "assets/architecture-gallery/B_window_dns_pressure_over_density_f900_999_frame0950_best.webp",
+      "width": 2100,
+      "height": 1087,
+      "title": "Pressure | Window-averaged DNS u/v labels | window 900–999 | frame 950 | seed 42",
+      "alt": "Pressure: DNS versus single-head and multi-head, Window-averaged DNS labels, frame 950; full fields and own-profile fluctuations",
+      "caption": "Window-averaged DNS u/v labels · seed 42 · frames 900–999 · representative frame 950 · central plane z50. Columns: DNS, single-head and multi-head. Top: full Pressure; bottom: each field’s own y-dependent profile over all 100 frames removed. Pressure is gauge-aligned per frame; all panels divide by the same DNS pressure-fluctuation RMS. DNS-based colour limits are shared across both architectures and all three label choices for this field/window; extreme values are clipped at the colour-bar limits. Each model uses its own best held-out-u/v checkpoint; w and pressure are not supervised. Images use every native DNS node inside PIV coverage. The tables retain the existing stride-4 grid and pool all 100 frames.",
+      "pressure_display_scale": 0.004012343857127144,
+      "full_colour_limits": [
+        -3.53913719796555,
+        3.53913719796555
+      ],
+      "fluct_colour_limits": [
+        -3.5382151136485107,
+        3.5382151136485107
+      ],
+      "single_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1474726_singlehead_labels_5windows/job_1474726_9_singlehead_B_window_dns_uv_f900_999/model.pt",
+        "checkpoint_sha256": "6c712ab7952e62b42235a62d891bba7c269becb9a3267dd40ff952c9acddbaf4",
+        "epoch": 747,
+        "seed": 42,
+        "architecture": "single_head",
+        "arm": "B_window_dns",
+        "first_frame": 900,
+        "last_frame": 999
+      },
+      "multi_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_9_B_window_dns_uv_f900_999/model.pt",
+        "checkpoint_sha256": "d52965465e0dde188413d471ef0646c3baad77bbaeab94abd56d3fb66b6caee2",
+        "epoch": 712,
+        "seed": 42,
+        "architecture": "multihead",
+        "arm": "B_window_dns",
+        "first_frame": 900,
+        "last_frame": 999
+      },
+      "image_sha256": "14887bb839ff19da294f590584875238c44169785cdd535154df539423203f89",
+      "local_pdf": "experiment/report_figures/results/architecture_gallery_best_5windows/B_window_dns_pressure_over_density_f900_999_frame0950_best.pdf",
+      "original_png": "experiment/report_figures/results/architecture_gallery_best_5windows/B_window_dns_pressure_over_density_f900_999_frame0950_best.png",
+      "original_png_sha256": "e988f99f0d8af97c82676230f223313530499fd0cb517077a4766125e17a0bc9",
+      "web_encoding": "Lossless WebP; decoded RGB pixels verified identical to the source PNG."
+    },
+    {
+      "arm": "C_openpiv",
+      "component": "u",
+      "first_frame": 900,
+      "last_frame": 999,
+      "frame": 950,
+      "seed": 42,
+      "checkpoint": "best",
+      "image": "assets/architecture-gallery/C_openpiv_u_f900_999_frame0950_best.webp",
+      "width": 2100,
+      "height": 1087,
+      "title": "u | OpenPIV u/v labels | window 900–999 | frame 950 | seed 42",
+      "alt": "u: DNS versus single-head and multi-head, OpenPIV labels, frame 950; full fields and own-profile fluctuations",
+      "caption": "OpenPIV u/v labels · seed 42 · frames 900–999 · representative frame 950 · central plane z50. Columns: DNS, single-head and multi-head. Top: full u; bottom: each field’s own y-dependent profile over all 100 frames removed. Velocity is shown in native units. DNS-based colour limits are shared across both architectures and all three label choices for this field/window; extreme values are clipped at the colour-bar limits. Each model uses its own best held-out-u/v checkpoint; w and pressure are not supervised. Images use every native DNS node inside PIV coverage. The tables retain the existing stride-4 grid and pool all 100 frames.",
+      "pressure_display_scale": null,
+      "full_colour_limits": [
+        0.6401541042327881,
+        1.1896199202537536
+      ],
+      "fluct_colour_limits": [
+        -0.17327951446996356,
+        0.17327951446996356
+      ],
+      "single_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1474726_singlehead_labels_5windows/job_1474726_14_singlehead_C_openpiv_uv_f900_999/model.pt",
+        "checkpoint_sha256": "f04f33392c1bfc89cd4c9765e316ae5ff94fa79e056627a49437d53145cdd900",
+        "epoch": 646,
+        "seed": 42,
+        "architecture": "single_head",
+        "arm": "C_openpiv",
+        "first_frame": 900,
+        "last_frame": 999
+      },
+      "multi_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_14_C_openpiv_uv_f900_999/model.pt",
+        "checkpoint_sha256": "8b9560ceebbffbeb4d22d5e37abd06faeafd1489b6955f9d24ccad4917813760",
+        "epoch": 686,
+        "seed": 42,
+        "architecture": "multihead",
+        "arm": "C_openpiv",
+        "first_frame": 900,
+        "last_frame": 999
+      },
+      "image_sha256": "8a6659646ea119b84c8d5d5b11834d0270df60680b41151f2b4d5f6099c8d0e5",
+      "local_pdf": "experiment/report_figures/results/architecture_gallery_best_5windows/C_openpiv_u_f900_999_frame0950_best.pdf",
+      "original_png": "experiment/report_figures/results/architecture_gallery_best_5windows/C_openpiv_u_f900_999_frame0950_best.png",
+      "original_png_sha256": "538b816556bb9de33989b11657eaad4df8d97737de1a600ce16c74be639cfb9b",
+      "web_encoding": "Lossless WebP; decoded RGB pixels verified identical to the source PNG."
+    },
+    {
+      "arm": "C_openpiv",
+      "component": "v",
+      "first_frame": 900,
+      "last_frame": 999,
+      "frame": 950,
+      "seed": 42,
+      "checkpoint": "best",
+      "image": "assets/architecture-gallery/C_openpiv_v_f900_999_frame0950_best.webp",
+      "width": 2100,
+      "height": 1087,
+      "title": "v | OpenPIV u/v labels | window 900–999 | frame 950 | seed 42",
+      "alt": "v: DNS versus single-head and multi-head, OpenPIV labels, frame 950; full fields and own-profile fluctuations",
+      "caption": "OpenPIV u/v labels · seed 42 · frames 900–999 · representative frame 950 · central plane z50. Columns: DNS, single-head and multi-head. Top: full v; bottom: each field’s own y-dependent profile over all 100 frames removed. Velocity is shown in native units. DNS-based colour limits are shared across both architectures and all three label choices for this field/window; extreme values are clipped at the colour-bar limits. Each model uses its own best held-out-u/v checkpoint; w and pressure are not supervised. Images use every native DNS node inside PIV coverage. The tables retain the existing stride-4 grid and pool all 100 frames.",
+      "pressure_display_scale": null,
+      "full_colour_limits": [
+        -0.11671674005687258,
+        0.11671674005687258
+      ],
+      "fluct_colour_limits": [
+        -0.11610715858070172,
+        0.11610715858070172
+      ],
+      "single_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1474726_singlehead_labels_5windows/job_1474726_14_singlehead_C_openpiv_uv_f900_999/model.pt",
+        "checkpoint_sha256": "f04f33392c1bfc89cd4c9765e316ae5ff94fa79e056627a49437d53145cdd900",
+        "epoch": 646,
+        "seed": 42,
+        "architecture": "single_head",
+        "arm": "C_openpiv",
+        "first_frame": 900,
+        "last_frame": 999
+      },
+      "multi_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_14_C_openpiv_uv_f900_999/model.pt",
+        "checkpoint_sha256": "8b9560ceebbffbeb4d22d5e37abd06faeafd1489b6955f9d24ccad4917813760",
+        "epoch": 686,
+        "seed": 42,
+        "architecture": "multihead",
+        "arm": "C_openpiv",
+        "first_frame": 900,
+        "last_frame": 999
+      },
+      "image_sha256": "ef4e408627a9e059ec2d8d26beb0890a56e82c04455349154697a88db6d7efdc",
+      "local_pdf": "experiment/report_figures/results/architecture_gallery_best_5windows/C_openpiv_v_f900_999_frame0950_best.pdf",
+      "original_png": "experiment/report_figures/results/architecture_gallery_best_5windows/C_openpiv_v_f900_999_frame0950_best.png",
+      "original_png_sha256": "cd0d7ad8cfea6f4fb07ca657b85dd0ce245b482be4aeb562b5332b98fd36548c",
+      "web_encoding": "Lossless WebP; decoded RGB pixels verified identical to the source PNG."
+    },
+    {
+      "arm": "C_openpiv",
+      "component": "w",
+      "first_frame": 900,
+      "last_frame": 999,
+      "frame": 950,
+      "seed": 42,
+      "checkpoint": "best",
+      "image": "assets/architecture-gallery/C_openpiv_w_f900_999_frame0950_best.webp",
+      "width": 2100,
+      "height": 1087,
+      "title": "w | OpenPIV u/v labels | window 900–999 | frame 950 | seed 42",
+      "alt": "w: DNS versus single-head and multi-head, OpenPIV labels, frame 950; full fields and own-profile fluctuations",
+      "caption": "OpenPIV u/v labels · seed 42 · frames 900–999 · representative frame 950 · central plane z50. Columns: DNS, single-head and multi-head. Top: full w; bottom: each field’s own y-dependent profile over all 100 frames removed. Velocity is shown in native units. DNS-based colour limits are shared across both architectures and all three label choices for this field/window; extreme values are clipped at the colour-bar limits. Each model uses its own best held-out-u/v checkpoint; w and pressure are not supervised. Images use every native DNS node inside PIV coverage. The tables retain the existing stride-4 grid and pool all 100 frames.",
+      "pressure_display_scale": null,
+      "full_colour_limits": [
+        -0.15083862870931644,
+        0.15083862870931644
+      ],
+      "fluct_colour_limits": [
+        -0.14912690940734838,
+        0.14912690940734838
+      ],
+      "single_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1474726_singlehead_labels_5windows/job_1474726_14_singlehead_C_openpiv_uv_f900_999/model.pt",
+        "checkpoint_sha256": "f04f33392c1bfc89cd4c9765e316ae5ff94fa79e056627a49437d53145cdd900",
+        "epoch": 646,
+        "seed": 42,
+        "architecture": "single_head",
+        "arm": "C_openpiv",
+        "first_frame": 900,
+        "last_frame": 999
+      },
+      "multi_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_14_C_openpiv_uv_f900_999/model.pt",
+        "checkpoint_sha256": "8b9560ceebbffbeb4d22d5e37abd06faeafd1489b6955f9d24ccad4917813760",
+        "epoch": 686,
+        "seed": 42,
+        "architecture": "multihead",
+        "arm": "C_openpiv",
+        "first_frame": 900,
+        "last_frame": 999
+      },
+      "image_sha256": "f9d06ba132a9548fc2963daa4707fcf927625974f92985e63edaea8efd4e4a84",
+      "local_pdf": "experiment/report_figures/results/architecture_gallery_best_5windows/C_openpiv_w_f900_999_frame0950_best.pdf",
+      "original_png": "experiment/report_figures/results/architecture_gallery_best_5windows/C_openpiv_w_f900_999_frame0950_best.png",
+      "original_png_sha256": "e467cc75601530959249b24f948a0efd93ed1ebda8be2a08951ed792a5096f14",
+      "web_encoding": "Lossless WebP; decoded RGB pixels verified identical to the source PNG."
+    },
+    {
+      "arm": "C_openpiv",
+      "component": "pressure_over_density",
+      "first_frame": 900,
+      "last_frame": 999,
+      "frame": 950,
+      "seed": 42,
+      "checkpoint": "best",
+      "image": "assets/architecture-gallery/C_openpiv_pressure_over_density_f900_999_frame0950_best.webp",
+      "width": 2100,
+      "height": 1087,
+      "title": "Pressure | OpenPIV u/v labels | window 900–999 | frame 950 | seed 42",
+      "alt": "Pressure: DNS versus single-head and multi-head, OpenPIV labels, frame 950; full fields and own-profile fluctuations",
+      "caption": "OpenPIV u/v labels · seed 42 · frames 900–999 · representative frame 950 · central plane z50. Columns: DNS, single-head and multi-head. Top: full Pressure; bottom: each field’s own y-dependent profile over all 100 frames removed. Pressure is gauge-aligned per frame; all panels divide by the same DNS pressure-fluctuation RMS. DNS-based colour limits are shared across both architectures and all three label choices for this field/window; extreme values are clipped at the colour-bar limits. Each model uses its own best held-out-u/v checkpoint; w and pressure are not supervised. Images use every native DNS node inside PIV coverage. The tables retain the existing stride-4 grid and pool all 100 frames.",
+      "pressure_display_scale": 0.004012343857127144,
+      "full_colour_limits": [
+        -3.53913719796555,
+        3.53913719796555
+      ],
+      "fluct_colour_limits": [
+        -3.5382151136485107,
+        3.5382151136485107
+      ],
+      "single_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1474726_singlehead_labels_5windows/job_1474726_14_singlehead_C_openpiv_uv_f900_999/model.pt",
+        "checkpoint_sha256": "f04f33392c1bfc89cd4c9765e316ae5ff94fa79e056627a49437d53145cdd900",
+        "epoch": 646,
+        "seed": 42,
+        "architecture": "single_head",
+        "arm": "C_openpiv",
+        "first_frame": 900,
+        "last_frame": 999
+      },
+      "multi_head": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_14_C_openpiv_uv_f900_999/model.pt",
+        "checkpoint_sha256": "8b9560ceebbffbeb4d22d5e37abd06faeafd1489b6955f9d24ccad4917813760",
+        "epoch": 686,
+        "seed": 42,
+        "architecture": "multihead",
+        "arm": "C_openpiv",
+        "first_frame": 900,
+        "last_frame": 999
+      },
+      "image_sha256": "6a349058a8030e505b4e411b0b947d3752c29d81d5bd7cc04baebd9b3e72207a",
+      "local_pdf": "experiment/report_figures/results/architecture_gallery_best_5windows/C_openpiv_pressure_over_density_f900_999_frame0950_best.pdf",
+      "original_png": "experiment/report_figures/results/architecture_gallery_best_5windows/C_openpiv_pressure_over_density_f900_999_frame0950_best.png",
+      "original_png_sha256": "c9e5726767632730a37dda2843777a00db53d0cb03cb007363c61b9517f81d51",
+      "web_encoding": "Lossless WebP; decoded RGB pixels verified identical to the source PNG."
+    }
+  ]
+}

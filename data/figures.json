@@ -1,0 +1,2053 @@
+{
+  "figures": [
+    {
+      "id": "point-dns-pressure",
+      "title": "Point-sampled DNS labels: reconstructed pressure",
+      "category": "reconstruction",
+      "source": "dns_point",
+      "component": "pressure_over_density",
+      "checkpoint": "best",
+      "epoch": 561,
+      "frame": 50,
+      "plane": "z50",
+      "frames": [
+        0,
+        99
+      ],
+      "architecture": "Multi-head UV64",
+      "seed": 42,
+      "image": "assets/point-dns-pressure-reader.png",
+      "pdf": "assets/point-dns-pressure-reader.pdf",
+      "width": 2520,
+      "height": 1224,
+      "caption": "Seed 42. Top: gauge-aligned pressure. Bottom: fluctuations and sign disagreement. All label sources share the same DNS fluctuation scale; orange marks opposite signs where the DNS signal is at least half its fluctuation RMS.",
+      "alt": "DNS, multi-head PINN prediction and error for pressure, with full fields and fluctuations.",
+      "validation_reference": "Point-sampled DNS u/v",
+      "reference": "Pointwise DNS",
+      "metrics": {
+        "all_frames_fluct_l2": 0.8527660322913732,
+        "all_frames_fluct_correlation": 0.5621607785266495,
+        "frame_fluct_l2": 0.8203916401982416,
+        "frame_fluct_correlation": 0.5985694064351469,
+        "frame_opposite_sign_fraction_strong_dns": 0.20140350877192983
+      },
+      "technical_title": "Multi-head UV64 · Point-DNS supervision: pressure",
+      "technical_caption": "Multi-head UV64, seed 42, best epoch 561 selected using held-out point-sampled DNS u/v. Frame 50 at z50. Layout, gauge treatment, profile removal, DNS RMS scale and continuous color limits match the OpenPIV pressure figure. Only u/v labels were replaced; no pressure or w labels were supplied. Orange sign-map points disagree with DNS where |DNS p′| is at least 0.5 RMS.",
+      "technical_alt": "Multi-head UV64: Six panels compare DNS and point-DNS-u/v-trained PINN pressure and pressure fluctuations at frame 50, with matched scales and a thresholded sign-disagreement map.",
+      "original_image": "assets/point-dns-pressure.png",
+      "image_sha256": "91b8e1d3b669146e0caa06b4c2655d7d4b4afb0a563bb2c4253a6a2b0d2c3dc4",
+      "original_pdf": "assets/point-dns-pressure.pdf",
+      "pdf_sha256": "b432bf833409cb233a92cb336602b7e78f34b2a18352971d6d295b14aa7864f5"
+    },
+    {
+      "id": "point-dns-u",
+      "title": "Point-sampled DNS labels: reconstructed u",
+      "category": "reconstruction",
+      "source": "dns_point",
+      "component": "u",
+      "checkpoint": "best",
+      "epoch": 561,
+      "frame": 50,
+      "plane": "z50",
+      "frames": [
+        0,
+        99
+      ],
+      "architecture": "Multi-head UV64",
+      "seed": 42,
+      "image": "assets/point-dns-u-reader.png",
+      "pdf": "assets/point-dns-u-reader.pdf",
+      "width": 2520,
+      "height": 1116,
+      "caption": "Seed 42. Top: full velocity. Bottom: each field’s own mean profile over frames 0–99 removed. Columns show DNS, prediction and error; DNS and prediction share a colour scale. Neither w nor pressure is supervised.",
+      "alt": "DNS, multi-head PINN prediction and error for u, with full fields and fluctuations.",
+      "validation_reference": "Point-sampled DNS u/v",
+      "reference": "Pointwise DNS",
+      "technical_title": "Multi-head UV64 · Point-DNS supervision: u",
+      "technical_caption": "Multi-head UV64, seed 42, best epoch 561 selected using held-out point-sampled DNS u/v. Frame 50 at z50. Top row: full u; bottom row: u fluctuations after each field's own y-dependent profile over frames 0–99 is removed. Columns show DNS, prediction and error. Native velocity units and panel-specific scales match the OpenPIV comparison. The network still receives only x, y, z, t.",
+      "technical_alt": "Multi-head UV64: Six panels show DNS, point-DNS-u/v-trained PINN prediction and error for full u and its fluctuations, using the same scales as the OpenPIV plots.",
+      "original_image": "assets/point-dns-u.png",
+      "image_sha256": "4e52c5ea1a6710d2b1ee7ae6d292b8f99a7d4f283d54f656292bb574d1c1d155",
+      "original_pdf": "assets/point-dns-u.pdf",
+      "pdf_sha256": "bf868ed4ae538d90910fab4d0213deef322e29becd513914143096bd826f753d"
+    },
+    {
+      "id": "point-dns-v",
+      "title": "Point-sampled DNS labels: reconstructed v",
+      "category": "reconstruction",
+      "source": "dns_point",
+      "component": "v",
+      "checkpoint": "best",
+      "epoch": 561,
+      "frame": 50,
+      "plane": "z50",
+      "frames": [
+        0,
+        99
+      ],
+      "architecture": "Multi-head UV64",
+      "seed": 42,
+      "image": "assets/point-dns-v-reader.png",
+      "pdf": "assets/point-dns-v-reader.pdf",
+      "width": 2520,
+      "height": 1116,
+      "caption": "Seed 42. Top: full velocity. Bottom: each field’s own mean profile over frames 0–99 removed. Columns show DNS, prediction and error; DNS and prediction share a colour scale. Neither w nor pressure is supervised.",
+      "alt": "DNS, multi-head PINN prediction and error for v, with full fields and fluctuations.",
+      "validation_reference": "Point-sampled DNS u/v",
+      "reference": "Pointwise DNS",
+      "technical_title": "Multi-head UV64 · Point-DNS supervision: v",
+      "technical_caption": "Multi-head UV64, seed 42, best epoch 561 selected using held-out point-sampled DNS u/v. Frame 50 at z50. Top row: full v; bottom row: v fluctuations after each field's own y-dependent profile over frames 0–99 is removed. Columns show DNS, prediction and error. Native velocity units and panel-specific scales match the OpenPIV comparison. The network still receives only x, y, z, t.",
+      "technical_alt": "Multi-head UV64: Six panels show DNS, point-DNS-u/v-trained PINN prediction and error for full v and its fluctuations, using the same scales as the OpenPIV plots.",
+      "original_image": "assets/point-dns-v.png",
+      "image_sha256": "a172ce9fe949c2b17d785824ea23e777b232963483cc5cf84a9ef076d84a4c54",
+      "original_pdf": "assets/point-dns-v.pdf",
+      "pdf_sha256": "147ad06e444683f55837580a5375cc3d6798dca02c110766f4b8abc9db00a760"
+    },
+    {
+      "id": "window-dns-pressure",
+      "title": "Window-averaged DNS labels: reconstructed pressure",
+      "category": "reconstruction",
+      "source": "dns_window",
+      "component": "pressure_over_density",
+      "checkpoint": "best",
+      "epoch": 692,
+      "frame": 50,
+      "plane": "z50",
+      "frames": [
+        0,
+        99
+      ],
+      "architecture": "Multi-head UV64",
+      "seed": 42,
+      "image": "assets/window-dns-pressure-reader.png",
+      "pdf": "assets/window-dns-pressure-reader.pdf",
+      "width": 2520,
+      "height": 1224,
+      "caption": "Seed 42. Top: gauge-aligned pressure. Bottom: fluctuations and sign disagreement. All label sources share the same DNS fluctuation scale; orange marks opposite signs where the DNS signal is at least half its fluctuation RMS.",
+      "alt": "DNS, multi-head PINN prediction and error for pressure, with full fields and fluctuations.",
+      "validation_reference": "Window-averaged DNS u/v",
+      "reference": "Pointwise DNS",
+      "metrics": {
+        "all_frames_fluct_l2": 1.0188910068546468,
+        "all_frames_fluct_correlation": 0.45336236249961537,
+        "frame_fluct_l2": 0.9993851256945689,
+        "frame_fluct_correlation": 0.47490928463296567,
+        "frame_opposite_sign_fraction_strong_dns": 0.26982456140350874
+      },
+      "technical_title": "Multi-head UV64 · Window-average DNS supervision: pressure",
+      "technical_caption": "Multi-head UV64, seed 42, best epoch 692 selected using held-out window-averaged DNS u/v. Frame 50 at z50. The ideal box labels average all 32×32 interrogation-window pixels; pressure and w remain unsupervised. Top row: gauge-aligned DNS pressure, prediction and error. Bottom row: each field own y-profile removed and thresholded sign disagreement. All pressure panels use the same DNS fluctuation RMS and color limits as the A/C pressure figures.",
+      "technical_alt": "Multi-head UV64: Six panels compare DNS and window-averaged-DNS-u/v-trained PINN pressure at frame 50, z50, with the same scales as point-DNS and OpenPIV plots.",
+      "original_image": "assets/window-dns-pressure.png",
+      "image_sha256": "244f6345f4f0f77cd1a2a9abe610640372f0e9fb3f25c746df201421fce7b62b",
+      "original_pdf": "assets/window-dns-pressure.pdf",
+      "pdf_sha256": "cf8597b9624d12873779dceca42dad36db10a85ca7d714896e80d0f2462ea969"
+    },
+    {
+      "id": "window-dns-u",
+      "title": "Window-averaged DNS labels: reconstructed u",
+      "category": "reconstruction",
+      "source": "dns_window",
+      "component": "u",
+      "checkpoint": "best",
+      "epoch": 692,
+      "frame": 50,
+      "plane": "z50",
+      "frames": [
+        0,
+        99
+      ],
+      "architecture": "Multi-head UV64",
+      "seed": 42,
+      "image": "assets/window-dns-u-reader.png",
+      "pdf": "assets/window-dns-u-reader.pdf",
+      "width": 2520,
+      "height": 1116,
+      "caption": "Seed 42. Top: full velocity. Bottom: each field’s own mean profile over frames 0–99 removed. Columns show DNS, prediction and error; DNS and prediction share a colour scale. Neither w nor pressure is supervised.",
+      "alt": "DNS, multi-head PINN prediction and error for u, with full fields and fluctuations.",
+      "validation_reference": "Window-averaged DNS u/v",
+      "reference": "Pointwise DNS",
+      "technical_title": "Multi-head UV64 · Window-average DNS supervision: u",
+      "technical_caption": "Multi-head UV64, seed 42, best epoch 692 selected using held-out window-averaged DNS u/v. Frame 50 at z50. The ideal box labels average all 32×32 interrogation-window pixels; pressure and w remain unsupervised. Top row: full u; bottom row: fluctuations after each field own y-profile over frames 0–99 is removed. Columns show DNS, prediction and error. Native-unit color limits match the A/C plots; error panels have their own common limits.",
+      "technical_alt": "Multi-head UV64: Six panels compare DNS and window-averaged-DNS-u/v-trained PINN u at frame 50, z50, with the same scales as point-DNS and OpenPIV plots.",
+      "original_image": "assets/window-dns-u.png",
+      "image_sha256": "8ae133be4fbd8fe9ec4221bfff1e2098cb65d384f617f3b8d1b971bf442c3019",
+      "original_pdf": "assets/window-dns-u.pdf",
+      "pdf_sha256": "0312b641e7f84d1dd8b1e14dfd018171fd7828611aae1907ace8db5e227320ab"
+    },
+    {
+      "id": "window-dns-v",
+      "title": "Window-averaged DNS labels: reconstructed v",
+      "category": "reconstruction",
+      "source": "dns_window",
+      "component": "v",
+      "checkpoint": "best",
+      "epoch": 692,
+      "frame": 50,
+      "plane": "z50",
+      "frames": [
+        0,
+        99
+      ],
+      "architecture": "Multi-head UV64",
+      "seed": 42,
+      "image": "assets/window-dns-v-reader.png",
+      "pdf": "assets/window-dns-v-reader.pdf",
+      "width": 2520,
+      "height": 1116,
+      "caption": "Seed 42. Top: full velocity. Bottom: each field’s own mean profile over frames 0–99 removed. Columns show DNS, prediction and error; DNS and prediction share a colour scale. Neither w nor pressure is supervised.",
+      "alt": "DNS, multi-head PINN prediction and error for v, with full fields and fluctuations.",
+      "validation_reference": "Window-averaged DNS u/v",
+      "reference": "Pointwise DNS",
+      "technical_title": "Multi-head UV64 · Window-average DNS supervision: v",
+      "technical_caption": "Multi-head UV64, seed 42, best epoch 692 selected using held-out window-averaged DNS u/v. Frame 50 at z50. The ideal box labels average all 32×32 interrogation-window pixels; pressure and w remain unsupervised. Top row: full v; bottom row: fluctuations after each field own y-profile over frames 0–99 is removed. Columns show DNS, prediction and error. Native-unit color limits match the A/C plots; error panels have their own common limits.",
+      "technical_alt": "Multi-head UV64: Six panels compare DNS and window-averaged-DNS-u/v-trained PINN v at frame 50, z50, with the same scales as point-DNS and OpenPIV plots.",
+      "original_image": "assets/window-dns-v.png",
+      "image_sha256": "7527640e7b5f9440d951165fc4687516e7f2292cb0ac590f825c5e60c8f41bfc",
+      "original_pdf": "assets/window-dns-v.pdf",
+      "pdf_sha256": "a1f4f3007b8d9a24df5320696a099e19d076a96a3f608f512fce9c66991150f9"
+    },
+    {
+      "id": "openpiv-pressure",
+      "title": "OpenPIV labels: reconstructed pressure",
+      "category": "reconstruction",
+      "source": "piv",
+      "component": "pressure_over_density",
+      "checkpoint": "best",
+      "epoch": 719,
+      "frame": 50,
+      "plane": "z50",
+      "frames": [
+        0,
+        99
+      ],
+      "architecture": "Multi-head UV64",
+      "seed": 42,
+      "image": "assets/openpiv-pressure-reader.png",
+      "pdf": "assets/openpiv-pressure-reader.pdf",
+      "width": 2520,
+      "height": 1224,
+      "caption": "Seed 42. Top: gauge-aligned pressure. Bottom: fluctuations and sign disagreement. All label sources share the same DNS fluctuation scale; orange marks opposite signs where the DNS signal is at least half its fluctuation RMS.",
+      "alt": "DNS, multi-head PINN prediction and error for pressure, with full fields and fluctuations.",
+      "validation_reference": "OpenPIV u/v",
+      "reference": "Pointwise DNS",
+      "metrics": {
+        "all_frames_fluct_l2": 1.0551490014352862,
+        "all_frames_fluct_correlation": 0.4398538894189045,
+        "frame_fluct_l2": 1.0198058185199241,
+        "frame_fluct_correlation": 0.4688144530306004,
+        "frame_opposite_sign_fraction_strong_dns": 0.2775438596491228
+      },
+      "technical_title": "Multi-head UV64 · OpenPIV supervision: pressure",
+      "technical_caption": "Multi-head UV64, seed 42, best epoch 719 selected using held-out OpenPIV u/v. Frame 50 at z50. The top row shows gauge-aligned DNS pressure, prediction and error; the bottom row shows pressure fluctuations and sign disagreement. Fluctuations subtract each field's own y-dependent profile over frames 0–99. All continuous panels use the same DNS fluctuation RMS scale and the color limits shared with the point-DNS pressure figure. Gray sign-map points have |DNS p′| below 0.5 RMS. Pressure was not supervised.",
+      "technical_alt": "Multi-head UV64: Six panels compare DNS and OpenPIV-trained PINN pressure and pressure fluctuations at frame 50, including an error map and a thresholded sign-disagreement map.",
+      "original_image": "assets/openpiv-pressure.png",
+      "image_sha256": "3783840985b411e3d32157384c50bbc4734a426af8e5d7ba092627ed9e8aa3a1",
+      "original_pdf": "assets/openpiv-pressure.pdf",
+      "pdf_sha256": "5c38e794f448e35b2e7ba1e79e6ac16664c48b7214d5325115aac82431947c98"
+    },
+    {
+      "id": "openpiv-u",
+      "title": "OpenPIV labels: reconstructed u",
+      "category": "reconstruction",
+      "source": "piv",
+      "component": "u",
+      "checkpoint": "best",
+      "epoch": 719,
+      "frame": 50,
+      "plane": "z50",
+      "frames": [
+        0,
+        99
+      ],
+      "architecture": "Multi-head UV64",
+      "seed": 42,
+      "image": "assets/openpiv-u-reader.png",
+      "pdf": "assets/openpiv-u-reader.pdf",
+      "width": 2520,
+      "height": 1116,
+      "caption": "Seed 42. Top: full velocity. Bottom: each field’s own mean profile over frames 0–99 removed. Columns show DNS, prediction and error; DNS and prediction share a colour scale. Neither w nor pressure is supervised.",
+      "alt": "DNS, multi-head PINN prediction and error for u, with full fields and fluctuations.",
+      "validation_reference": "OpenPIV u/v",
+      "reference": "Pointwise DNS",
+      "technical_title": "Multi-head UV64 · OpenPIV supervision: u",
+      "technical_caption": "Multi-head UV64, seed 42, best epoch 719 selected using held-out OpenPIV u/v. Frame 50 at z50. Top row: full u; bottom row: u fluctuations after each field's own y-dependent mean profile over frames 0–99 is removed. Columns show DNS, prediction and error. Velocities are in native units; paired DNS/prediction panels share a scale, error panels have separate scales. Corresponding point-DNS figures retain the same limits.",
+      "technical_alt": "Multi-head UV64: Six panels show DNS, PINN prediction and error for full u and its fluctuations at z50, frame 50.",
+      "original_image": "assets/openpiv-u.png",
+      "image_sha256": "2625756f9c932246b27a7328f56674ad0e70678f7a0bc3037490b6ceac237fd6",
+      "original_pdf": "assets/openpiv-u.pdf",
+      "pdf_sha256": "d41112d3273d382cf560a26cfe1663adf005b5199f91d21970573263c287603c"
+    },
+    {
+      "id": "openpiv-v",
+      "title": "OpenPIV labels: reconstructed v",
+      "category": "reconstruction",
+      "source": "piv",
+      "component": "v",
+      "checkpoint": "best",
+      "epoch": 719,
+      "frame": 50,
+      "plane": "z50",
+      "frames": [
+        0,
+        99
+      ],
+      "architecture": "Multi-head UV64",
+      "seed": 42,
+      "image": "assets/openpiv-v-reader.png",
+      "pdf": "assets/openpiv-v-reader.pdf",
+      "width": 2520,
+      "height": 1116,
+      "caption": "Seed 42. Top: full velocity. Bottom: each field’s own mean profile over frames 0–99 removed. Columns show DNS, prediction and error; DNS and prediction share a colour scale. Neither w nor pressure is supervised.",
+      "alt": "DNS, multi-head PINN prediction and error for v, with full fields and fluctuations.",
+      "validation_reference": "OpenPIV u/v",
+      "reference": "Pointwise DNS",
+      "technical_title": "Multi-head UV64 · OpenPIV supervision: v",
+      "technical_caption": "Multi-head UV64, seed 42, best epoch 719 selected using held-out OpenPIV u/v. Frame 50 at z50. Top row: full v; bottom row: v fluctuations after each field's own y-dependent mean profile over frames 0–99 is removed. Columns show DNS, prediction and error. Velocities are in native units; paired DNS/prediction panels share a scale, error panels have separate scales. Corresponding point-DNS figures retain the same limits.",
+      "technical_alt": "Multi-head UV64: Six panels show DNS, PINN prediction and error for full v and its fluctuations at z50, frame 50.",
+      "original_image": "assets/openpiv-v.png",
+      "image_sha256": "83fe8a9fb527a6550f41502b80daeccc523691aac401c6f4aa4970803d789d3d",
+      "original_pdf": "assets/openpiv-v.pdf",
+      "pdf_sha256": "94c77f6cfa82bf185a1a0895dcf87c04bdbf8b7f2e5af300ab3df702f04d751b"
+    },
+    {
+      "id": "pressure-five-seeds",
+      "title": "Pressure across five seeds",
+      "category": "seed_ensemble",
+      "source": "piv",
+      "component": "pressure_over_density",
+      "checkpoint": "best",
+      "epoch": null,
+      "frame": 50,
+      "plane": "z50",
+      "frames": [
+        0,
+        99
+      ],
+      "architecture": "Multi-head UV64",
+      "seed": null,
+      "image": "assets/pressure-five-seeds.png",
+      "pdf": "assets/pressure-five-seeds.pdf",
+      "width": 2340,
+      "height": 1007,
+      "caption": "DNS and five OpenPIV-trained models, seeds 42-46, at frame 50 on the central plane. Each uses its best validation checkpoint. Pressure is gauge-aligned; each field removes its own mean profile. All panels share the same DNS fluctuation scale.",
+      "alt": "DNS pressure fluctuations and PINN reconstructions for seeds 42, 43, 44, 45 and 46 on a shared colour scale.",
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "epochs": [
+        719,
+        691,
+        772,
+        538,
+        689
+      ],
+      "validation_reference": "OpenPIV u/v",
+      "reference": "Pointwise DNS",
+      "technical_title": "Multi-head UV64 · Pressure fluctuations across five seeds",
+      "technical_caption": "DNS and five OpenPIV-trained Multi-head UV64 models at the same frame 50 and z50. Each model uses its own u/v-selected best checkpoint: seeds 42–46 select epochs 719, 691, 772, 538 and 689. Per-frame gauge alignment precedes removal of each field's own y-profile over frames 0–99. Every panel is divided by the same DNS fluctuation RMS and uses a shared color scale. This snapshot illustrates the full-period pairwise statistics; it is not a separate test set.",
+      "technical_alt": "Multi-head UV64: A six-panel pressure-fluctuation figure places DNS beside predictions from seeds 42, 43, 44, 45 and 46 at identical coordinates.",
+      "image_sha256": "d37c58bb477845176c74eeab697a21631a1a99102fe1576c58df405a105b8c44",
+      "pdf_sha256": "fa1b0a9b8e2188e176904e24b9dd686dece55d469c5d8b5f8ef56721b0001f01"
+    },
+    {
+      "id": "architecture-pressure",
+      "title": "Single-head vs Multi-head PINN: pressure",
+      "category": "architecture",
+      "source": "single_vs_multi",
+      "component": "pressure_over_density",
+      "checkpoint": "best",
+      "epoch": null,
+      "frame": 50,
+      "plane": "z50",
+      "frames": [
+        0,
+        99
+      ],
+      "seed": 42,
+      "architecture": "single-head vs Multi-head UV64",
+      "single_epoch": 712,
+      "multi_epoch": 719,
+      "single_parameters": 66564,
+      "multi_parameters": 70532,
+      "image": "assets/architecture-pressure-reader.png",
+      "pdf": "assets/architecture-pressure-reader.pdf",
+      "width": 2430,
+      "height": 1152,
+      "caption": "Seed 42. Columns: DNS, single-head and multi-head. Top: full field; bottom: each field’s own mean profile removed. Frame 50 illustrates the first observation window. The five-window tables provide the broader comparison. Pressure is gauge-aligned and shown on a common DNS fluctuation scale.",
+      "alt": "Single-head vs Multi-head PINN: pressure",
+      "validation_reference": "OpenPIV u/v",
+      "reference": "Pointwise DNS",
+      "label_source": "piv",
+      "technical_title": "Single-head vs Multi-head UV64: pressure",
+      "technical_caption": "OpenPIV u/v supervision, seed 42, frames 0–99; neither pressure nor w is supervised. At frame 50 and z50, columns show DNS, single-head (best epoch 712) and multi-head UV64 (best epoch 719). Top row: full field; bottom row: each field own y-dependent profile over all x and frames 0–99 removed. Pressure is separately gauge-aligned per frame over the entire ROI; all panels share the same DNS fluctuation RMS and color scale. Normalization tensors and spatial split match. Parameter counts differ (66,564 versus 70,532), and this image compares one seed, so it is not a parameter-matched or multi-seed superiority test.",
+      "technical_alt": "Six panels compare DNS, single-head and multi-head reconstructed pressure at the same frame, with full fields above and fluctuations below.",
+      "original_image": "assets/architecture-pressure.png",
+      "image_sha256": "2991df787506a7d40724622abc70c6b0ad357a6180d777578c5c3820d19750bc",
+      "original_pdf": "assets/architecture-pressure.pdf",
+      "pdf_sha256": "5cfd03731ff012b63155db6dd520961d9b6c67f8e0ac24d7092ecb6a92637473"
+    },
+    {
+      "id": "architecture-w",
+      "title": "Single-head vs Multi-head PINN: w",
+      "category": "architecture",
+      "source": "single_vs_multi",
+      "component": "w",
+      "checkpoint": "best",
+      "epoch": null,
+      "frame": 50,
+      "plane": "z50",
+      "frames": [
+        0,
+        99
+      ],
+      "seed": 42,
+      "architecture": "single-head vs Multi-head UV64",
+      "single_epoch": 712,
+      "multi_epoch": 719,
+      "single_parameters": 66564,
+      "multi_parameters": 70532,
+      "image": "assets/architecture-w-reader.png",
+      "pdf": "assets/architecture-w-reader.pdf",
+      "width": 2430,
+      "height": 1152,
+      "caption": "Seed 42. Columns: DNS, single-head and multi-head. Top: full field; bottom: each field’s own mean profile removed. Frame 50 illustrates the first observation window. The five-window tables provide the broader comparison. w uses native units with shared colour limits.",
+      "alt": "Single-head vs Multi-head PINN: w",
+      "validation_reference": "OpenPIV u/v",
+      "reference": "Pointwise DNS",
+      "label_source": "piv",
+      "technical_title": "Single-head vs Multi-head UV64: w",
+      "technical_caption": "OpenPIV u/v supervision, seed 42, frames 0–99; neither pressure nor w is supervised. At frame 50 and z50, columns show DNS, single-head (best epoch 712) and multi-head UV64 (best epoch 719). Top row: full field; bottom row: each field own y-dependent profile over all x and frames 0–99 removed. w is shown in native units, without gauge subtraction; all panels share a color scale. Normalization tensors and spatial split match. Parameter counts differ (66,564 versus 70,532), and this image compares one seed, so it is not a parameter-matched or multi-seed superiority test.",
+      "technical_alt": "Six panels compare DNS, single-head and multi-head reconstructed w at the same frame, with full fields above and fluctuations below.",
+      "original_image": "assets/architecture-w.png",
+      "image_sha256": "2744ffbbea7520cb8337e140028088bbbc9c5b355e8ce48e47800c59387db004",
+      "original_pdf": "assets/architecture-w.pdf",
+      "pdf_sha256": "14acada63391ba006c3a92624034edc6b1b87a191275f8bc6e8e4ad6c10687e1"
+    },
+    {
+      "id": "architecture-point-dns-pressure",
+      "title": "Point-sampled DNS: Single-head vs Multi-head PINN pressure",
+      "category": "architecture",
+      "source": "single_vs_multi",
+      "label_source": "dns_point",
+      "component": "pressure_over_density",
+      "checkpoint": "best",
+      "epoch": null,
+      "frame": 50,
+      "plane": "z50",
+      "frames": [
+        0,
+        99
+      ],
+      "seed": 42,
+      "architecture": "single-head vs Multi-head UV64",
+      "single_epoch": 580,
+      "multi_epoch": 561,
+      "single_parameters": 66564,
+      "multi_parameters": 70532,
+      "image": "assets/architecture-point-dns-pressure-reader.png",
+      "pdf": "assets/architecture-point-dns-pressure-reader.pdf",
+      "width": 2430,
+      "height": 1152,
+      "caption": "Seed 42. Columns: DNS, single-head and multi-head. Top: full field; bottom: each field’s own mean profile removed. Frame 50 illustrates the first observation window. The five-window tables provide the broader comparison. Pressure is gauge-aligned and shown on a common DNS fluctuation scale.",
+      "alt": "Point-sampled DNS: Single-head vs Multi-head PINN pressure",
+      "validation_reference": "Point-sampled DNS u/v",
+      "reference": "Pointwise DNS",
+      "technical_title": "Point-sampled DNS: Single-head vs Multi-head UV64 pressure",
+      "technical_caption": "Point-sampled DNS u/v supervision, seed 42, frames 0–99. Columns: DNS, single-head (best epoch 580) and multi-head UV64 (best epoch 561); neither w nor pressure is supervised. Top row shows full fields; bottom row removes each field’s own y-dependent profile over all x and 100 frames. Pressure is separately gauge-aligned at each time and normalized by the same DNS pressure-fluctuation RMS. Color scales are shared across all columns. This fixed-frame image illustrates only the 0–99 window; the numerical comparison now covers all five matched windows and one seed. Parameter counts differ: 66,564 versus 70,532.",
+      "technical_alt": "DNS, single-head and multi-head pressure at z50,frame50 under Point-sampled DNS u/v labels, fullfield above andfluctuations below.",
+      "original_image": "assets/architecture-point-dns-pressure.png",
+      "image_sha256": "c1fad1a8bc14439f72ba962941a9b424655b545c4384b09f26f0df2063396346",
+      "original_pdf": "assets/architecture-point-dns-pressure.pdf",
+      "pdf_sha256": "bff4ce293046f41f1fb24b4225c204df03db4f4e4db07b2f5fbfc882928a64b0"
+    },
+    {
+      "id": "architecture-point-dns-w",
+      "title": "Point-sampled DNS: Single-head vs Multi-head PINN w",
+      "category": "architecture",
+      "source": "single_vs_multi",
+      "label_source": "dns_point",
+      "component": "w",
+      "checkpoint": "best",
+      "epoch": null,
+      "frame": 50,
+      "plane": "z50",
+      "frames": [
+        0,
+        99
+      ],
+      "seed": 42,
+      "architecture": "single-head vs Multi-head UV64",
+      "single_epoch": 580,
+      "multi_epoch": 561,
+      "single_parameters": 66564,
+      "multi_parameters": 70532,
+      "image": "assets/architecture-point-dns-w-reader.png",
+      "pdf": "assets/architecture-point-dns-w-reader.pdf",
+      "width": 2430,
+      "height": 1152,
+      "caption": "Seed 42. Columns: DNS, single-head and multi-head. Top: full field; bottom: each field’s own mean profile removed. Frame 50 illustrates the first observation window. The five-window tables provide the broader comparison. w uses native units with shared colour limits.",
+      "alt": "Point-sampled DNS: Single-head vs Multi-head PINN w",
+      "validation_reference": "Point-sampled DNS u/v",
+      "reference": "Pointwise DNS",
+      "technical_title": "Point-sampled DNS: Single-head vs Multi-head UV64 w",
+      "technical_caption": "Point-sampled DNS u/v supervision, seed 42, frames 0–99. Columns: DNS, single-head (best epoch 580) and multi-head UV64 (best epoch 561); neither w nor pressure is supervised. Top row shows full fields; bottom row removes each field’s own y-dependent profile over all x and 100 frames. w uses native units without gauge subtraction. Color scales are shared across all columns. This fixed-frame image illustrates only the 0–99 window; the numerical comparison now covers all five matched windows and one seed. Parameter counts differ: 66,564 versus 70,532.",
+      "technical_alt": "DNS, single-head and multi-head w at z50,frame50 under Point-sampled DNS u/v labels, fullfield above andfluctuations below.",
+      "original_image": "assets/architecture-point-dns-w.png",
+      "image_sha256": "92cc106c8f67c92da12cf4c2972617216a68b827276d3570e33db2c14bc04686",
+      "original_pdf": "assets/architecture-point-dns-w.pdf",
+      "pdf_sha256": "bb10ae8fb89c78d3fc1fc05e778211e25add65a1cc83d5bdeeeac75c52f604a9"
+    },
+    {
+      "id": "architecture-window-dns-pressure",
+      "title": "Window-averaged DNS: Single-head vs Multi-head PINN pressure",
+      "category": "architecture",
+      "source": "single_vs_multi",
+      "label_source": "dns_window",
+      "component": "pressure_over_density",
+      "checkpoint": "best",
+      "epoch": null,
+      "frame": 50,
+      "plane": "z50",
+      "frames": [
+        0,
+        99
+      ],
+      "seed": 42,
+      "architecture": "single-head vs Multi-head UV64",
+      "single_epoch": 731,
+      "multi_epoch": 692,
+      "single_parameters": 66564,
+      "multi_parameters": 70532,
+      "image": "assets/architecture-window-dns-pressure-reader.png",
+      "pdf": "assets/architecture-window-dns-pressure-reader.pdf",
+      "width": 2430,
+      "height": 1152,
+      "caption": "Seed 42. Columns: DNS, single-head and multi-head. Top: full field; bottom: each field’s own mean profile removed. Frame 50 illustrates the first observation window. The five-window tables provide the broader comparison. Pressure is gauge-aligned and shown on a common DNS fluctuation scale.",
+      "alt": "Window-averaged DNS: Single-head vs Multi-head PINN pressure",
+      "validation_reference": "Window-averaged DNS u/v",
+      "reference": "Pointwise DNS",
+      "technical_title": "Window-averaged DNS: Single-head vs Multi-head UV64 pressure",
+      "technical_caption": "Window-averaged DNS u/v supervision, seed 42, frames 0–99. Columns: DNS, single-head (best epoch 731) and multi-head UV64 (best epoch 692); neither w nor pressure is supervised. Top row shows full fields; bottom row removes each field’s own y-dependent profile over all x and 100 frames. Pressure is separately gauge-aligned at each time and normalized by the same DNS pressure-fluctuation RMS. Color scales are shared across all columns. This fixed-frame image illustrates only the 0–99 window; the numerical comparison now covers all five matched windows and one seed. Parameter counts differ: 66,564 versus 70,532.",
+      "technical_alt": "DNS, single-head and multi-head pressure at z50,frame50 under Window-averaged DNS u/v labels, fullfield above andfluctuations below.",
+      "original_image": "assets/architecture-window-dns-pressure.png",
+      "image_sha256": "300e947ceeefb2520c3a20ece3f8470b051c65aef4186ff34ee589754a2f3f7f",
+      "original_pdf": "assets/architecture-window-dns-pressure.pdf",
+      "pdf_sha256": "90914d2f4aa608a0f2b5abfee275db1daaffda349242db8ab58cbc25d5c423c8"
+    },
+    {
+      "id": "architecture-window-dns-w",
+      "title": "Window-averaged DNS: Single-head vs Multi-head PINN w",
+      "category": "architecture",
+      "source": "single_vs_multi",
+      "label_source": "dns_window",
+      "component": "w",
+      "checkpoint": "best",
+      "epoch": null,
+      "frame": 50,
+      "plane": "z50",
+      "frames": [
+        0,
+        99
+      ],
+      "seed": 42,
+      "architecture": "single-head vs Multi-head UV64",
+      "single_epoch": 731,
+      "multi_epoch": 692,
+      "single_parameters": 66564,
+      "multi_parameters": 70532,
+      "image": "assets/architecture-window-dns-w-reader.png",
+      "pdf": "assets/architecture-window-dns-w-reader.pdf",
+      "width": 2430,
+      "height": 1152,
+      "caption": "Seed 42. Columns: DNS, single-head and multi-head. Top: full field; bottom: each field’s own mean profile removed. Frame 50 illustrates the first observation window. The five-window tables provide the broader comparison. w uses native units with shared colour limits.",
+      "alt": "Window-averaged DNS: Single-head vs Multi-head PINN w",
+      "validation_reference": "Window-averaged DNS u/v",
+      "reference": "Pointwise DNS",
+      "technical_title": "Window-averaged DNS: Single-head vs Multi-head UV64 w",
+      "technical_caption": "Window-averaged DNS u/v supervision, seed 42, frames 0–99. Columns: DNS, single-head (best epoch 731) and multi-head UV64 (best epoch 692); neither w nor pressure is supervised. Top row shows full fields; bottom row removes each field’s own y-dependent profile over all x and 100 frames. w uses native units without gauge subtraction. Color scales are shared across all columns. This fixed-frame image illustrates only the 0–99 window; the numerical comparison now covers all five matched windows and one seed. Parameter counts differ: 66,564 versus 70,532.",
+      "technical_alt": "DNS, single-head and multi-head w at z50,frame50 under Window-averaged DNS u/v labels, fullfield above andfluctuations below.",
+      "original_image": "assets/architecture-window-dns-w.png",
+      "image_sha256": "6ebe91621e45d56349cfbc4e61237cc8ae725cb3d64fe66f0415f0532bcca191",
+      "original_pdf": "assets/architecture-window-dns-w.pdf",
+      "pdf_sha256": "d54d85f59f6047e34706204562c354148400e07ccebfc5c63361cf4ce7aab021"
+    },
+    {
+      "id": "architecture-five-windows-best",
+      "title": "Five-window pressure comparison · best",
+      "category": "architecture_summary",
+      "checkpoint": "best",
+      "image": "assets/architecture-five-windows-best-reader.png",
+      "pdf": "assets/architecture-five-windows-best-reader.pdf",
+      "width": 2610,
+      "height": 1260,
+      "caption": "Pressure across five independently fitted observation windows. Lines connect separate fits, not forecasts. Both architectures use the same DNS reference; model sizes differ.",
+      "alt": "Five-window pressure comparison · best",
+      "technical_title": "Five-window pressure comparison · best",
+      "technical_caption": "Five independently fitted 100-frame windows; same z50 point-DNS reference and all-region coverage. Lines connect separate fits, not forecasts. Parameter counts differ and only training seed42 is matched.",
+      "technical_alt": "Pressure correlation and fluctuation L2 for single-head and multi-head across five windows and all three label sources.",
+      "original_image": "assets/architecture-five-windows-best.png",
+      "image_sha256": "c67f819f6d31187e279732fae27b237a0fdeb83c925932f5d4ac8b91c7ea6300",
+      "original_pdf": "assets/architecture-five-windows-best.pdf",
+      "pdf_sha256": "84a14f8dd58e41bcf33f35e3446c96596e8b21d8c904aa5f2bec2c257b0df5c5"
+    },
+    {
+      "id": "architecture-five-windows-last",
+      "title": "Five-window pressure comparison · last",
+      "category": "architecture_summary",
+      "checkpoint": "last",
+      "image": "assets/architecture-five-windows-last-reader.png",
+      "pdf": "assets/architecture-five-windows-last-reader.pdf",
+      "width": 2610,
+      "height": 1260,
+      "caption": "Pressure across five independently fitted observation windows. Lines connect separate fits, not forecasts. Both architectures use the same DNS reference; model sizes differ.",
+      "alt": "Five-window pressure comparison · last",
+      "technical_title": "Five-window pressure comparison · last",
+      "technical_caption": "Five independently fitted 100-frame windows; same z50 point-DNS reference and all-region coverage. Lines connect separate fits, not forecasts. Parameter counts differ and only training seed42 is matched.",
+      "technical_alt": "Pressure correlation and fluctuation L2 for single-head and multi-head across five windows and all three label sources.",
+      "original_image": "assets/architecture-five-windows-last.png",
+      "image_sha256": "a1d951b9f6288702ff0fa299e3855ea15dae178f645df21fed71f8dfe39e0bd1",
+      "original_pdf": "assets/architecture-five-windows-last.pdf",
+      "pdf_sha256": "bf84ca59becab71e56d464fb8e85285db184bab0361cd7316a87e33a9a2588de"
+    },
+    {
+      "id": "point-dns-w",
+      "title": "Point-sampled DNS labels: reconstructed w",
+      "category": "reconstruction",
+      "source": "dns_point",
+      "component": "w",
+      "checkpoint": "best",
+      "epoch": 561,
+      "frame": 50,
+      "plane": "z50",
+      "frames": [
+        0,
+        99
+      ],
+      "architecture": "Multi-head UV64",
+      "seed": 42,
+      "image": "assets/point-dns-w-reader.png",
+      "pdf": "assets/point-dns-w-reader.pdf",
+      "width": 2520,
+      "height": 1116,
+      "caption": "Seed 42. Top: full velocity. Bottom: each field’s own mean profile over frames 0–99 removed. Columns show DNS, prediction and error; DNS and prediction share a colour scale. Neither w nor pressure is supervised.",
+      "alt": "DNS, multi-head PINN prediction and error for w, with full fields and fluctuations.",
+      "validation_reference": "Point-sampled DNS u/v",
+      "reference": "Pointwise DNS",
+      "metrics": {
+        "frame_relative_l2": 0.9206431394263775,
+        "frame_fluct_l2": 0.9197281558989341,
+        "frame_fluct_correlation": 0.39283430222573246,
+        "all_frames_fluct_l2": 0.9244987777775049,
+        "all_frames_fluct_correlation": 0.3822699449328049,
+        "all_frames_rms_ratio": 0.4110501622883094
+      },
+      "plot_provenance": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_0_A_point_dns_uv_f0_99/model.pt",
+        "checkpoint_sha256": "c3a6d4cdc0fabef98f0f3846621dcd77253ff99b658e260f3bcaceaaf1e794d5",
+        "grid": [
+          396,
+          500
+        ],
+        "grid_stride": 1,
+        "profile": "Each field own y-dependent mean over all x and frames 0-99, before selecting frame 50"
+      },
+      "shared_color_limits": {
+        "full": 0.1401029205322266,
+        "full_error": 0.13353519469499592,
+        "fluct": 0.13974519501200083,
+        "fluct_error": 0.13230725477246771
+      },
+      "image_sha256": "a1a6df9cce25c6511312e9e32932651a1c4f56dff067464471b8974c55bd3cc8",
+      "pdf_sha256": "77c8021595d1e2321964b5d045778569334b64370de77c78a6708e8ca3b7f7ba",
+      "technical_title": "Multi-head UV64 · Point-sampled DNS u/v: w",
+      "technical_caption": "Multi-head UV64, seed 42, best epoch 561 selected using held-out Point-sampled DNS u/v. Frame 50 at z50. Top: DNS w, prediction and error. Bottom: each field’s own y-profile over frames 0–99 removed. Native 396 × 500 DNS points within PIV coverage; shared color limits across all three label arms. w is not supervised.",
+      "technical_alt": "DNS and Point-sampled DNS u/v-trained PINN w at frame 50, with full fields, fluctuations and errors on shared scales.",
+      "original_image": "assets/point-dns-w.png",
+      "original_pdf": "assets/point-dns-w.pdf"
+    },
+    {
+      "id": "window-dns-w",
+      "title": "Window-averaged DNS labels: reconstructed w",
+      "category": "reconstruction",
+      "source": "dns_window",
+      "component": "w",
+      "checkpoint": "best",
+      "epoch": 692,
+      "frame": 50,
+      "plane": "z50",
+      "frames": [
+        0,
+        99
+      ],
+      "architecture": "Multi-head UV64",
+      "seed": 42,
+      "image": "assets/window-dns-w-reader.png",
+      "pdf": "assets/window-dns-w-reader.pdf",
+      "width": 2520,
+      "height": 1116,
+      "caption": "Seed 42. Top: full velocity. Bottom: each field’s own mean profile over frames 0–99 removed. Columns show DNS, prediction and error; DNS and prediction share a colour scale. Neither w nor pressure is supervised.",
+      "alt": "DNS, multi-head PINN prediction and error for w, with full fields and fluctuations.",
+      "validation_reference": "Window-averaged DNS u/v",
+      "reference": "Pointwise DNS",
+      "metrics": {
+        "frame_relative_l2": 0.9187222832024557,
+        "frame_fluct_l2": 0.9172367952672676,
+        "frame_fluct_correlation": 0.4000911180292071,
+        "all_frames_fluct_l2": 0.9221247144863234,
+        "all_frames_fluct_correlation": 0.387635843717852,
+        "all_frames_rms_ratio": 0.3636455039675604
+      },
+      "plot_provenance": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_5_B_window_dns_uv_f0_99/model.pt",
+        "checkpoint_sha256": "226e8816b69403b17b91946b5a65e389cbd88118a97804f452cd3c7cca9a7074",
+        "grid": [
+          396,
+          500
+        ],
+        "grid_stride": 1,
+        "profile": "Each field own y-dependent mean over all x and frames 0-99, before selecting frame 50"
+      },
+      "shared_color_limits": {
+        "full": 0.1401029205322266,
+        "full_error": 0.13353519469499592,
+        "fluct": 0.13974519501200083,
+        "fluct_error": 0.13230725477246771
+      },
+      "image_sha256": "0ceec55a88168317c3c2301cd2242b941a23ab7eb510b5fe69cd0860d0b36b01",
+      "pdf_sha256": "905267bd62930c6eba61cb191495cb56fd7717d81f1b609c412cb507e2ca25e5",
+      "technical_title": "Multi-head UV64 · Window-averaged DNS u/v: w",
+      "technical_caption": "Multi-head UV64, seed 42, best epoch 692 selected using held-out Window-averaged DNS u/v. Frame 50 at z50. Top: DNS w, prediction and error. Bottom: each field’s own y-profile over frames 0–99 removed. Native 396 × 500 DNS points within PIV coverage; shared color limits across all three label arms. w is not supervised.",
+      "technical_alt": "DNS and Window-averaged DNS u/v-trained PINN w at frame 50, with full fields, fluctuations and errors on shared scales.",
+      "original_image": "assets/window-dns-w.png",
+      "original_pdf": "assets/window-dns-w.pdf"
+    },
+    {
+      "id": "openpiv-w",
+      "title": "OpenPIV labels: reconstructed w",
+      "category": "reconstruction",
+      "source": "piv",
+      "component": "w",
+      "checkpoint": "best",
+      "epoch": 719,
+      "frame": 50,
+      "plane": "z50",
+      "frames": [
+        0,
+        99
+      ],
+      "architecture": "Multi-head UV64",
+      "seed": 42,
+      "image": "assets/openpiv-w-reader.png",
+      "pdf": "assets/openpiv-w-reader.pdf",
+      "width": 2520,
+      "height": 1116,
+      "caption": "Seed 42. Top: full velocity. Bottom: each field’s own mean profile over frames 0–99 removed. Columns show DNS, prediction and error; DNS and prediction share a colour scale. Neither w nor pressure is supervised.",
+      "alt": "DNS, multi-head PINN prediction and error for w, with full fields and fluctuations.",
+      "validation_reference": "OpenPIV u/v",
+      "reference": "Pointwise DNS",
+      "metrics": {
+        "frame_relative_l2": 0.9257540153575727,
+        "frame_fluct_l2": 0.9260279100819117,
+        "frame_fluct_correlation": 0.3815198334210471,
+        "all_frames_fluct_l2": 0.930633067291696,
+        "all_frames_fluct_correlation": 0.3679859798842671,
+        "all_frames_rms_ratio": 0.32936490625684617
+      },
+      "plot_provenance": {
+        "checkpoint": "hpc_multislice_results/multislice/job_1443678_multihead_uv64_labels_5windows/job_1443678_10_C_openpiv_uv_f0_99/model.pt",
+        "checkpoint_sha256": "6b174f1f628fd6aea6163767959917a24ce0766544ca764554138a4444dd61c6",
+        "grid": [
+          396,
+          500
+        ],
+        "grid_stride": 1,
+        "profile": "Each field own y-dependent mean over all x and frames 0-99, before selecting frame 50"
+      },
+      "shared_color_limits": {
+        "full": 0.1401029205322266,
+        "full_error": 0.13353519469499592,
+        "fluct": 0.13974519501200083,
+        "fluct_error": 0.13230725477246771
+      },
+      "image_sha256": "32aa35bea120a5cb650f369fc6a218cb126df9d3b467eb6a38830a1051c2b7e9",
+      "pdf_sha256": "a81d0f7cb2cb2656c229bfcaba7870679ce7f7b2208e8287701f5169249f74f6",
+      "technical_title": "Multi-head UV64 · OpenPIV u/v: w",
+      "technical_caption": "Multi-head UV64, seed 42, best epoch 719 selected using held-out OpenPIV u/v. Frame 50 at z50. Top: DNS w, prediction and error. Bottom: each field’s own y-profile over frames 0–99 removed. Native 396 × 500 DNS points within PIV coverage; shared color limits across all three label arms. w is not supervised.",
+      "technical_alt": "DNS and OpenPIV u/v-trained PINN w at frame 50, with full fields, fluctuations and errors on shared scales.",
+      "original_image": "assets/openpiv-w.png",
+      "original_pdf": "assets/openpiv-w.pdf"
+    },
+    {
+      "id": "w-five-seeds",
+      "title": "w fluctuations across five seeds",
+      "category": "seed_ensemble",
+      "source": "piv",
+      "component": "w",
+      "checkpoint": "best",
+      "epoch": null,
+      "frame": 50,
+      "plane": "z50",
+      "frames": [
+        0,
+        99
+      ],
+      "architecture": "Multi-head PINN",
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "epochs": [
+        719,
+        691,
+        772,
+        538,
+        689
+      ],
+      "image": "assets/w-five-seeds.png",
+      "pdf": "assets/w-five-seeds.pdf",
+      "width": 2340,
+      "height": 1008,
+      "alt": "DNS w fluctuations beside five OpenPIV-trained Multi-head PINNs, seeds 42–46, at frame 50 on a shared DNS RMS and colour scale.",
+      "caption": "Multi-head PINN · OpenPIV u/v labels · seeds 42–46 · frames 0–99 only · central plane z50 · frame 50. Each model uses its own best held-out-u/v checkpoint. Each field subtracts its own y-dependent mean over all x nodes and all 100 frames. All panels divide by the same DNS w′ RMS and share a DNS-based colour scale; extreme values are clipped at the colour-bar limits. w is not supervised. One-frame illustration; the numerical table below pools all 100 frames.",
+      "protocol": {
+        "stride": 4,
+        "grid": [
+          99,
+          125
+        ],
+        "points_per_frame": 12375,
+        "profile": "own y-dependent mean over x and all 100 frames; full ROI, equal node weights",
+        "velocity_frame": "stationary wall; query x=moving-grid x+0.45t; t=frame*0.0065",
+        "normalization": "display only: divide each w fluctuation by the same DNS fluctuation RMS over all 100 frames",
+        "dns_rms": 0.05097418738681229,
+        "colour_limits": [
+          -2.9997566495061476,
+          2.9997566495061476
+        ],
+        "scale_definition": "symmetric 99.5th percentile absolute DNS fluctuation at frame 50"
+      },
+      "sources": [
+        {
+          "seed": 42,
+          "run": "job_1443784_0_openpiv_multihead_uv64_seed42_f0_99",
+          "checkpoint": "hpc_multislice_results/multislice/job_1443784_openpiv_multihead_uv64_5seeds_f0_99/job_1443784_0_openpiv_multihead_uv64_seed42_f0_99/model.pt",
+          "checkpoint_sha256": "bd63ecbdc14c39949d103299b3ffafb699bae4666a2b7262923c806ac256f477",
+          "selected_epoch": 719
+        },
+        {
+          "seed": 43,
+          "run": "job_1443784_1_openpiv_multihead_uv64_seed43_f0_99",
+          "checkpoint": "hpc_multislice_results/multislice/job_1443784_openpiv_multihead_uv64_5seeds_f0_99/job_1443784_1_openpiv_multihead_uv64_seed43_f0_99/model.pt",
+          "checkpoint_sha256": "460348ca5e0cfc4c7f525aa2439eb0fb88f8127bb57786f9d79e82ece670e2c5",
+          "selected_epoch": 691
+        },
+        {
+          "seed": 44,
+          "run": "job_1443784_2_openpiv_multihead_uv64_seed44_f0_99",
+          "checkpoint": "hpc_multislice_results/multislice/job_1443784_openpiv_multihead_uv64_5seeds_f0_99/job_1443784_2_openpiv_multihead_uv64_seed44_f0_99/model.pt",
+          "checkpoint_sha256": "ab92130f3fba9791081deadfb964d7eb7c3f5fedd306ee0c08ff49e2aa960c21",
+          "selected_epoch": 772
+        },
+        {
+          "seed": 45,
+          "run": "job_1443784_3_openpiv_multihead_uv64_seed45_f0_99",
+          "checkpoint": "hpc_multislice_results/multislice/job_1443784_openpiv_multihead_uv64_5seeds_f0_99/job_1443784_3_openpiv_multihead_uv64_seed45_f0_99/model.pt",
+          "checkpoint_sha256": "ee1c6ebda3c28eae560021a1c649742f6fd8d3814a4f0cb62cbc37e4bec764b0",
+          "selected_epoch": 538
+        },
+        {
+          "seed": 46,
+          "run": "job_1443784_4_openpiv_multihead_uv64_seed46_f0_99",
+          "checkpoint": "hpc_multislice_results/multislice/job_1443784_openpiv_multihead_uv64_5seeds_f0_99/job_1443784_4_openpiv_multihead_uv64_seed46_f0_99/model.pt",
+          "checkpoint_sha256": "d5f7fc0078c96033898e1252c1465da41f4fabfa39744a511028407a67da99b2",
+          "selected_epoch": 689
+        }
+      ],
+      "image_sha256": "daaf48f55ba2bd977878407e65c4c8ca087e8ecd430181aa78fa178b91f916af",
+      "pdf_sha256": "134915dd93a0fa45665a39b92281af5f5f6d217f6c1cd0fd62d5633df159bf85",
+      "verification_max_absolute_metric_difference": 2.772164509057262e-07
+    }
+  ],
+  "availableReconstructionSources": [
+    {
+      "id": "dns_point",
+      "label": "A · Point-DNS u/v",
+      "components": [
+        "u",
+        "v",
+        "pressure_over_density",
+        "w"
+      ]
+    },
+    {
+      "id": "dns_window",
+      "label": "B · Window-average DNS u/v",
+      "components": [
+        "u",
+        "v",
+        "pressure_over_density",
+        "w"
+      ]
+    },
+    {
+      "id": "piv",
+      "label": "C · OpenPIV u/v",
+      "components": [
+        "u",
+        "v",
+        "pressure_over_density",
+        "w"
+      ]
+    }
+  ],
+  "notes": [
+    "All twelve reconstruction figures show frame 50, z50, and the Multi-head UV64 network, with seed 42.",
+    "A, B and C use different best epochs selected by their own held-out u/v references. The gallery is a selected-checkpoint illustration; best and last checkpoints are available in numerical comparisons.",
+    "Pressure is kinematic pressure p/rho. Gauge-aligned pressure is not absolute pressure.",
+    "Fluctuation profiles use each field's own y-dependent mean, computed over all x and frames 0–99.",
+    "Pressure sign disagreement is not a direct pressure-gradient or force-direction comparison.",
+    "Architecture field snapshots show frame 50 in the 0–99 window. Three-label architecture statistics now combine jobs1445507 and1474726 for all five matched windows at seed42. Historical OpenPIV five-window tables remain separately identified. Existing OpenPIV single-head snapshots use job 1407596, best epoch 712; the corresponding job 1445507_C reproduces those weights and history exactly."
+  ],
+  "presentation": {
+    "description": "Reader-facing labels simplify scheduler IDs and exact checkpoint codes. Seed values are shown explicitly. Original annotations and source assets remain available for provenance.",
+    "plot_annotations": {
+      "assets/architecture-five-windows-best.pdf": {
+        "file": "assets/architecture-five-windows-best-reader.pdf",
+        "annotations": [
+          {
+            "old": "Multi-head UV64",
+            "new": "Multi-head PINN",
+            "left": 271.0,
+            "right": 354.0,
+            "baseline": 85,
+            "size": 10.0
+          },
+          {
+            "old": "Seed 42 · z50 · same point-DNS reference, spatial region and fluctuation definition",
+            "new": "Central plane | matched DNS reference and evaluation settings",
+            "left": 232.0,
+            "right": 811.0,
+            "baseline": 29,
+            "size": 14.0
+          }
+        ]
+      },
+      "assets/architecture-five-windows-best.png": {
+        "file": "assets/architecture-five-windows-best-reader.png",
+        "annotations": [
+          {
+            "old": "Multi-head UV64",
+            "new": "Multi-head PINN",
+            "left": 271.0,
+            "right": 354.0,
+            "baseline": 85,
+            "size": 10.0
+          },
+          {
+            "old": "Seed 42 · z50 · same point-DNS reference, spatial region and fluctuation definition",
+            "new": "Central plane | matched DNS reference and evaluation settings",
+            "left": 232.0,
+            "right": 811.0,
+            "baseline": 29,
+            "size": 14.0
+          }
+        ]
+      },
+      "assets/architecture-five-windows-last.pdf": {
+        "file": "assets/architecture-five-windows-last-reader.pdf",
+        "annotations": [
+          {
+            "old": "Multi-head UV64",
+            "new": "Multi-head PINN",
+            "left": 271.0,
+            "right": 354.0,
+            "baseline": 85,
+            "size": 10.0
+          },
+          {
+            "old": "Five matched windows · Last checkpoint · epoch 800",
+            "new": "Five matched windows | last checkpoints",
+            "left": 337.0,
+            "right": 707.0,
+            "baseline": 14,
+            "size": 14.0
+          },
+          {
+            "old": "Seed 42 · z50 · same point-DNS reference, spatial region and fluctuation definition",
+            "new": "Central plane | matched DNS reference and evaluation settings",
+            "left": 232.0,
+            "right": 811.0,
+            "baseline": 29,
+            "size": 14.0
+          }
+        ]
+      },
+      "assets/architecture-five-windows-last.png": {
+        "file": "assets/architecture-five-windows-last-reader.png",
+        "annotations": [
+          {
+            "old": "Multi-head UV64",
+            "new": "Multi-head PINN",
+            "left": 271.0,
+            "right": 354.0,
+            "baseline": 85,
+            "size": 10.0
+          },
+          {
+            "old": "Five matched windows · Last checkpoint · epoch 800",
+            "new": "Five matched windows | last checkpoints",
+            "left": 337.0,
+            "right": 707.0,
+            "baseline": 14,
+            "size": 14.0
+          },
+          {
+            "old": "Seed 42 · z50 · same point-DNS reference, spatial region and fluctuation definition",
+            "new": "Central plane | matched DNS reference and evaluation settings",
+            "left": 232.0,
+            "right": 811.0,
+            "baseline": 29,
+            "size": 14.0
+          }
+        ]
+      },
+      "assets/architecture-point-dns-pressure.pdf": {
+        "file": "assets/architecture-point-dns-pressure-reader.pdf",
+        "annotations": [
+          {
+            "old": "Single-head, epoch 580",
+            "new": "Single-head",
+            "left": 412.0,
+            "right": 542.0,
+            "baseline": 43,
+            "size": 11.0
+          },
+          {
+            "old": "Multi-head UV64, epoch 561",
+            "new": "Multi-head",
+            "left": 684.0,
+            "right": 841.0,
+            "baseline": 43,
+            "size": 11.0
+          },
+          {
+            "old": "Single-head, epoch 580  fluctuation",
+            "new": "Single-head fluctuations",
+            "left": 374.0,
+            "right": 581.0,
+            "baseline": 244,
+            "size": 11.0
+          },
+          {
+            "old": "Multi-head UV64, epoch 561  fluctuation",
+            "new": "Multi-head fluctuations",
+            "left": 646.0,
+            "right": 879.0,
+            "baseline": 244,
+            "size": 11.0
+          },
+          {
+            "old": "Point-DNS u/v supervision: pressure reconstruction | seed 42 | z50, frame 50",
+            "new": "Pressure | Point-sampled DNS labels | frame 50",
+            "left": 256.0,
+            "right": 716.0,
+            "baseline": 12,
+            "size": 12.0
+          }
+        ]
+      },
+      "assets/architecture-point-dns-pressure.png": {
+        "file": "assets/architecture-point-dns-pressure-reader.png",
+        "annotations": [
+          {
+            "old": "Single-head, epoch 580",
+            "new": "Single-head",
+            "left": 412.0,
+            "right": 542.0,
+            "baseline": 43,
+            "size": 11.0
+          },
+          {
+            "old": "Multi-head UV64, epoch 561",
+            "new": "Multi-head",
+            "left": 684.0,
+            "right": 841.0,
+            "baseline": 43,
+            "size": 11.0
+          },
+          {
+            "old": "Single-head, epoch 580  fluctuation",
+            "new": "Single-head fluctuations",
+            "left": 374.0,
+            "right": 581.0,
+            "baseline": 244,
+            "size": 11.0
+          },
+          {
+            "old": "Multi-head UV64, epoch 561  fluctuation",
+            "new": "Multi-head fluctuations",
+            "left": 646.0,
+            "right": 879.0,
+            "baseline": 244,
+            "size": 11.0
+          },
+          {
+            "old": "Point-DNS u/v supervision: pressure reconstruction | seed 42 | z50, frame 50",
+            "new": "Pressure | Point-sampled DNS labels | frame 50",
+            "left": 256.0,
+            "right": 716.0,
+            "baseline": 12,
+            "size": 12.0
+          }
+        ]
+      },
+      "assets/architecture-point-dns-w.pdf": {
+        "file": "assets/architecture-point-dns-w-reader.pdf",
+        "annotations": [
+          {
+            "old": "Single-head, epoch 580",
+            "new": "Single-head",
+            "left": 404.0,
+            "right": 535.0,
+            "baseline": 43,
+            "size": 11.0
+          },
+          {
+            "old": "Multi-head UV64, epoch 561",
+            "new": "Multi-head",
+            "left": 671.0,
+            "right": 828.0,
+            "baseline": 43,
+            "size": 11.0
+          },
+          {
+            "old": "Single-head, epoch 580  fluctuation",
+            "new": "Single-head fluctuations",
+            "left": 366.0,
+            "right": 573.0,
+            "baseline": 244,
+            "size": 11.0
+          },
+          {
+            "old": "Multi-head UV64, epoch 561  fluctuation",
+            "new": "Multi-head fluctuations",
+            "left": 633.0,
+            "right": 866.0,
+            "baseline": 244,
+            "size": 11.0
+          },
+          {
+            "old": "Point-DNS u/v supervision: w reconstruction | seed 42 | z50, frame 50",
+            "new": "W | Point-sampled DNS labels | frame 50",
+            "left": 277.0,
+            "right": 695.0,
+            "baseline": 12,
+            "size": 12.0
+          }
+        ]
+      },
+      "assets/architecture-point-dns-w.png": {
+        "file": "assets/architecture-point-dns-w-reader.png",
+        "annotations": [
+          {
+            "old": "Single-head, epoch 580",
+            "new": "Single-head",
+            "left": 404.0,
+            "right": 535.0,
+            "baseline": 43,
+            "size": 11.0
+          },
+          {
+            "old": "Multi-head UV64, epoch 561",
+            "new": "Multi-head",
+            "left": 671.0,
+            "right": 828.0,
+            "baseline": 43,
+            "size": 11.0
+          },
+          {
+            "old": "Single-head, epoch 580  fluctuation",
+            "new": "Single-head fluctuations",
+            "left": 366.0,
+            "right": 573.0,
+            "baseline": 244,
+            "size": 11.0
+          },
+          {
+            "old": "Multi-head UV64, epoch 561  fluctuation",
+            "new": "Multi-head fluctuations",
+            "left": 633.0,
+            "right": 866.0,
+            "baseline": 244,
+            "size": 11.0
+          },
+          {
+            "old": "Point-DNS u/v supervision: w reconstruction | seed 42 | z50, frame 50",
+            "new": "W | Point-sampled DNS labels | frame 50",
+            "left": 277.0,
+            "right": 695.0,
+            "baseline": 12,
+            "size": 12.0
+          }
+        ]
+      },
+      "assets/architecture-pressure.pdf": {
+        "file": "assets/architecture-pressure-reader.pdf",
+        "annotations": [
+          {
+            "old": "Single-head | epoch 712",
+            "new": "Single-head",
+            "left": 410.0,
+            "right": 556.0,
+            "baseline": 44,
+            "size": 12.0
+          },
+          {
+            "old": "Multi-head | epoch 719",
+            "new": "Multi-head",
+            "left": 695.0,
+            "right": 833.0,
+            "baseline": 44,
+            "size": 12.0
+          },
+          {
+            "old": "Single-head | epoch 712",
+            "new": "Single-head",
+            "left": 410.0,
+            "right": 556.0,
+            "baseline": 245,
+            "size": 12.0
+          },
+          {
+            "old": "Multi-head | epoch 719",
+            "new": "Multi-head",
+            "left": 695.0,
+            "right": 833.0,
+            "baseline": 245,
+            "size": 12.0
+          },
+          {
+            "old": "Architecture comparison: pressure | OpenPIV u/v supervision, seed42 | z50, frame50",
+            "new": "Pressure | OpenPIV labels | frame 50",
+            "left": 232.0,
+            "right": 740.0,
+            "baseline": 12,
+            "size": 12.0
+          }
+        ]
+      },
+      "assets/architecture-pressure.png": {
+        "file": "assets/architecture-pressure-reader.png",
+        "annotations": [
+          {
+            "old": "Single-head | epoch 712",
+            "new": "Single-head",
+            "left": 410.0,
+            "right": 556.0,
+            "baseline": 44,
+            "size": 12.0
+          },
+          {
+            "old": "Multi-head | epoch 719",
+            "new": "Multi-head",
+            "left": 695.0,
+            "right": 833.0,
+            "baseline": 44,
+            "size": 12.0
+          },
+          {
+            "old": "Single-head | epoch 712",
+            "new": "Single-head",
+            "left": 410.0,
+            "right": 556.0,
+            "baseline": 245,
+            "size": 12.0
+          },
+          {
+            "old": "Multi-head | epoch 719",
+            "new": "Multi-head",
+            "left": 695.0,
+            "right": 833.0,
+            "baseline": 245,
+            "size": 12.0
+          },
+          {
+            "old": "Architecture comparison: pressure | OpenPIV u/v supervision, seed42 | z50, frame50",
+            "new": "Pressure | OpenPIV labels | frame 50",
+            "left": 232.0,
+            "right": 740.0,
+            "baseline": 12,
+            "size": 12.0
+          }
+        ]
+      },
+      "assets/architecture-w.pdf": {
+        "file": "assets/architecture-w-reader.pdf",
+        "annotations": [
+          {
+            "old": "Single-head | epoch 712",
+            "new": "Single-head",
+            "left": 402.0,
+            "right": 548.0,
+            "baseline": 44,
+            "size": 12.0
+          },
+          {
+            "old": "Multi-head | epoch 719",
+            "new": "Multi-head",
+            "left": 682.0,
+            "right": 820.0,
+            "baseline": 44,
+            "size": 12.0
+          },
+          {
+            "old": "Single-head | epoch 712",
+            "new": "Single-head",
+            "left": 402.0,
+            "right": 548.0,
+            "baseline": 245,
+            "size": 12.0
+          },
+          {
+            "old": "Multi-head | epoch 719",
+            "new": "Multi-head",
+            "left": 682.0,
+            "right": 820.0,
+            "baseline": 245,
+            "size": 12.0
+          },
+          {
+            "old": "Architecture comparison: w | OpenPIV u/v supervision, seed42 | z50, frame50",
+            "new": "W | OpenPIV labels | frame 50",
+            "left": 253.0,
+            "right": 719.0,
+            "baseline": 12,
+            "size": 12.0
+          }
+        ]
+      },
+      "assets/architecture-w.png": {
+        "file": "assets/architecture-w-reader.png",
+        "annotations": [
+          {
+            "old": "Single-head | epoch 712",
+            "new": "Single-head",
+            "left": 402.0,
+            "right": 548.0,
+            "baseline": 44,
+            "size": 12.0
+          },
+          {
+            "old": "Multi-head | epoch 719",
+            "new": "Multi-head",
+            "left": 682.0,
+            "right": 820.0,
+            "baseline": 44,
+            "size": 12.0
+          },
+          {
+            "old": "Single-head | epoch 712",
+            "new": "Single-head",
+            "left": 402.0,
+            "right": 548.0,
+            "baseline": 245,
+            "size": 12.0
+          },
+          {
+            "old": "Multi-head | epoch 719",
+            "new": "Multi-head",
+            "left": 682.0,
+            "right": 820.0,
+            "baseline": 245,
+            "size": 12.0
+          },
+          {
+            "old": "Architecture comparison: w | OpenPIV u/v supervision, seed42 | z50, frame50",
+            "new": "W | OpenPIV labels | frame 50",
+            "left": 253.0,
+            "right": 719.0,
+            "baseline": 12,
+            "size": 12.0
+          }
+        ]
+      },
+      "assets/architecture-window-dns-pressure.pdf": {
+        "file": "assets/architecture-window-dns-pressure-reader.pdf",
+        "annotations": [
+          {
+            "old": "Single-head, epoch 731",
+            "new": "Single-head",
+            "left": 412.0,
+            "right": 542.0,
+            "baseline": 43,
+            "size": 11.0
+          },
+          {
+            "old": "Multi-head UV64, epoch 692",
+            "new": "Multi-head",
+            "left": 684.0,
+            "right": 841.0,
+            "baseline": 43,
+            "size": 11.0
+          },
+          {
+            "old": "Single-head, epoch 731  fluctuation",
+            "new": "Single-head fluctuations",
+            "left": 374.0,
+            "right": 581.0,
+            "baseline": 244,
+            "size": 11.0
+          },
+          {
+            "old": "Multi-head UV64, epoch 692  fluctuation",
+            "new": "Multi-head fluctuations",
+            "left": 646.0,
+            "right": 879.0,
+            "baseline": 244,
+            "size": 11.0
+          },
+          {
+            "old": "Window-averaged DNS u/v supervision: pressure reconstruction | seed 42 | z50, frame 50",
+            "new": "Pressure | Window-averaged DNS labels | frame 50",
+            "left": 217.0,
+            "right": 755.0,
+            "baseline": 12,
+            "size": 12.0
+          }
+        ]
+      },
+      "assets/architecture-window-dns-pressure.png": {
+        "file": "assets/architecture-window-dns-pressure-reader.png",
+        "annotations": [
+          {
+            "old": "Single-head, epoch 731",
+            "new": "Single-head",
+            "left": 412.0,
+            "right": 542.0,
+            "baseline": 43,
+            "size": 11.0
+          },
+          {
+            "old": "Multi-head UV64, epoch 692",
+            "new": "Multi-head",
+            "left": 684.0,
+            "right": 841.0,
+            "baseline": 43,
+            "size": 11.0
+          },
+          {
+            "old": "Single-head, epoch 731  fluctuation",
+            "new": "Single-head fluctuations",
+            "left": 374.0,
+            "right": 581.0,
+            "baseline": 244,
+            "size": 11.0
+          },
+          {
+            "old": "Multi-head UV64, epoch 692  fluctuation",
+            "new": "Multi-head fluctuations",
+            "left": 646.0,
+            "right": 879.0,
+            "baseline": 244,
+            "size": 11.0
+          },
+          {
+            "old": "Window-averaged DNS u/v supervision: pressure reconstruction | seed 42 | z50, frame 50",
+            "new": "Pressure | Window-averaged DNS labels | frame 50",
+            "left": 217.0,
+            "right": 755.0,
+            "baseline": 12,
+            "size": 12.0
+          }
+        ]
+      },
+      "assets/architecture-window-dns-w.pdf": {
+        "file": "assets/architecture-window-dns-w-reader.pdf",
+        "annotations": [
+          {
+            "old": "Single-head, epoch 731",
+            "new": "Single-head",
+            "left": 404.0,
+            "right": 535.0,
+            "baseline": 43,
+            "size": 11.0
+          },
+          {
+            "old": "Multi-head UV64, epoch 692",
+            "new": "Multi-head",
+            "left": 671.0,
+            "right": 828.0,
+            "baseline": 43,
+            "size": 11.0
+          },
+          {
+            "old": "Single-head, epoch 731  fluctuation",
+            "new": "Single-head fluctuations",
+            "left": 366.0,
+            "right": 573.0,
+            "baseline": 244,
+            "size": 11.0
+          },
+          {
+            "old": "Multi-head UV64, epoch 692  fluctuation",
+            "new": "Multi-head fluctuations",
+            "left": 633.0,
+            "right": 866.0,
+            "baseline": 244,
+            "size": 11.0
+          },
+          {
+            "old": "Window-averaged DNS u/v supervision: w reconstruction | seed 42 | z50, frame 50",
+            "new": "W | Window-averaged DNS labels | frame 50",
+            "left": 238.0,
+            "right": 734.0,
+            "baseline": 12,
+            "size": 12.0
+          }
+        ]
+      },
+      "assets/architecture-window-dns-w.png": {
+        "file": "assets/architecture-window-dns-w-reader.png",
+        "annotations": [
+          {
+            "old": "Single-head, epoch 731",
+            "new": "Single-head",
+            "left": 404.0,
+            "right": 535.0,
+            "baseline": 43,
+            "size": 11.0
+          },
+          {
+            "old": "Multi-head UV64, epoch 692",
+            "new": "Multi-head",
+            "left": 671.0,
+            "right": 828.0,
+            "baseline": 43,
+            "size": 11.0
+          },
+          {
+            "old": "Single-head, epoch 731  fluctuation",
+            "new": "Single-head fluctuations",
+            "left": 366.0,
+            "right": 573.0,
+            "baseline": 244,
+            "size": 11.0
+          },
+          {
+            "old": "Multi-head UV64, epoch 692  fluctuation",
+            "new": "Multi-head fluctuations",
+            "left": 633.0,
+            "right": 866.0,
+            "baseline": 244,
+            "size": 11.0
+          },
+          {
+            "old": "Window-averaged DNS u/v supervision: w reconstruction | seed 42 | z50, frame 50",
+            "new": "W | Window-averaged DNS labels | frame 50",
+            "left": 238.0,
+            "right": 734.0,
+            "baseline": 12,
+            "size": 12.0
+          }
+        ]
+      },
+      "assets/dhiraj-original-new-data.pdf": {
+        "file": "assets/dhiraj-original-new-data-reader.pdf",
+        "annotations": [
+          {
+            "old": "Dhiraj original setup + new OpenPIV | selected epoch74",
+            "new": "Dhiraj baseline trained on new OpenPIV data",
+            "left": 59.0,
+            "right": 437.0,
+            "baseline": 296,
+            "size": 12.0
+          },
+          {
+            "old": "Job1470916 | pressure reconstruction",
+            "new": "Original single-slice baseline: pressure",
+            "left": 264.0,
+            "right": 605.0,
+            "baseline": 19,
+            "size": 16.0
+          }
+        ]
+      },
+      "assets/dhiraj-original-new-data.png": {
+        "file": "assets/dhiraj-original-new-data-reader.png",
+        "annotations": [
+          {
+            "old": "Dhiraj original setup + new OpenPIV | selected epoch74",
+            "new": "Dhiraj baseline trained on new OpenPIV data",
+            "left": 59.0,
+            "right": 437.0,
+            "baseline": 296,
+            "size": 12.0
+          },
+          {
+            "old": "Job1470916 | pressure reconstruction",
+            "new": "Original single-slice baseline: pressure",
+            "left": 264.0,
+            "right": 605.0,
+            "baseline": 19,
+            "size": 16.0
+          }
+        ]
+      },
+      "assets/early-vs-current.pdf": {
+        "file": "assets/early-vs-current-reader.pdf",
+        "annotations": [
+          {
+            "old": "Earlier new-data model | single-slice 2D PINN, job1245579",
+            "new": "Adapted single-slice baseline",
+            "left": 59.0,
+            "right": 453.0,
+            "baseline": 289,
+            "size": 12.0
+          },
+          {
+            "old": "Current PIV-only model | Multi-head UV64, seed42, selected epoch719",
+            "new": "Current multi-head PINN",
+            "left": 59.0,
+            "right": 534.0,
+            "baseline": 521,
+            "size": 12.0
+          }
+        ]
+      },
+      "assets/early-vs-current.png": {
+        "file": "assets/early-vs-current-reader.png",
+        "annotations": [
+          {
+            "old": "Earlier new-data model | single-slice 2D PINN, job1245579",
+            "new": "Adapted single-slice baseline",
+            "left": 59.0,
+            "right": 453.0,
+            "baseline": 289,
+            "size": 12.0
+          },
+          {
+            "old": "Current PIV-only model | Multi-head UV64, seed42, selected epoch719",
+            "new": "Current multi-head PINN",
+            "left": 59.0,
+            "right": 534.0,
+            "baseline": 521,
+            "size": 12.0
+          }
+        ]
+      },
+      "assets/openpiv-pressure.pdf": {
+        "file": "assets/openpiv-pressure-reader.pdf",
+        "annotations": [
+          {
+            "old": "DNS vs reconstructed pressure | seed 42, best epoch 719 | z50, frame 50",
+            "new": "Multi-head PINN: pressure | OpenPIV labels | frame 50",
+            "left": 265.0,
+            "right": 743.0,
+            "baseline": 13,
+            "size": 13.0
+          }
+        ]
+      },
+      "assets/openpiv-pressure.png": {
+        "file": "assets/openpiv-pressure-reader.png",
+        "annotations": [
+          {
+            "old": "DNS vs reconstructed pressure | seed 42, best epoch 719 | z50, frame 50",
+            "new": "Multi-head PINN: pressure | OpenPIV labels | frame 50",
+            "left": 265.0,
+            "right": 743.0,
+            "baseline": 13,
+            "size": 13.0
+          }
+        ]
+      },
+      "assets/openpiv-u.pdf": {
+        "file": "assets/openpiv-u-reader.pdf",
+        "annotations": [
+          {
+            "old": "DNS vs reconstructed u | seed 42, best epoch 719 | z50, frame 50",
+            "new": "Multi-head PINN: u | OpenPIV labels | frame 50",
+            "left": 289.0,
+            "right": 719.0,
+            "baseline": 13,
+            "size": 13.0
+          }
+        ]
+      },
+      "assets/openpiv-u.png": {
+        "file": "assets/openpiv-u-reader.png",
+        "annotations": [
+          {
+            "old": "DNS vs reconstructed u | seed 42, best epoch 719 | z50, frame 50",
+            "new": "Multi-head PINN: u | OpenPIV labels | frame 50",
+            "left": 289.0,
+            "right": 719.0,
+            "baseline": 13,
+            "size": 13.0
+          }
+        ]
+      },
+      "assets/openpiv-v.pdf": {
+        "file": "assets/openpiv-v-reader.pdf",
+        "annotations": [
+          {
+            "old": "DNS vs reconstructed v | seed 42, best epoch 719 | z50, frame 50",
+            "new": "Multi-head PINN: v | OpenPIV labels | frame 50",
+            "left": 289.0,
+            "right": 719.0,
+            "baseline": 13,
+            "size": 13.0
+          }
+        ]
+      },
+      "assets/openpiv-v.png": {
+        "file": "assets/openpiv-v-reader.png",
+        "annotations": [
+          {
+            "old": "DNS vs reconstructed v | seed 42, best epoch 719 | z50, frame 50",
+            "new": "Multi-head PINN: v | OpenPIV labels | frame 50",
+            "left": 289.0,
+            "right": 719.0,
+            "baseline": 13,
+            "size": 13.0
+          }
+        ]
+      },
+      "assets/openpiv-w.pdf": {
+        "file": "assets/openpiv-w-reader.pdf",
+        "annotations": [
+          {
+            "old": "DNS vs reconstructed w | seed 42, best epoch 719 | z50, frame 50",
+            "new": "Multi-head PINN: w | OpenPIV labels | frame 50",
+            "left": 304.0,
+            "right": 704.0,
+            "baseline": 12,
+            "size": 12.0
+          }
+        ]
+      },
+      "assets/openpiv-w.png": {
+        "file": "assets/openpiv-w-reader.png",
+        "annotations": [
+          {
+            "old": "DNS vs reconstructed w | seed 42, best epoch 719 | z50, frame 50",
+            "new": "Multi-head PINN: w | OpenPIV labels | frame 50",
+            "left": 304.0,
+            "right": 704.0,
+            "baseline": 12,
+            "size": 12.0
+          }
+        ]
+      },
+      "assets/point-dns-pressure.pdf": {
+        "file": "assets/point-dns-pressure-reader.pdf",
+        "annotations": [
+          {
+            "old": "Point-DNS u/v supervision: reconstructed pressure | seed 42, best epoch 561 | z50, frame 50",
+            "new": "Multi-head PINN: pressure | Point-sampled DNS labels | frame 50",
+            "left": 225.0,
+            "right": 783.0,
+            "baseline": 13,
+            "size": 12.0
+          }
+        ]
+      },
+      "assets/point-dns-pressure.png": {
+        "file": "assets/point-dns-pressure-reader.png",
+        "annotations": [
+          {
+            "old": "Point-DNS u/v supervision: reconstructed pressure | seed 42, best epoch 561 | z50, frame 50",
+            "new": "Multi-head PINN: pressure | Point-sampled DNS labels | frame 50",
+            "left": 225.0,
+            "right": 783.0,
+            "baseline": 13,
+            "size": 12.0
+          }
+        ]
+      },
+      "assets/point-dns-u.pdf": {
+        "file": "assets/point-dns-u-reader.pdf",
+        "annotations": [
+          {
+            "old": "Point-DNS u/v supervision: reconstructed u | best epoch 561 | z50, frame 50",
+            "new": "Multi-head PINN: u | Point-sampled DNS labels | frame 50",
+            "left": 275.0,
+            "right": 733.0,
+            "baseline": 12,
+            "size": 12.0
+          }
+        ]
+      },
+      "assets/point-dns-u.png": {
+        "file": "assets/point-dns-u-reader.png",
+        "annotations": [
+          {
+            "old": "Point-DNS u/v supervision: reconstructed u | best epoch 561 | z50, frame 50",
+            "new": "Multi-head PINN: u | Point-sampled DNS labels | frame 50",
+            "left": 275.0,
+            "right": 733.0,
+            "baseline": 12,
+            "size": 12.0
+          }
+        ]
+      },
+      "assets/point-dns-v.pdf": {
+        "file": "assets/point-dns-v-reader.pdf",
+        "annotations": [
+          {
+            "old": "Point-DNS u/v supervision: reconstructed v | best epoch 561 | z50, frame 50",
+            "new": "Multi-head PINN: v | Point-sampled DNS labels | frame 50",
+            "left": 275.0,
+            "right": 733.0,
+            "baseline": 12,
+            "size": 12.0
+          }
+        ]
+      },
+      "assets/point-dns-v.png": {
+        "file": "assets/point-dns-v-reader.png",
+        "annotations": [
+          {
+            "old": "Point-DNS u/v supervision: reconstructed v | best epoch 561 | z50, frame 50",
+            "new": "Multi-head PINN: v | Point-sampled DNS labels | frame 50",
+            "left": 275.0,
+            "right": 733.0,
+            "baseline": 12,
+            "size": 12.0
+          }
+        ]
+      },
+      "assets/point-dns-w.pdf": {
+        "file": "assets/point-dns-w-reader.pdf",
+        "annotations": [
+          {
+            "old": "DNS vs reconstructed w | seed 42, best epoch 561 | z50, frame 50",
+            "new": "Multi-head PINN: w | Point-sampled DNS labels | frame 50",
+            "left": 304.0,
+            "right": 704.0,
+            "baseline": 12,
+            "size": 12.0
+          }
+        ]
+      },
+      "assets/point-dns-w.png": {
+        "file": "assets/point-dns-w-reader.png",
+        "annotations": [
+          {
+            "old": "DNS vs reconstructed w | seed 42, best epoch 561 | z50, frame 50",
+            "new": "Multi-head PINN: w | Point-sampled DNS labels | frame 50",
+            "left": 304.0,
+            "right": 704.0,
+            "baseline": 12,
+            "size": 12.0
+          }
+        ]
+      },
+      "assets/pressure-filter-metrics.pdf": {
+        "file": "assets/pressure-filter-metrics-reader.pdf",
+        "annotations": [
+          {
+            "old": "Same spatial filter on DNS and Multi-head UV64 pressure",
+            "new": "Same spatial filter on DNS and reconstructed pressure",
+            "left": 348.0,
+            "right": 777.0,
+            "baseline": 19,
+            "size": 15.0
+          },
+          {
+            "old": "OpenPIV u/v labels | seed 42 | best epoch 719 | z50 | frames 0–99",
+            "new": "OpenPIV reconstruction | central plane | frames 0-99",
+            "left": 315.0,
+            "right": 810.0,
+            "baseline": 36,
+            "size": 15.0
+          }
+        ]
+      },
+      "assets/pressure-filter-metrics.png": {
+        "file": "assets/pressure-filter-metrics-reader.png",
+        "annotations": [
+          {
+            "old": "Same spatial filter on DNS and Multi-head UV64 pressure",
+            "new": "Same spatial filter on DNS and reconstructed pressure",
+            "left": 348.0,
+            "right": 777.0,
+            "baseline": 19,
+            "size": 15.0
+          },
+          {
+            "old": "OpenPIV u/v labels | seed 42 | best epoch 719 | z50 | frames 0–99",
+            "new": "OpenPIV reconstruction | central plane | frames 0-99",
+            "left": 315.0,
+            "right": 810.0,
+            "baseline": 36,
+            "size": 15.0
+          }
+        ]
+      },
+      "assets/pressure-spatial-filtering.pdf": {
+        "file": "assets/pressure-spatial-filtering-reader.pdf",
+        "annotations": [
+          {
+            "old": "Multi-head UV64 · OpenPIV labels · seed 42 · best epoch 719",
+            "new": "Multi-head PINN trained on OpenPIV measurements",
+            "left": 352.0,
+            "right": 808.0,
+            "baseline": 35,
+            "size": 15.0
+          }
+        ]
+      },
+      "assets/pressure-spatial-filtering.png": {
+        "file": "assets/pressure-spatial-filtering-reader.png",
+        "annotations": [
+          {
+            "old": "Multi-head UV64 · OpenPIV labels · seed 42 · best epoch 719",
+            "new": "Multi-head PINN trained on OpenPIV measurements",
+            "left": 352.0,
+            "right": 808.0,
+            "baseline": 35,
+            "size": 15.0
+          }
+        ]
+      },
+      "assets/single-slice-adapted.pdf": {
+        "file": "assets/single-slice-adapted-reader.pdf",
+        "annotations": [
+          {
+            "old": "Dhiraj-derived 2D PINN retrained on new data | job 1245579",
+            "new": "Adapted single-slice baseline trained on new measurements",
+            "left": 181.0,
+            "right": 691.0,
+            "baseline": 18,
+            "size": 15.0
+          }
+        ]
+      },
+      "assets/single-slice-adapted.png": {
+        "file": "assets/single-slice-adapted-reader.png",
+        "annotations": [
+          {
+            "old": "Dhiraj-derived 2D PINN retrained on new data | job 1245579",
+            "new": "Adapted single-slice baseline trained on new measurements",
+            "left": 181.0,
+            "right": 691.0,
+            "baseline": 18,
+            "size": 15.0
+          }
+        ]
+      },
+      "assets/window-dns-pressure.pdf": {
+        "file": "assets/window-dns-pressure-reader.pdf",
+        "annotations": [
+          {
+            "old": "Window-averaged DNS u/v supervision: reconstructed pressure | best epoch 692 | z50, frame50",
+            "new": "Multi-head PINN: pressure | Window-averaged DNS labels | frame 50",
+            "left": 216.0,
+            "right": 792.0,
+            "baseline": 13,
+            "size": 12.0
+          }
+        ]
+      },
+      "assets/window-dns-pressure.png": {
+        "file": "assets/window-dns-pressure-reader.png",
+        "annotations": [
+          {
+            "old": "Window-averaged DNS u/v supervision: reconstructed pressure | best epoch 692 | z50, frame50",
+            "new": "Multi-head PINN: pressure | Window-averaged DNS labels | frame 50",
+            "left": 216.0,
+            "right": 792.0,
+            "baseline": 13,
+            "size": 12.0
+          }
+        ]
+      },
+      "assets/window-dns-u.pdf": {
+        "file": "assets/window-dns-u-reader.pdf",
+        "annotations": [
+          {
+            "old": "Window-averaged DNS u/v supervision: reconstructed u | best epoch 692 | z50, frame 50",
+            "new": "Multi-head PINN: u | Window-averaged DNS labels | frame 50",
+            "left": 236.0,
+            "right": 772.0,
+            "baseline": 12,
+            "size": 12.0
+          }
+        ]
+      },
+      "assets/window-dns-u.png": {
+        "file": "assets/window-dns-u-reader.png",
+        "annotations": [
+          {
+            "old": "Window-averaged DNS u/v supervision: reconstructed u | best epoch 692 | z50, frame 50",
+            "new": "Multi-head PINN: u | Window-averaged DNS labels | frame 50",
+            "left": 236.0,
+            "right": 772.0,
+            "baseline": 12,
+            "size": 12.0
+          }
+        ]
+      },
+      "assets/window-dns-v.pdf": {
+        "file": "assets/window-dns-v-reader.pdf",
+        "annotations": [
+          {
+            "old": "Window-averaged DNS u/v supervision: reconstructed v | best epoch 692 | z50, frame 50",
+            "new": "Multi-head PINN: v | Window-averaged DNS labels | frame 50",
+            "left": 236.0,
+            "right": 772.0,
+            "baseline": 12,
+            "size": 12.0
+          }
+        ]
+      },
+      "assets/window-dns-v.png": {
+        "file": "assets/window-dns-v-reader.png",
+        "annotations": [
+          {
+            "old": "Window-averaged DNS u/v supervision: reconstructed v | best epoch 692 | z50, frame 50",
+            "new": "Multi-head PINN: v | Window-averaged DNS labels | frame 50",
+            "left": 236.0,
+            "right": 772.0,
+            "baseline": 12,
+            "size": 12.0
+          }
+        ]
+      },
+      "assets/window-dns-w.pdf": {
+        "file": "assets/window-dns-w-reader.pdf",
+        "annotations": [
+          {
+            "old": "DNS vs reconstructed w | seed 42, best epoch 692 | z50, frame 50",
+            "new": "Multi-head PINN: w | Window-averaged DNS labels | frame 50",
+            "left": 304.0,
+            "right": 704.0,
+            "baseline": 12,
+            "size": 12.0
+          }
+        ]
+      },
+      "assets/window-dns-w.png": {
+        "file": "assets/window-dns-w-reader.png",
+        "annotations": [
+          {
+            "old": "DNS vs reconstructed w | seed 42, best epoch 692 | z50, frame 50",
+            "new": "Multi-head PINN: w | Window-averaged DNS labels | frame 50",
+            "left": 304.0,
+            "right": 704.0,
+            "baseline": 12,
+            "size": 12.0
+          }
+        ]
+      }
+    }
+  }
+}

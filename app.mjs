@@ -119,7 +119,7 @@ function renderFiltering(){
 const lsqRunNames={job_1443678_10_C_openpiv_uv_f0_99:'Reference OpenPIV reconstruction - seed 42',job_1451081_openpiv_multihead_uv64_pscale0p0025_f0_99:'Smaller pressure output scale - seed 42',job_1443784_3_openpiv_multihead_uv64_seed45_f0_99:'Alternative initialization - seed 45'};
 const variantNames={nn_own:'Network pressure head',nn_lsq:'LSQ from fixed network velocity',dns_gradp:'Integrate DNS pressure gradient',dns_lsq:'LSQ from DNS velocity',dns_lsq_no_wz:'DNS velocity, remove w∂q/∂z',nn_lsq_dns_wz:'Network velocity, replace full w∂q/∂z with DNS',nn_lsq_dns_w:'Network velocity, replace only w with DNS',nn_lsq_dns_dz:'Network velocity, replace only ∂q/∂z with DNS'};
 function renderLSQ(){
-  const run=$('lsq-run').value,filter=$('lsq-filter').value;
+  const run='job_1443678_10_C_openpiv_uv_f0_99',filter='point';
   const records=evidence.lsq.filter(r=>r.report_run===run&&r.filter===filter);
   if(!records.length){$('lsq-table').innerHTML='<tr><td colspan="3">This filter was not evaluated for this model. Choose point DNS or the 24-row filter.</td></tr>';return;}
   $('lsq-table').innerHTML=Object.entries(variantNames).map(([variant,label])=>{
@@ -188,8 +188,7 @@ async function init(){
   windows('current-window');windows('label-window');
   tabs('label-components',state.labelComponent,c=>{state.labelComponent=c;renderLabels();});
   tabs('architecture-components',state.architectureComponent,c=>{state.architectureComponent=c;renderArchitecture();});
-  $('lsq-run').innerHTML=Object.entries(lsqRunNames).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
-  for(const [ids,fn] of [[['current-window','current-checkpoint'],renderCurrent],[['label-window','label-checkpoint'],renderLabels],[['architecture-arm','architecture-window','architecture-checkpoint'],renderArchitecture],[['gallery-source','gallery-field'],renderGallery],[['arch-gallery-label','arch-gallery-field','arch-gallery-window'],renderArchitectureGallery],[['seed-dns-checkpoint','seed-dns-field'],renderSeedDNS],[['seed-gallery-field'],renderSeedGallery],[['filter-region'],renderFiltering],[['lsq-run','lsq-filter'],renderLSQ]])for(const id of ids)$(id).addEventListener('change',fn);
+  for(const [ids,fn] of [[['current-window','current-checkpoint'],renderCurrent],[['label-window','label-checkpoint'],renderLabels],[['architecture-arm','architecture-window','architecture-checkpoint'],renderArchitecture],[['gallery-source','gallery-field'],renderGallery],[['arch-gallery-label','arch-gallery-field','arch-gallery-window'],renderArchitectureGallery],[['seed-dns-checkpoint','seed-dns-field'],renderSeedDNS],[['seed-gallery-field'],renderSeedGallery],[['filter-region'],renderFiltering]])for(const id of ids)$(id).addEventListener('change',fn);
   [renderCurrent,renderHeadline,renderLabels,renderArchitecture,renderGallery,renderArchitectureGallery,renderSeedGallery,renderSeeds,renderSeedDNS,renderFiltering,renderLSQ,renderResearchAdditions,renderInteraction,renderPlanes,renderArchitectureDiagram,renderTimeline,renderSplit].forEach(f=>f());
   $('interaction-checkpoint').addEventListener('change',renderInteraction);
   initializeMetricExplorer(data);

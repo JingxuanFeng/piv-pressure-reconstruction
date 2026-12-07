@@ -135,12 +135,6 @@ function renderFactors(){
   const ratio=(r,key)=>key.startsWith('product_')?r[`wz_${key.at(-1)}_rms_nn`]/r[`wz_${key.at(-1)}_rms_dns`]:r[key];
   $('factor-table').innerHTML=quantities.map(([name,corr,key])=>`<tr><td>${formulaLabels[name] || esc(name)}</td><td>${num(p[corr])}</td><td>${num(ratio(p,key))}</td><td>${num(f[corr])}</td><td>${num(ratio(f,key))}</td></tr>`).join('');
 }
-function renderProvenance(){
-  const rr=data.matchedArchitecture.rows.filter(r=>r.scope==='all_frames'&&r.region==='all'&&r.component==='pressure_over_density');
-  const best=rr.filter(r=>r.checkpoint==='best');
-  $('checkpoint-provenance').innerHTML=best.map(r=>{const last=rr.find(x=>x.run===r.run&&x.checkpoint==='last');if(!last)throw new Error('Missing final provenance');return `<tr><td>${r.architecture==='single_head'?'Single-head':'Multi-head'}</td><td>${arms[r.arm]}</td><td>${r.first_frame}–${r.last_frame}</td><td>${r.checkpoint_epoch}</td><td>${last.checkpoint_epoch}</td><td><code>${esc(r.run)}</code></td></tr>`;}).join('');
-  $('seed-provenance').innerHTML=data.seeds.rows.map((r,i)=>`<tr><td>${r.seed}</td><td>${r.selected_epoch}</td><td>1443784_${i}</td></tr>`).join('');
-}
 function renderResearchAdditions(){
   const g=reportAdditions.geometry;
   $('geometry-diagram').innerHTML=geometrySVG(g);
@@ -204,7 +198,7 @@ async function init(){
   tabs('architecture-components',state.architectureComponent,c=>{state.architectureComponent=c;renderArchitecture();});
   $('lsq-run').innerHTML=Object.entries(lsqRunNames).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
   for(const [ids,fn] of [[['current-window','current-checkpoint'],renderCurrent],[['label-window','label-checkpoint'],renderLabels],[['architecture-arm','architecture-window','architecture-checkpoint'],renderArchitecture],[['gallery-source','gallery-field'],renderGallery],[['arch-gallery-label','arch-gallery-field','arch-gallery-window'],renderArchitectureGallery],[['seed-dns-checkpoint','seed-dns-field'],renderSeedDNS],[['seed-gallery-field'],renderSeedGallery],[['filter-region'],renderFiltering],[['lsq-run','lsq-filter'],renderLSQ]])for(const id of ids)$(id).addEventListener('change',fn);
-  [renderCurrent,renderHeadline,renderLabels,renderArchitecture,renderGallery,renderArchitectureGallery,renderSeedGallery,renderSeeds,renderSeedDNS,renderFiltering,renderLSQ,renderFactors,renderResearchAdditions,renderInteraction,renderProvenance,renderPlanes,renderArchitectureDiagram,renderTimeline,renderSplit].forEach(f=>f());
+  [renderCurrent,renderHeadline,renderLabels,renderArchitecture,renderGallery,renderArchitectureGallery,renderSeedGallery,renderSeeds,renderSeedDNS,renderFiltering,renderLSQ,renderFactors,renderResearchAdditions,renderInteraction,renderPlanes,renderArchitectureDiagram,renderTimeline,renderSplit].forEach(f=>f());
   $('interaction-checkpoint').addEventListener('change',renderInteraction);
   initializeMetricExplorer(data);
   $('load-status').classList.add('hidden');

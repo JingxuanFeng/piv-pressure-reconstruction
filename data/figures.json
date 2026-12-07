@@ -1562,8 +1562,8 @@
         "file": "assets/dhiraj-original-new-data-reader.pdf",
         "annotations": [
           {
-            "old": "Dhiraj original setup + new OpenPIV | selected epoch74",
-            "new": "Dhiraj baseline trained on new OpenPIV data",
+            "old": "Baidwan original setup + new OpenPIV | selected epoch74",
+            "new": "Baidwan baseline trained on new OpenPIV data",
             "left": 59.0,
             "right": 437.0,
             "baseline": 296,
@@ -1583,8 +1583,8 @@
         "file": "assets/dhiraj-original-new-data-reader.png",
         "annotations": [
           {
-            "old": "Dhiraj original setup + new OpenPIV | selected epoch74",
-            "new": "Dhiraj baseline trained on new OpenPIV data",
+            "old": "Baidwan original setup + new OpenPIV | selected epoch74",
+            "new": "Baidwan baseline trained on new OpenPIV data",
             "left": 59.0,
             "right": 437.0,
             "baseline": 296,
@@ -1922,7 +1922,7 @@
         "file": "assets/single-slice-adapted-reader.pdf",
         "annotations": [
           {
-            "old": "Dhiraj-derived 2D PINN retrained on new data | job 1245579",
+            "old": "Baidwan-derived 2D PINN retrained on new data | job 1245579",
             "new": "Adapted single-slice baseline trained on new measurements",
             "left": 181.0,
             "right": 691.0,
@@ -1935,7 +1935,7 @@
         "file": "assets/single-slice-adapted-reader.png",
         "annotations": [
           {
-            "old": "Dhiraj-derived 2D PINN retrained on new data | job 1245579",
+            "old": "Baidwan-derived 2D PINN retrained on new data | job 1245579",
             "new": "Adapted single-slice baseline trained on new measurements",
             "left": 181.0,
             "right": 691.0,

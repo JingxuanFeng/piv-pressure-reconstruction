@@ -5523,7 +5523,7 @@
   "dhiraj124": {
     "checkpoint": "pressure_validation_results_20261105/sweep2/1245579_single_09012a1f1ad3/piv_pinn_fourier_scale0p1.pt",
     "checkpoint_sha256": "628af9f783b301df43c97187853ad001ea178ff36fd0b10522f51830b03fda8e",
-    "model": "Dhiraj-derived single-slice 2D PINN retrained on new native-unit PIV data; job1245579",
+    "model": "Baidwan-derived single-slice 2D PINN retrained on new native-unit PIV data; job1245579",
     "frame": 50,
     "training_frame": true,
     "model_time": 0.325,

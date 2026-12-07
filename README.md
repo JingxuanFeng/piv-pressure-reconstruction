@@ -45,7 +45,7 @@ To view it locally, serve the folder over HTTP, for example with `python3 -m htt
 ## Acknowledgments
 
 - [Professor Pierre Sullivan](https://www.mie.utoronto.ca/faculty_staff/sullivan/), for research supervision.
-- Dhiraj, for the original single-slice PINN implementation that this work builds on.
+- Dhiraj Baidwan, for the original single-slice PINN implementation that this work builds on.
 - [Johns Hopkins Turbulence Databases](https://turbulence.pha.jhu.edu/docs/README-CHANNEL.pdf), for the channel-flow DNS.
 - [SynthPix](https://github.com/antonioterpin/synthpix), for synthetic particle-image generation.
 - Ali Shirinzad's [OpenPIV-Python-CPU tutorial](https://github.com/ali-sh-96/openpiv-python-cpu/blob/8ed5929192fed32b74de01e128ba7069d488674d/openpiv_cpu/tutorials/openpiv_python_cpu_tutorial.ipynb), for the processing workflow.

@@ -31,11 +31,12 @@ function tabs(id,selected,onChange){
 function windows(id){$(id).innerHTML='<option value="mean">Five-window mean ± SD</option>'+data.labels.windows.map(w=>`<option value="${w.id}">${w.label}</option>`).join('');}
 function renderCurrent(){
   const window=$('current-window').value,checkpoint=$('current-checkpoint').value;
+  $('current-evaluation-scope').textContent=window==='mean'?'Five-window mean ± SD · 100 frames per window · all ROI':`100 frames · ${window.replace('-','–')} · all ROI`;
   $('current-table').innerHTML=['u','v','w','pressure_over_density'].map(component=>{
     const r=selectLabel(data,{component,window,checkpoint}).find(r=>r.arm==='C_openpiv');
     return `<tr><td>${names[component]}</td>${cells(r)}</tr>`;
   }).join('');
-  $('current-note').textContent=(checkpoint==='best'?'Best checkpoint selected by held-out OpenPIV u/v. ':'Last checkpoint. ')+(window==='mean'?'Mean of five separately computed 100-frame scores, rather than a single score computed over all 500 frames. Shown with sample SD across windows; L2 SD is in percentage points (pp). Each frame contains 12,375 DNS points.':`Window ${window.replace('-','–')}: 100 frames pooled; all spatial regions included. This is not a future-time test.`);
+  $('current-note').textContent=(checkpoint==='best'?'Best checkpoint selected by held-out OpenPIV u/v. ':'Last checkpoint. ')+(window==='mean'?'Five-window mean ± SD: five separately computed 100-frame scores, rather than a single score computed over all 500 frames. Shown with sample SD across windows; L2 SD is in percentage points (pp). Each frame contains 12,375 DNS points.':`Window ${window.replace('-','–')}: 100 frames pooled; all spatial regions included. This is not a future-time test.`);
 }
 function renderHeadline(){
   const specs=[['u','u′ pattern agreement'],['v','v′ pattern agreement'],['w','w′ pattern agreement'],['pressure_over_density','p′ pattern agreement']];
@@ -46,12 +47,14 @@ function renderHeadline(){
 }
 function renderLabels(){
   const checkpoint=$('label-checkpoint').value,window=$('label-window').value;
+  $('label-evaluation-scope').textContent=window==='mean'?'Five-window mean ± SD · 100 frames per window · all ROI':`100 frames · ${window.replace('-','–')} · all ROI`;
   const rows=selectLabel(data,{component:state.labelComponent,checkpoint,window});
   $('label-table').innerHTML=rows.map(r=>`<tr><td>${arms[r.arm]}</td>${cells(r)}</tr>`).join('');
-  $('label-note').textContent=`${names[state.labelComponent]} · ${window==='mean'?'mean ± sample SD across five windows':window.replace('-','–')+' · 100 frames pooled'} · ${checkpoint==='best'?'best selected by held-out u/v labels for each source':'last checkpoint in every experiment'} · pointwise DNS reference. No w/p labels or pressure-based checkpoint selection.`;
+  $('label-note').textContent=`${names[state.labelComponent]} · ${window==='mean'?'five-window mean ± sample SD (100 frames per window)':window.replace('-','–')+' · 100 frames pooled'} · ${checkpoint==='best'?'best selected by held-out u/v labels for each source':'last checkpoint in every experiment'} · pointwise DNS reference. No w/p labels or pressure-based checkpoint selection.`;
 }
 function renderArchitecture(){
   const arm=$('architecture-arm').value,window=$('architecture-window').value,checkpoint=$('architecture-checkpoint').value;
+  $('architecture-evaluation-scope').textContent=window==='mean'?'Five-window mean ± SD · 100 frames per window · all ROI':`100 frames · ${window.replace('-','–')} · all ROI`;
   const rows=selectMatchedArchitecture(data,{arm,component:state.architectureComponent,window,checkpoint});
   $('architecture-table').innerHTML=rows.map(r=>`<tr><td>${r.architecture==='single_head'?'Single-head PINN':'Multi-head PINN'}</td>${cells(r)}</tr>`).join('');
   const study=data.matchedArchitecture;

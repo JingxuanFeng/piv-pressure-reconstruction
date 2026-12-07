@@ -114,3 +114,5 @@
 /* Experiment subsections in the sidebar */
 .sidebar nav a.nav-sub{padding:5px 12px 5px 28px;font-size:.82rem}
 .study[id]{scroll-margin-top:calc(var(--header) + 16px)}
+
+.scope-tag{display:inline-block;padding:.3rem .65rem;background:#e8f3f1;border:1px solid #ccdfdc;border-radius:5px;font-size:.82rem;font-weight:650;color:#17645e;line-height:1.45;margin:.15rem .4rem .15rem 0}.metric-scope{margin:.7rem 0}.baseline-context{margin-top:1rem}.measurement-plan{margin-top:1rem}@media print{.scope-tag{border-color:#aaa;color:#222;background:none}}

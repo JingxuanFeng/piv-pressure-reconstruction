@@ -127,14 +127,6 @@ function renderLSQ(){
     return `<tr><td>${label.replace(/w∂q\/∂z|∂q\/∂z/g, x=>formulaLabels[x])}</td><td>${tr?num(tr.fluct_correlation):'—'}</td><td>${val?num(val.fluct_correlation):'—'}</td></tr>`;
   }).join('');
 }
-function renderFactors(){
-  const run='job_1443678_10_C_openpiv_uv_f0_99';
-  const p=evidence.lsqFactors.find(r=>r.run===run&&r.filter==='point').metrics;
-  const f=evidence.lsqFactors.find(r=>r.run===run&&r.filter==='box24').metrics;
-  const quantities=[['w','w_corr_nn_vs_dns','w_rms_ratio'],['∂u/∂z','dz_x_corr_nn_vs_dns','dz_x_rms_ratio'],['∂v/∂z','dz_y_corr_nn_vs_dns','dz_y_rms_ratio'],['w ∂u/∂z','wz_x_corr_nn_vs_dns','product_x'],['w ∂v/∂z','wz_y_corr_nn_vs_dns','product_y']];
-  const ratio=(r,key)=>key.startsWith('product_')?r[`wz_${key.at(-1)}_rms_nn`]/r[`wz_${key.at(-1)}_rms_dns`]:r[key];
-  $('factor-table').innerHTML=quantities.map(([name,corr,key])=>`<tr><td>${formulaLabels[name] || esc(name)}</td><td>${num(p[corr])}</td><td>${num(ratio(p,key))}</td><td>${num(f[corr])}</td><td>${num(ratio(f,key))}</td></tr>`).join('');
-}
 function renderResearchAdditions(){
   const g=reportAdditions.geometry;
   $('geometry-diagram').innerHTML=geometrySVG(g);
@@ -198,7 +190,7 @@ async function init(){
   tabs('architecture-components',state.architectureComponent,c=>{state.architectureComponent=c;renderArchitecture();});
   $('lsq-run').innerHTML=Object.entries(lsqRunNames).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
   for(const [ids,fn] of [[['current-window','current-checkpoint'],renderCurrent],[['label-window','label-checkpoint'],renderLabels],[['architecture-arm','architecture-window','architecture-checkpoint'],renderArchitecture],[['gallery-source','gallery-field'],renderGallery],[['arch-gallery-label','arch-gallery-field','arch-gallery-window'],renderArchitectureGallery],[['seed-dns-checkpoint','seed-dns-field'],renderSeedDNS],[['seed-gallery-field'],renderSeedGallery],[['filter-region'],renderFiltering],[['lsq-run','lsq-filter'],renderLSQ]])for(const id of ids)$(id).addEventListener('change',fn);
-  [renderCurrent,renderHeadline,renderLabels,renderArchitecture,renderGallery,renderArchitectureGallery,renderSeedGallery,renderSeeds,renderSeedDNS,renderFiltering,renderLSQ,renderFactors,renderResearchAdditions,renderInteraction,renderPlanes,renderArchitectureDiagram,renderTimeline,renderSplit].forEach(f=>f());
+  [renderCurrent,renderHeadline,renderLabels,renderArchitecture,renderGallery,renderArchitectureGallery,renderSeedGallery,renderSeeds,renderSeedDNS,renderFiltering,renderLSQ,renderResearchAdditions,renderInteraction,renderPlanes,renderArchitectureDiagram,renderTimeline,renderSplit].forEach(f=>f());
   $('interaction-checkpoint').addEventListener('change',renderInteraction);
   initializeMetricExplorer(data);
   $('load-status').classList.add('hidden');

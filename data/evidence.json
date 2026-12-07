@@ -5479,7 +5479,6 @@
     "job_id": 1470916,
     "checkpoint": "hpc_dhiraj_results/job_1470916_original_openpiv/piv_pinn_fourier_scale0p1.pt",
     "checkpoint_sha256": "6a9b3323c41857b6646b128555657ba9a3ab1ac6ac5bc6e10b51416299874b20",
-    "model_source": "Dhiraj_work/dhriaj_code/piv_nn_model.py",
     "original_training_config_match": true,
     "epochs_completed": 100,
     "selected_epoch": 74,

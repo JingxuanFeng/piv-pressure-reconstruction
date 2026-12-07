@@ -181,6 +181,7 @@ $('menu-toggle').addEventListener('click',()=>{const open=$('report-nav').classL
 document.querySelectorAll('.sidebar a').forEach(a=>a.addEventListener('click',()=>{$('report-nav').classList.remove('open');$('menu-toggle').setAttribute('aria-expanded','false');}));
 const observer=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){document.querySelectorAll('.sidebar a').forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id));}},{rootMargin:'-10% 0px -65% 0px',threshold:0});
 document.querySelectorAll('section[id]').forEach(s=>observer.observe(s));
+document.querySelectorAll('.study[id]').forEach(s=>observer.observe(s));
 
 async function init(){
   const results=await Promise.all(['data/review.json','data/evidence.json','data/figures.json','data/report-additions.json','data/architecture-gallery.json'].map(async p=>{const r=await fetch(p,{cache:'no-cache'});if(!r.ok)throw new Error(`${p}: HTTP${r.status}`);return r.json();}));

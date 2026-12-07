@@ -111,6 +111,6 @@
 @media(max-width:620px){.chain-chart{padding:18px 16px}.chain-row{grid-template-columns:1fr 44px;gap:8px 12px}.chain-track{grid-column:1/-1;grid-row:2}}
 @media print{.chain-chart{break-inside:avoid}}
 
-/* Experiment subsection buttons */
-.subsection-links{margin:0 0 28px}
+/* Experiment subsections in the sidebar */
+.sidebar nav a.nav-sub{padding:5px 12px 5px 28px;font-size:.82rem}
 .study[id]{scroll-margin-top:calc(var(--header) + 16px)}
